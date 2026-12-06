@@ -1,0 +1,38 @@
+{
+  "id": "308-112",
+  "dept": "308",
+  "deptName": "風險管理與保險學系",
+  "deptShort": "風管",
+  "degree": "學士班",
+  "entryYears": [112],
+  "coverage": "partial",
+  "coverageNote": "部分核對：只納入最低畢業總學分 128、規定必修 51 學分與必修科目名稱。各科建議年級、先修關係與開課單位限制尚未逐項核對，因此不檢查先修，也不依年級自動排入必修。科目代碼（前 6 碼）依 1141–1151 開課資料核對，用來分辨同名但不同科目的課程（例如商院選修「保險學」300921 不計入必修「保險學」308001）。",
+  "source": {
+    "title": "政大風險管理與保險學系【學士班】專業必修科目表一覽表（112 學年度入學學生適用）",
+    "url": "https://rmi.nccu.edu.tw/zh_tw/Curriculum/Curriculum1/course1",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {},
+  "creditRules": [],
+  "specialRules": [],
+  "requirements": [
+    { "id": "calculus", "name": "微積分", "credits": 6, "semesters": 2, "suggest": [], "names": ["微積分"], "codes": ["308002"] },
+    { "id": "econ", "name": "經濟學", "credits": 6, "semesters": 2, "suggest": [], "names": ["經濟學"], "codes": ["000219"] },
+    { "id": "civil", "name": "民法概要", "credits": 2, "semesters": 1, "suggest": [], "names": ["民法概要"], "codes": ["308003"] },
+    { "id": "acct1", "name": "初級會計學（一）", "credits": 3, "semesters": 1, "suggest": [], "names": ["初級會計學（一）"], "codes": ["000314"] },
+    { "id": "insurance", "name": "保險學", "credits": 3, "semesters": 1, "suggest": [], "names": ["保險學"], "codes": ["308001"] },
+    { "id": "riskmgmt", "name": "風險管理", "credits": 3, "semesters": 1, "suggest": [], "names": ["風險管理"], "codes": ["308044"] },
+    { "id": "ethics", "name": "企業倫理與社會責任", "credits": 1, "semesters": 1, "suggest": [], "names": ["企業倫理與社會責任"], "codes": ["000361"] },
+    { "id": "life", "name": "人壽保險", "credits": 3, "semesters": 1, "suggest": [], "names": ["人壽保險"], "codes": ["308016"] },
+    { "id": "stat1", "name": "統計學（一）", "credits": 3, "semesters": 1, "suggest": [], "names": ["統計學（一）"], "codes": ["000359"] },
+    { "id": "property", "name": "財產保險", "credits": 3, "semesters": 1, "suggest": [], "names": ["財產保險"], "codes": ["308010"] },
+    { "id": "stat2", "name": "統計學（二）", "credits": 3, "semesters": 1, "suggest": [], "names": ["統計學（二）"], "codes": ["000360"] },
+    { "id": "contract", "name": "保險契約法", "credits": 3, "semesters": 1, "suggest": [], "names": ["保險契約法"], "codes": ["308041"] },
+    { "id": "actuarial", "name": "精算數學", "credits": 3, "semesters": 1, "suggest": [], "names": ["精算數學"], "codes": ["308043"] },
+    { "id": "reins", "name": "再保險", "credits": 3, "semesters": 1, "suggest": [], "names": ["再保險"], "codes": ["308018"] },
+    { "id": "social", "name": "社會保險", "credits": 3, "semesters": 1, "suggest": [], "names": ["社會保險"], "codes": ["308013"] },
+    { "id": "pension", "name": "退休金制度管理與理財規劃", "credits": 3, "semesters": 1, "suggest": [], "names": ["退休金制度管理與理財規劃"], "codes": ["308020"] }
+  ]
+}

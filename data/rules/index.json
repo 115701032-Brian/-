@@ -1,0 +1,7 @@
+{
+  "format": "畢業規則：每個檔案對應「系所＋入學年度」，欄位說明見 README.md",
+  "rules": [
+    { "dept": "308", "entryYears": [113, 114, 115], "file": "rules/308_113-115.json", "coverage": "full" },
+    { "dept": "308", "entryYears": [112], "file": "rules/308_112.json", "coverage": "partial" }
+  ]
+}

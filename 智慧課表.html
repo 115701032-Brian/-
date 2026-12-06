@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>政大智慧排課系統</title>
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+      <rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>
+      <rect x="6.5" y="12" width="4" height="3" rx="1" fill="#fff" stroke="none"/><rect x="13.5" y="15.5" width="4" height="3" rx="1" fill="#c4b5fd" stroke="none"/></svg></span>
+    <div>
+      <h1>政大智慧排課系統</h1>
+      <p class="sub">修課紀錄 → 畢業進度 → AI 理解需求 → 多個課表方案 → 匯出</p>
+    </div>
+  </div>
+  <div class="top-status">
+    <span id="data-status" class="badge">載入開課資料中…</span>
+    <span id="ai-status" class="badge">檢查 AI 設定中…</span>
+    <span id="save-status" class="badge muted">草稿：尚未儲存</span>
+  </div>
+</header>
+<div id="boot-error" class="boot-error" hidden></div>
+
+<main class="layout">
+  <section class="card wide quickstart" id="quickstart" hidden>
+    <div class="qs-head"><b>第一次使用？照這三步就能看到結果</b><button class="btn small ghost" id="qs-close">我知道了，不再顯示</button></div>
+    <ol class="qs-steps">
+      <li><span>在「1 基本資料」選系所、入學年度、年級。<br>沒有自己的成績也沒關係，可以先載入風管系範例。</span><button class="btn" id="qs-sample">載入範例修課紀錄</button></li>
+      <li><span>用一句話跟 AI 說你的需求，<br>例如「週五不能排，早八盡量避開」。</span><button class="btn" id="qs-ai">前往 AI 助理</button></li>
+      <li><span>按下一鍵排課，再到課表上鎖定、換班、刪課，<br>最後匯出 PNG／TXT。</span><button class="btn primary" id="qs-auto">一鍵排課</button></li>
+    </ol>
+  </section>
+
+  <!-- 1 基本資料 -->
+  <section class="card" id="profile-card">
+    <h2><span class="step">1</span>基本資料</h2>
+    <div class="form-grid">
+      <label>系所（學士班）<select id="p-dept"></select></label>
+      <label>入學年度<select id="p-entry"></select></label>
+      <label>目前年級<select id="p-grade"></select></label>
+      <label>規劃學年<select id="p-year"></select></label>
+      <label>加修學系（影響學分上限）<select id="p-extra">
+        <option value="none">無輔系／雙主修（上限 25）</option>
+        <option value="minor">有輔系（上限 28）</option>
+        <option value="double">有雙主修（上限 31）</option>
+      </select></label>
+      <label class="span2">排課範圍<select id="p-terms">
+        <option value="both">上下學期一起排</option>
+        <option value="2">只排下學期（上學期已在修課紀錄中）</option>
+        <option value="1">只排上學期</option>
+      </select><span class="hint" id="terms-note"></span></label>
+    </div>
+    <div id="term-hint" class="notice info" hidden></div>
+    <div id="rule-coverage" class="notice"></div>
+    <details id="nccu-rules" class="school-rules"></details>
+  </section>
+
+  <!-- 2 修課紀錄 -->
+  <section class="card" id="records-card">
+    <h2><span class="step">2</span>修課紀錄</h2>
+    <div class="toolbar">
+      <label class="btn">匯入 CSV<input type="file" id="csv-input" accept=".csv,text/csv" hidden></label>
+      <button id="btn-sample" class="btn">載入範例（模擬資料）</button>
+      <button id="btn-csv-template" class="btn ghost">下載 CSV 範本</button>
+      <button id="btn-clear-records" class="btn ghost danger">清空紀錄</button>
+    </div>
+    <p id="records-msg" class="hint"></p>
+    <form id="record-form" class="record-form">
+      <input name="sem" placeholder="學期 如 1131" required pattern="\d{3,4}">
+      <input name="code" placeholder="科目代碼（選填）">
+      <input name="name" placeholder="科目名稱" required>
+      <input name="credits" type="number" step="0.5" min="0" max="12" placeholder="學分" required>
+      <input name="unit" placeholder="開課單位 代碼或系名">
+      <select name="status"></select>
+      <input name="id" type="hidden">
+      <button class="btn primary" type="submit" id="record-submit">新增</button>
+      <button class="btn ghost" type="button" id="record-cancel" hidden>取消修改</button>
+    </form>
+    <div class="table-wrap"><table class="data" id="records-table"></table></div>
+  </section>
+
+  <!-- 3 畢業進度 -->
+  <section class="card" id="progress-card">
+    <h2><span class="step">3</span>畢業進度</h2>
+    <div id="progress-summary"></div>
+    <div id="progress-reqs"></div>
+  </section>
+
+  <!-- 4 AI 助理 -->
+  <section class="card" id="ai-card">
+    <h2><span class="step">4</span>AI 排課助理 <span class="grow"></span><button class="btn small ghost" id="ai-setup-toggle" type="button">⚙ AI 設定</button></h2>
+    <div id="ai-setup" class="ai-setup" hidden>
+      <p class="setup-title"><b>連上免費的 AI 模型（約 2 分鐘）</b></p>
+      <ol>
+        <li>選擇服務：<select id="ai-provider"></select></li>
+        <li><a id="ai-key-link" href="#" target="_blank" rel="noopener">點這裡取得免費 API 金鑰</a>
+          <span class="hint" id="ai-key-help"></span></li>
+        <li>貼上金鑰：<input id="ai-key" type="password" autocomplete="off" placeholder="貼上 API 金鑰"></li>
+        <li>模型：<select id="ai-model"></select> <input id="ai-model-custom" placeholder="或輸入模型名稱" class="model-input"></li>
+      </ol>
+      <div class="toolbar"><button class="btn primary" id="ai-save" type="button">儲存並測試連線</button><span id="ai-setup-msg" class="hint"></span></div>
+      <p class="hint">金鑰由本機 Python 存進專案的 .env 檔，不會留在網頁、瀏覽器或版本控制中。</p>
+    </div>
+    <div id="chat-log" class="chat-log"></div>
+    <div id="chat-suggest" class="chat-suggest"></div>
+    <form id="chat-form" class="chat-form">
+      <textarea id="chat-input" rows="2" placeholder="跟 AI 聊聊你的排課需求，或回答它的問題…（Ctrl+Enter 送出）"></textarea>
+      <div class="chat-actions">
+        <button class="btn primary" type="submit" id="chat-send">送出</button>
+        <button class="btn ghost" type="button" id="chat-reset">清除對話</button>
+        <span class="hint">AI 會看到你的系級、畢業進度與課表摘要，不會看到學號、姓名或成績。</span>
+      </div>
+    </form>
+    <div id="ai-error" class="error-box" hidden></div>
+    <div id="ai-result" hidden></div>
+    <h3>已確認的排課條件</h3>
+    <ul id="conditions-list" class="cond-list"></ul>
+    <details id="manual-box">
+      <summary>手動設定條件（AI 無法使用時）</summary>
+      <form id="manual-form" class="manual-form">
+        <label>類型<select name="type">
+          <option value="forbid_time">禁排時段（硬限制）</option>
+          <option value="avoid_time">盡量避開時段（偏好）</option>
+          <option value="credit_range">學分範圍（硬限制）</option>
+          <option value="must_include">必排含關鍵字的課（硬限制）</option>
+          <option value="must_exclude">不排含關鍵字的課（硬限制）</option>
+          <option value="prefer_keyword">偏好關鍵字課程（偏好）</option>
+          <option value="target_credits">目標學分（偏好）</option>
+          <option value="compact">課程集中、少空堂（偏好）</option>
+        </select></label>
+        <label>學期<select name="semester"><option value="all">上下學期</option><option value="1">上學期</option><option value="2">下學期</option></select></label>
+        <div class="m-time"><span>星期</span><span id="m-days"></span></div>
+        <div class="m-time"><span>節次（不勾＝整天）</span><span id="m-periods"></span></div>
+        <label class="m-kw">關鍵字<input name="keyword" maxlength="30"></label>
+        <label class="m-num">下限<input name="min" type="number" min="0" max="31"></label>
+        <label class="m-num">上限／目標<input name="max" type="number" min="0" max="31"></label>
+        <button class="btn" type="submit">加入條件</button>
+      </form>
+    </details>
+  </section>
+
+  <!-- 5 課表 -->
+  <section class="card wide" id="plan-card">
+    <h2><span class="step">5</span>上、下學期課表</h2>
+    <div class="toolbar">
+      <button id="btn-auto" class="btn primary">一鍵排課／重排（保留鎖定）</button>
+      <button id="btn-undo" class="btn">復原上一次編輯</button>
+      <button id="btn-clear-plan" class="btn ghost danger">清空課表</button>
+      <label class="inline">每學期學分 下限<input id="s-min" type="number" min="0" max="31" class="num"></label>
+      <label class="inline">上限<input id="s-max" type="number" min="1" max="31" class="num"></label>
+      <label class="inline">搜尋上限<input id="s-nodes" type="number" min="100" max="500000" step="1000" class="num wide-num"></label>
+      <span class="hint" id="limits-note"></span>
+    </div>
+    <div id="plan-options" class="plan-options"></div>
+    <div id="schedule-report"></div>
+    <div class="terms">
+      <div class="term" id="term-1"></div>
+      <div class="term" id="term-2"></div>
+    </div>
+  </section>
+
+  <!-- 6 查課 -->
+  <section class="card wide" id="search-card">
+    <h2><span class="step">6</span>全校課程查詢與加課</h2>
+    <form id="search-form" class="search-form">
+      <input id="q-text" placeholder="課名、課號、教師">
+      <select id="q-sem"></select>
+      <select id="q-unit"><option value="">全部開課單位</option></select>
+      <select id="q-kind">
+        <option value="">全部類型</option>
+        <option value="必修">必修</option>
+        <option value="選修">選修</option>
+        <option value="群修">群修</option>
+        <option value="通識">通識</option>
+        <option value="體育">體育</option>
+        <option value="需求">畢業規則中的必修</option>
+      </select>
+      <label class="inline"><input type="checkbox" id="q-eligible">只看符合資格</label>
+      <button class="btn primary" type="submit">搜尋</button>
+    </form>
+    <p id="search-msg" class="hint"></p>
+    <div class="table-wrap tall"><table class="data" id="search-table"></table></div>
+  </section>
+
+  <!-- 7 匯出 -->
+  <section class="card wide" id="export-card">
+    <h2><span class="step">7</span>匯出</h2>
+    <div class="toolbar">
+      <button id="btn-png-1" class="btn">下載上學期 PNG</button>
+      <button id="btn-png-2" class="btn">下載下學期 PNG</button>
+      <button id="btn-txt" class="btn">下載 TXT（UTF-8）</button>
+    </div>
+    <p class="hint">匯出內容取用目前畫面上的最新課表與畢業進度。</p>
+    <p id="source-note" class="hint"></p>
+  </section>
+</main>
+
+<dialog id="detail-dialog">
+  <div id="detail-body"></div>
+  <form method="dialog"><button class="btn">關閉</button></form>
+</dialog>
+
+<script src="static/js/util.js"></script>
+<script src="static/js/nccu.js"></script>
+<script src="static/js/audit.js"></script>
+<script src="static/js/scheduler.js"></script>
+<script src="static/js/exporter.js"></script>
+<script src="static/js/ai.js"></script>
+<script src="static/js/app.js"></script>
+</body>
+</html>

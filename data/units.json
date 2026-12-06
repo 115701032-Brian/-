@@ -1,0 +1,2276 @@
+{
+ "source": "https://qrysub.nccu.edu.tw/assets/api/unit.json",
+ "updated": "2026-12-06 17:53",
+ "units": {
+  "105": {
+   "code": "105",
+   "name": "管理學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "106": {
+   "code": "106",
+   "name": "統計學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "107": {
+   "code": "107",
+   "name": "經濟學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "108": {
+   "code": "108",
+   "name": "行政學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "109": {
+   "code": "109",
+   "name": "行銷管理",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "110": {
+   "code": "110",
+   "name": "投資學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "111": {
+   "code": "111",
+   "name": "社會學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "112": {
+   "code": "112",
+   "name": "政治學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "113": {
+   "code": "113",
+   "name": "初級會計學（一）",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "114": {
+   "code": "114",
+   "name": "初級會計學（二）",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "115": {
+   "code": "115",
+   "name": "中級會計學（一）",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "116": {
+   "code": "116",
+   "name": "中級會計學（二）",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "117": {
+   "code": "117",
+   "name": "中級會計學（三）",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "118": {
+   "code": "118",
+   "name": "成本管理會計（一）",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "119": {
+   "code": "119",
+   "name": "民法概要",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "120": {
+   "code": "120",
+   "name": "個體經濟學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "121": {
+   "code": "121",
+   "name": "財政學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "122": {
+   "code": "122",
+   "name": "財務管理",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "123": {
+   "code": "123",
+   "name": "國際關係",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "124": {
+   "code": "124",
+   "name": "貨幣銀行學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "125": {
+   "code": "125",
+   "name": "軟體應用導論",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "126": {
+   "code": "126",
+   "name": "普通心理學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "127": {
+   "code": "127",
+   "name": "資訊管理",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "128": {
+   "code": "128",
+   "name": "數理統計學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "129": {
+   "code": "129",
+   "name": "總體經濟學",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "130": {
+   "code": "130",
+   "name": "商事法",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "131": {
+   "code": "131",
+   "name": "資料處理",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "132": {
+   "code": "132",
+   "name": "稅務會計",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "133": {
+   "code": "133",
+   "name": "審計學（一）",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "134": {
+   "code": "134",
+   "name": "審計學（二）",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "135": {
+   "code": "135",
+   "name": "成本管理會計（二）",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "136": {
+   "code": "136",
+   "name": "社會責任與倫理",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "137": {
+   "code": "137",
+   "name": "微積分",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "138": {
+   "code": "138",
+   "name": "華語特別班",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "139": {
+   "code": "139",
+   "name": "學術英文",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "140": {
+   "code": "140",
+   "name": "多媒體與程式設計軟體",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "141": {
+   "code": "141",
+   "name": "資料分析與程式設計入門",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "142": {
+   "code": "142",
+   "name": "企業倫理與社會責任",
+   "group": "整開",
+   "levels": [
+    "整開"
+   ]
+  },
+  "2S1": {
+   "code": "2S1",
+   "name": "中國語文類通識",
+   "group": "整開",
+   "levels": [
+    "通識"
+   ]
+  },
+  "2S2": {
+   "code": "2S2",
+   "name": "外國語文類通識",
+   "group": "整開",
+   "levels": [
+    "通識"
+   ]
+  },
+  "2S3": {
+   "code": "2S3",
+   "name": "人文學類通識",
+   "group": "整開",
+   "levels": [
+    "通識"
+   ]
+  },
+  "2S4": {
+   "code": "2S4",
+   "name": "社會科學類通識",
+   "group": "整開",
+   "levels": [
+    "通識"
+   ]
+  },
+  "2S5": {
+   "code": "2S5",
+   "name": "自然科學類通識",
+   "group": "整開",
+   "levels": [
+    "通識"
+   ]
+  },
+  "2S6": {
+   "code": "2S6",
+   "name": "跨領域類通識",
+   "group": "整開",
+   "levels": [
+    "通識"
+   ]
+  },
+  "2S7": {
+   "code": "2S7",
+   "name": "書院通識",
+   "group": "整開",
+   "levels": [
+    "通識"
+   ]
+  },
+  "2S8": {
+   "code": "2S8",
+   "name": "資訊通識",
+   "group": "整開",
+   "levels": [
+    "通識"
+   ]
+  },
+  "9S1": {
+   "code": "9S1",
+   "name": "校級選修課程",
+   "group": "整開",
+   "levels": [
+    "校級選修"
+   ]
+  },
+  "3S1": {
+   "code": "3S1",
+   "name": "中輔",
+   "group": "輔系專班",
+   "levels": [
+    "輔系專班"
+   ]
+  },
+  "3S2": {
+   "code": "3S2",
+   "name": "外輔",
+   "group": "輔系專班",
+   "levels": [
+    "輔系專班"
+   ]
+  },
+  "3S3": {
+   "code": "3S3",
+   "name": "貿輔",
+   "group": "輔系專班",
+   "levels": [
+    "輔系專班"
+   ]
+  },
+  "3S4": {
+   "code": "3S4",
+   "name": "會輔",
+   "group": "輔系專班",
+   "levels": [
+    "輔系專班"
+   ]
+  },
+  "3S5": {
+   "code": "3S5",
+   "name": "英輔",
+   "group": "輔系專班",
+   "levels": [
+    "輔系專班"
+   ]
+  },
+  "3S6": {
+   "code": "3S6",
+   "name": "日輔",
+   "group": "輔系專班",
+   "levels": [
+    "輔系專班"
+   ]
+  },
+  "3S7": {
+   "code": "3S7",
+   "name": "韓輔",
+   "group": "輔系專班",
+   "levels": [
+    "輔系專班"
+   ]
+  },
+  "3S8": {
+   "code": "3S8",
+   "name": "法輔",
+   "group": "輔系專班",
+   "levels": [
+    "輔系專班"
+   ]
+  },
+  "P01": {
+   "code": "P01",
+   "name": "台灣與近代世界學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P04": {
+   "code": "P04",
+   "name": "創意學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P05": {
+   "code": "P05",
+   "name": "華語文教學學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P09": {
+   "code": "P09",
+   "name": "斯拉夫語文學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P15": {
+   "code": "P15",
+   "name": "外語傳播第二專長學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P19": {
+   "code": "P19",
+   "name": "法律與會計碩士學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P21": {
+   "code": "P21",
+   "name": "生物科技管理學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P26": {
+   "code": "P26",
+   "name": "專利學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P29": {
+   "code": "P29",
+   "name": "翻譯與跨文化學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P30": {
+   "code": "P30",
+   "name": "供應鏈管理學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P31": {
+   "code": "P31",
+   "name": "數理財務學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P32": {
+   "code": "P32",
+   "name": "語言、認知與大腦",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P35": {
+   "code": "P35",
+   "name": "外語專長商管學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P37": {
+   "code": "P37",
+   "name": "電子物理學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P39": {
+   "code": "P39",
+   "name": "國際事務學院英語授課學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P40": {
+   "code": "P40",
+   "name": "傳播學院國際傳播英語學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P41": {
+   "code": "P41",
+   "name": "社會科學學院英語授課學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P42": {
+   "code": "P42",
+   "name": "法學院英語授課學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P43": {
+   "code": "P43",
+   "name": "理學院英語授課學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P44": {
+   "code": "P44",
+   "name": "教育學院英語授課學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P45": {
+   "code": "P45",
+   "name": "外國語文學院世界文化英語學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P46": {
+   "code": "P46",
+   "name": "文學院英語學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P47": {
+   "code": "P47",
+   "name": "大腦科學學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P49": {
+   "code": "P49",
+   "name": "人文創新學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P51": {
+   "code": "P51",
+   "name": "人文領袖榮譽學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P52": {
+   "code": "P52",
+   "name": "台灣文學與東亞學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P53": {
+   "code": "P53",
+   "name": "金融科技專長學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P54": {
+   "code": "P54",
+   "name": "創新與創造力學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P55": {
+   "code": "P55",
+   "name": "中國大陸與兩岸關係研究跨領域學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P56": {
+   "code": "P56",
+   "name": "數位人文技術與應用學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P57": {
+   "code": "P57",
+   "name": "東南亞文化與宗教跨領域學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P58": {
+   "code": "P58",
+   "name": "台灣與近代東亞跨領域學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P59": {
+   "code": "P59",
+   "name": "近代東亞歷史文化跨國學分學程（跨國跨校）",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P60": {
+   "code": "P60",
+   "name": "科技與社會跨國學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P61": {
+   "code": "P61",
+   "name": "社會實踐與社區共善學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P62": {
+   "code": "P62",
+   "name": "發展研究學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P63": {
+   "code": "P63",
+   "name": "歐洲聯盟研究國際學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P64": {
+   "code": "P64",
+   "name": "近代社會的身體與性別跨領域學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P65": {
+   "code": "P65",
+   "name": "臺灣原住民族發展學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P66": {
+   "code": "P66",
+   "name": "STEAM學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P67": {
+   "code": "P67",
+   "name": "全球治理雙語學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P68": {
+   "code": "P68",
+   "name": "南島國際學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P69": {
+   "code": "P69",
+   "name": "東亞頂尖教育家國際學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P70": {
+   "code": "P70",
+   "name": "照顧哲學學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P71": {
+   "code": "P71",
+   "name": "資料科學與輿情分析學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P72": {
+   "code": "P72",
+   "name": "跨域、創新、實踐─應用中文學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P73": {
+   "code": "P73",
+   "name": "博物館學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P74": {
+   "code": "P74",
+   "name": "人工智慧探索應用學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P75": {
+   "code": "P75",
+   "name": "人工智慧自然語言技術學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P76": {
+   "code": "P76",
+   "name": "人工智慧視覺技術學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P77": {
+   "code": "P77",
+   "name": "跨領域精準健康學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P78": {
+   "code": "P78",
+   "name": "人工智慧資訊安全技術學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P79": {
+   "code": "P79",
+   "name": "人工智慧工業應用學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P33": {
+   "code": "P33",
+   "name": "社會創新領袖學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P36": {
+   "code": "P36",
+   "name": "創意設計實務學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P48": {
+   "code": "P48",
+   "name": "日本文化與經濟學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P02": {
+   "code": "P02",
+   "name": "文化、傳播與現代社會學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P03": {
+   "code": "P03",
+   "name": "勞動與社會政策學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P06": {
+   "code": "P06",
+   "name": "人文學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P07": {
+   "code": "P07",
+   "name": "中國大陸研究跨領域學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P08": {
+   "code": "P08",
+   "name": "東北亞語言與文化學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P10": {
+   "code": "P10",
+   "name": "中東語言與文化學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P11": {
+   "code": "P11",
+   "name": "調查研究方法菁英學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P12": {
+   "code": "P12",
+   "name": "社會科學榮譽學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P13": {
+   "code": "P13",
+   "name": "外語學院歐洲語言與文化學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P14": {
+   "code": "P14",
+   "name": "涉外事務與談判學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P16": {
+   "code": "P16",
+   "name": "英語商管學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P17": {
+   "code": "P17",
+   "name": "英語文榮譽學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P18": {
+   "code": "P18",
+   "name": "人文榮譽學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P20": {
+   "code": "P20",
+   "name": "藝術產業經營學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P22": {
+   "code": "P22",
+   "name": "台灣人文數位典藏與應用學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P23": {
+   "code": "P23",
+   "name": "東南亞語文學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P24": {
+   "code": "P24",
+   "name": "性別研究跨領域學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P25": {
+   "code": "P25",
+   "name": "日本研究碩士學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P27": {
+   "code": "P27",
+   "name": "歐洲聯盟研究碩士學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P28": {
+   "code": "P28",
+   "name": "全球政府採購學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P34": {
+   "code": "P34",
+   "name": "博雅榮譽學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P38": {
+   "code": "P38",
+   "name": "國際經貿談判人才培育跨校學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "P50": {
+   "code": "P50",
+   "name": "全球治理英語學分學程",
+   "group": "輔系專班",
+   "levels": [
+    "學分學程專班"
+   ]
+  },
+  "6S1": {
+   "code": "6S1",
+   "name": "體育必修",
+   "group": "體育",
+   "levels": [
+    "體育課程"
+   ]
+  },
+  "6S2": {
+   "code": "6S2",
+   "name": "體育選修",
+   "group": "體育",
+   "levels": [
+    "體育課程"
+   ]
+  },
+  "6S3": {
+   "code": "6S3",
+   "name": "適應體育(原特別班)",
+   "group": "體育",
+   "levels": [
+    "體育課程"
+   ]
+  },
+  "7S1": {
+   "code": "7S1",
+   "name": "全民國防課程",
+   "group": "體育",
+   "levels": [
+    "全民國防課程"
+   ]
+  },
+  "NU2": {
+   "code": "NU2",
+   "name": "校學士",
+   "group": "校級不分院 Cross-College Program",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "101": {
+   "code": "101",
+   "name": "中國文學系",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "103": {
+   "code": "103",
+   "name": "歷史學系",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "104": {
+   "code": "104",
+   "name": "哲學系",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "100": {
+   "code": "100",
+   "name": "人文榮譽學程",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "151": {
+   "code": "151",
+   "name": "中國文學系",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "153": {
+   "code": "153",
+   "name": "歷史學系",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "154": {
+   "code": "154",
+   "name": "哲學系",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "155": {
+   "code": "155",
+   "name": "圖書資訊與檔案學研究所",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "156": {
+   "code": "156",
+   "name": "宗教研究所",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "158": {
+   "code": "158",
+   "name": "台灣史研究所",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "159": {
+   "code": "159",
+   "name": "台灣文學研究所",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "161": {
+   "code": "161",
+   "name": "華語文教學碩士學位學程",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "912": {
+   "code": "912",
+   "name": "國文教學碩士在職專班",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "913": {
+   "code": "913",
+   "name": "圖書資訊學數位碩士在職專班",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "160": {
+   "code": "160",
+   "name": "華語文教學博士學位學程",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "博士班"
+   ]
+  },
+  "163": {
+   "code": "163",
+   "name": "東亞與現代世界形成國際研究生博士學位學程",
+   "group": "文學院 Liberal Arts",
+   "levels": [
+    "博士班"
+   ]
+  },
+  "202": {
+   "code": "202",
+   "name": "政治學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "204": {
+   "code": "204",
+   "name": "社會學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "205": {
+   "code": "205",
+   "name": "財政學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "206": {
+   "code": "206",
+   "name": "公共行政學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "207": {
+   "code": "207",
+   "name": "地政學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "208": {
+   "code": "208",
+   "name": "經濟學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "209": {
+   "code": "209",
+   "name": "民族學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "252": {
+   "code": "252",
+   "name": "政治學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "254": {
+   "code": "254",
+   "name": "社會學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "255": {
+   "code": "255",
+   "name": "財政學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "256": {
+   "code": "256",
+   "name": "公共行政學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "257": {
+   "code": "257",
+   "name": "地政學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "258": {
+   "code": "258",
+   "name": "經濟學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "259": {
+   "code": "259",
+   "name": "民族學系",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "261": {
+   "code": "261",
+   "name": "國家發展研究所",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "262": {
+   "code": "262",
+   "name": "勞工研究所",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "264": {
+   "code": "264",
+   "name": "社會工作研究所",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "266": {
+   "code": "266",
+   "name": "應用經濟與社會發展英語碩士學位學程",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "267": {
+   "code": "267",
+   "name": "土地政策與環境規劃碩士原住民專班",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "921": {
+   "code": "921",
+   "name": "行政管理碩士學程",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "923": {
+   "code": "923",
+   "name": "地政學系碩士在職專班",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "926": {
+   "code": "926",
+   "name": "亞太研究英語碩士學程",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "265": {
+   "code": "265",
+   "name": "亞太研究英語博士學位學程",
+   "group": "社會科學學院 Social Sciences",
+   "levels": [
+    "博士班"
+   ]
+  },
+  "300": {
+   "code": "300",
+   "name": "商學院",
+   "group": "商學院 Commerce",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "301": {
+   "code": "301",
+   "name": "國際經營與貿易學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "302": {
+   "code": "302",
+   "name": "金融學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "303": {
+   "code": "303",
+   "name": "會計學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "304": {
+   "code": "304",
+   "name": "統計學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "305": {
+   "code": "305",
+   "name": "企業管理學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "306": {
+   "code": "306",
+   "name": "資訊管理學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "307": {
+   "code": "307",
+   "name": "財務管理學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "308": {
+   "code": "308",
+   "name": "風險管理與保險學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "351": {
+   "code": "351",
+   "name": "國際經營與貿易學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "352": {
+   "code": "352",
+   "name": "金融學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "353": {
+   "code": "353",
+   "name": "會計學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "354": {
+   "code": "354",
+   "name": "統計學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "355": {
+   "code": "355",
+   "name": "企業管理學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "356": {
+   "code": "356",
+   "name": "資訊管理學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "357": {
+   "code": "357",
+   "name": "財務管理學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "358": {
+   "code": "358",
+   "name": "風險管理與保險學系",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "359": {
+   "code": "359",
+   "name": "科技管理研究所",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "360": {
+   "code": "360",
+   "name": "經營管理碩士學程甲班",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "361": {
+   "code": "361",
+   "name": "智慧財產研究所",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "362": {
+   "code": "362",
+   "name": "管理碩士學程",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "363": {
+   "code": "363",
+   "name": "企業管理研究所MBA學位學程",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "364": {
+   "code": "364",
+   "name": "科技管理與智慧財產研究所",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "380": {
+   "code": "380",
+   "name": "商管專業學院碩士學位學程",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "932": {
+   "code": "932",
+   "name": "經營管理碩士學程",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "933": {
+   "code": "933",
+   "name": "國際經營管理英語碩士學位學程",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "934": {
+   "code": "934",
+   "name": "生物科技管理學程",
+   "group": "商學院 Commerce",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "400": {
+   "code": "400",
+   "name": "傳播學院 前段不分班課程",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "學士班",
+    "碩士班"
+   ]
+  },
+  "405": {
+   "code": "405",
+   "name": "傳播學院大一大二不分系",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "401": {
+   "code": "401",
+   "name": "新聞學系",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "402": {
+   "code": "402",
+   "name": "廣告學系",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "403": {
+   "code": "403",
+   "name": "廣播電視學系",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "404": {
+   "code": "404",
+   "name": "傳播學院傳播學士學位學程",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "464": {
+   "code": "464",
+   "name": "傳播學院碩士學位學程",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "451": {
+   "code": "451",
+   "name": "新聞學系",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "452": {
+   "code": "452",
+   "name": "廣告學系",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "453": {
+   "code": "453",
+   "name": "廣播電視學系",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "461": {
+   "code": "461",
+   "name": "國際傳播英語碩士學位學程",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "462": {
+   "code": "462",
+   "name": "數位內容碩士學位學程",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "941": {
+   "code": "941",
+   "name": "傳播學院碩士在職專班",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "465": {
+   "code": "465",
+   "name": "亞際文化研究國際碩士學位學程",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "463": {
+   "code": "463",
+   "name": "傳播學院博士班",
+   "group": "傳播學院 Communication",
+   "levels": [
+    "博士班"
+   ]
+  },
+  "501": {
+   "code": "501",
+   "name": "英國語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "502": {
+   "code": "502",
+   "name": "阿拉伯語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "504": {
+   "code": "504",
+   "name": "斯拉夫語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "506": {
+   "code": "506",
+   "name": "日本語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "507": {
+   "code": "507",
+   "name": "韓國語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "508": {
+   "code": "508",
+   "name": "土耳其語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "509": {
+   "code": "509",
+   "name": "歐洲語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "510": {
+   "code": "510",
+   "name": "東南亞語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "5T1": {
+   "code": "5T1",
+   "name": "外文中心",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "551": {
+   "code": "551",
+   "name": "英國語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "554": {
+   "code": "554",
+   "name": "斯拉夫語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "555": {
+   "code": "555",
+   "name": "語言學研究所",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "556": {
+   "code": "556",
+   "name": "日本語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "557": {
+   "code": "557",
+   "name": "韓國語文學系",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "560": {
+   "code": "560",
+   "name": "中東與中亞研究碩士學位學程",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "951": {
+   "code": "951",
+   "name": "英國語文學系英語教學碩士在職專班",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "952": {
+   "code": "952",
+   "name": "歐洲語言文化學程碩士在職專班",
+   "group": "外國語文學院 Foreign Languages",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "601": {
+   "code": "601",
+   "name": "法律學系",
+   "group": "法學院 College of Law",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "651": {
+   "code": "651",
+   "name": "法律學系",
+   "group": "法學院 College of Law",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "652": {
+   "code": "652",
+   "name": "法律科際整合研究所",
+   "group": "法學院 College of Law",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "961": {
+   "code": "961",
+   "name": "法學院碩士在職專班",
+   "group": "法學院 College of Law",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "962": {
+   "code": "962",
+   "name": "生物科技法律學程",
+   "group": "法學院 College of Law",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "701": {
+   "code": "701",
+   "name": "應用數學系",
+   "group": "理學院 Science",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "702": {
+   "code": "702",
+   "name": "心理學系",
+   "group": "理學院 Science",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "703": {
+   "code": "703",
+   "name": "資訊科學系",
+   "group": "理學院 Science",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "781": {
+   "code": "781",
+   "name": "數位內容與科技學士學位學程",
+   "group": "理學院 Science",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "782": {
+   "code": "782",
+   "name": "電子物理學士學位學程",
+   "group": "理學院 Science",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "751": {
+   "code": "751",
+   "name": "應用數學系",
+   "group": "理學院 Science",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "752": {
+   "code": "752",
+   "name": "心理學系",
+   "group": "理學院 Science",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "753": {
+   "code": "753",
+   "name": "資訊科學系",
+   "group": "理學院 Science",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "754": {
+   "code": "754",
+   "name": "神經科學研究所",
+   "group": "理學院 Science",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "755": {
+   "code": "755",
+   "name": "應用物理研究所",
+   "group": "理學院 Science",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "971": {
+   "code": "971",
+   "name": "資訊科學系碩士在職專班",
+   "group": "理學院 Science",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "972": {
+   "code": "972",
+   "name": "數學教學碩士在職專班",
+   "group": "理學院 Science",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "761": {
+   "code": "761",
+   "name": "社群網路與人智計算國際研究生博士學位學程",
+   "group": "理學院 Science",
+   "levels": [
+    "博士班"
+   ]
+  },
+  "203": {
+   "code": "203",
+   "name": "外交學系",
+   "group": "國際事務學院 International Affairs",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "253": {
+   "code": "253",
+   "name": "外交學系",
+   "group": "國際事務學院 International Affairs",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "260": {
+   "code": "260",
+   "name": "東亞研究所",
+   "group": "國際事務學院 International Affairs",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "263": {
+   "code": "263",
+   "name": "俄羅斯研究所",
+   "group": "國際事務學院 International Affairs",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "861": {
+   "code": "861",
+   "name": "日本研究碩士學位學程",
+   "group": "國際事務學院 International Affairs",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "862": {
+   "code": "862",
+   "name": "國際研究英語碩士學位學程",
+   "group": "國際事務學院 International Affairs",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "922": {
+   "code": "922",
+   "name": "外交學系戰略與國際事務碩士在職專班",
+   "group": "國際事務學院 International Affairs",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "981": {
+   "code": "981",
+   "name": "國家安全與大陸研究碩士在職專班",
+   "group": "國際事務學院 International Affairs",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "863": {
+   "code": "863",
+   "name": "日本研究博士學位學程",
+   "group": "國際事務學院 International Affairs",
+   "levels": [
+    "博士班"
+   ]
+  },
+  "102": {
+   "code": "102",
+   "name": "教育學系",
+   "group": "教育學院 Education",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "1T3": {
+   "code": "1T3",
+   "name": "師資培育中心",
+   "group": "教育學院 Education",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "900": {
+   "code": "900",
+   "name": "教育學院",
+   "group": "教育學院 Education",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "152": {
+   "code": "152",
+   "name": "教育學系",
+   "group": "教育學院 Education",
+   "levels": [
+    "碩士班",
+    "博士班"
+   ]
+  },
+  "157": {
+   "code": "157",
+   "name": "幼兒教育研究所",
+   "group": "教育學院 Education",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "171": {
+   "code": "171",
+   "name": "教育行政與政策研究所",
+   "group": "教育學院 Education",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "172": {
+   "code": "172",
+   "name": "輔導與諮商碩士學位學程",
+   "group": "教育學院 Education",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "911": {
+   "code": "911",
+   "name": "學校行政碩士在職專班",
+   "group": "教育學院 Education",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "ZU1": {
+   "code": "ZU1",
+   "name": "創新國際學院學士班",
+   "group": "創新國際學院 International College of Innovation",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "ZM1": {
+   "code": "ZM1",
+   "name": "全球傳播與創新科技碩士學位學程",
+   "group": "創新國際學院 International College of Innovation",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "783": {
+   "code": "783",
+   "name": "人工智慧應用學士學位學程",
+   "group": "資訊學院 College of Informatics",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "ZA0": {
+   "code": "ZA0",
+   "name": "資訊學院",
+   "group": "資訊學院 College of Informatics",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "791": {
+   "code": "791",
+   "name": "資訊安全碩士學位學程",
+   "group": "資訊學院 College of Informatics",
+   "levels": [
+    "碩士班"
+   ]
+  },
+  "ZC0": {
+   "code": "ZC0",
+   "name": "X實驗學院",
+   "group": "X實驗學院 The Xperimental College",
+   "levels": [
+    "學士班"
+   ]
+  },
+  "NU1": {
+   "code": "NU1",
+   "name": "運動產業與文化學士學位學程",
+   "group": "X實驗學院 The Xperimental College",
+   "levels": [
+    "學士班"
+   ]
+  }
+ }
+}

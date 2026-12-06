@@ -1,0 +1,53 @@
+{
+  "id": "308-113-115",
+  "dept": "308",
+  "deptName": "風險管理與保險學系",
+  "deptShort": "風管",
+  "degree": "學士班",
+  "entryYears": [113, 114, 115],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 51 學分（16 科）、最低畢業總學分 128、先修關係、指定開課單位（本系／本院）、全民國防不計畢業學分、體育選修最多採計 2 學分。通識另依全校《通識課程架構表》檢查各領域學分與 28 學分上限；大學英文、體育等校定共同課程請另查教務處規定。科目代碼（前 6 碼）依 1141–1151 開課資料核對，用來分辨同名但不同科目的課程（例如商院選修「保險學」300921 不計入必修「保險學」308001）。",
+  "source": {
+    "title": "政大風險管理與保險學系【學士班】專業必修科目表一覽表（113-115 學年度入學學生適用）",
+    "url": "https://rmi.nccu.edu.tw/zh_tw/Curriculum/Curriculum1/course1",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {
+    "dept": { "label": "需為本系開課", "units": ["308"] },
+    "college": {
+      "label": "需為本院（商學院）開課",
+      "unitPrefixes": ["3"],
+      "targetIncludes": ["國貿", "金融", "會計", "統計", "企管", "資管", "財管", "風管", "商院", "商學院"]
+    }
+  },
+  "creditRules": [
+    { "type": "exclude", "units": ["7S1"], "names": ["全民國防教育軍事訓練"], "label": "全民國防教育軍事訓練不採計畢業學分" },
+    { "type": "cap", "units": ["6S2"], "max": 2, "label": "體育選修最多採計 2 學分" }
+  ],
+  "specialRules": [
+    "本系專業必修課程非經系主任核可，不得至外系修習。",
+    "「全民國防教育軍事訓練」課程不採計為畢業學分；體育選修課採計 2 學分為畢業學分。",
+    "必(群)修科目單學期課程，修習全學年上學期科目學分數逾規定上限時，依本表所訂該科目學分數採計學分，修習該科目下學期課程亦計入本系選修學分計算。"
+  ],
+  "requirements": [
+    { "id": "calculus", "name": "微積分", "credits": 6, "semesters": 2, "suggest": ["1-1", "1-2"], "scope": "dept", "names": ["微積分"], "codes": ["308002"], "companions": ["微積分實習"], "note": "院共同必修（3學分）；全學年課程" },
+    { "id": "econ", "name": "經濟學", "credits": 6, "semesters": 2, "suggest": ["1-1", "1-2"], "scope": "college", "names": ["經濟學"], "codes": ["000219"], "note": "院共同必修；全學年課程" },
+    { "id": "civil", "name": "民法概要", "credits": 2, "semesters": 1, "suggest": ["1-1"], "scope": "dept", "names": ["民法概要"], "codes": ["308003"] },
+    { "id": "acct1", "name": "初級會計學（一）", "credits": 3, "semesters": 1, "suggest": ["1-1"], "scope": "college", "names": ["初級會計學（一）"], "codes": ["000314"], "note": "院共同必修" },
+    { "id": "insurance", "name": "保險學", "credits": 3, "semesters": 1, "suggest": ["1-1"], "scope": "dept", "names": ["保險學"], "codes": ["308001"] },
+    { "id": "riskmgmt", "name": "風險管理", "credits": 3, "semesters": 1, "suggest": ["2-1"], "scope": "dept", "names": ["風險管理"], "codes": ["308044"] },
+    { "id": "ethics", "name": "企業倫理與社會責任", "credits": 1, "semesters": 1, "suggest": [], "scope": "college", "names": ["企業倫理與社會責任"], "codes": ["000361"], "note": "院共同必修；科目表未標建議年級，開課資料註明限大三以上修習" },
+    { "id": "life", "name": "人壽保險", "credits": 3, "semesters": 1, "suggest": ["2-1"], "scope": "dept", "names": ["人壽保險"], "codes": ["308016"] },
+    { "id": "stat1", "name": "統計學（一）", "credits": 3, "semesters": 1, "suggest": ["2-1"], "scope": "college", "names": ["統計學（一）"], "codes": ["000359"], "note": "院共同必修" },
+    { "id": "property", "name": "財產保險", "credits": 3, "semesters": 1, "suggest": ["2-2"], "scope": "dept", "names": ["財產保險"], "codes": ["308010"] },
+    { "id": "stat2", "name": "統計學（二）", "credits": 3, "semesters": 1, "suggest": ["2-2"], "scope": "college", "names": ["統計學（二）"], "codes": ["000360"], "note": "院共同必修" },
+    { "id": "contract", "name": "保險契約法", "credits": 3, "semesters": 1, "suggest": ["3-1"], "scope": "dept", "names": ["保險契約法"], "codes": ["308041"], "prereq": ["insurance", "life", "civil"], "prereqNote": "科目表備註：先修保險學、人壽保險、民法概要" },
+    { "id": "actuarial", "name": "精算數學", "credits": 3, "semesters": 1, "suggest": ["3-1"], "scope": "dept", "names": ["精算數學"], "codes": ["308043"] },
+    { "id": "reins", "name": "再保險", "credits": 3, "semesters": 1, "suggest": ["3-2"], "scope": "dept", "names": ["再保險"], "codes": ["308018"], "prereq": ["insurance"], "prereqNote": "科目表備註：先修保險學" },
+    { "id": "social", "name": "社會保險", "credits": 3, "semesters": 1, "suggest": ["3-2"], "scope": "dept", "names": ["社會保險"], "codes": ["308013"] },
+    { "id": "pension", "name": "退休金制度管理與理財規劃", "credits": 3, "semesters": 1, "suggest": ["4-1"], "scope": "dept", "names": ["退休金制度管理與理財規劃"], "codes": ["308020"], "note": "建議學期依 1141／1151 開課對象（風管四、上學期開課）" }
+  ]
+}

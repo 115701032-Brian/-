@@ -1,0 +1,37 @@
+{
+ "semesters": {
+  "1141": {
+   "sem": "1141",
+   "published": true,
+   "count": 1719,
+   "updated": "2026-12-06 17:53",
+   "failedUnits": [],
+   "file": "courses/1141.json"
+  },
+  "1142": {
+   "sem": "1142",
+   "published": true,
+   "count": 1709,
+   "updated": "2026-12-06 17:53",
+   "failedUnits": [],
+   "file": "courses/1142.json"
+  },
+  "1151": {
+   "sem": "1151",
+   "published": true,
+   "count": 1732,
+   "updated": "2026-12-06 17:53",
+   "failedUnits": [],
+   "file": "courses/1151.json"
+  },
+  "1152": {
+   "sem": "1152",
+   "published": false,
+   "count": 0,
+   "updated": "2026-12-06 17:53",
+   "failedUnits": []
+  }
+ },
+ "source": "政大全校課程查詢 https://qrysub.nccu.edu.tw/（API: es.nccu.edu.tw/course）",
+ "scope": "學士班可修課程（已排除純碩博士班課程）"
+}

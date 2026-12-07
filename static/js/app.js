@@ -516,18 +516,28 @@
 
   // ---------- 4 AI ----------
   function condKey(c) {
-    return JSON.stringify([c.type, c.semester, c.days, c.periods, c.keyword, c.min, c.max, c.value]);
+    const semester = c.semester || 'all';
+    if (c.type === 'forbid_time' || c.type === 'avoid_time') {
+      const days = [...new Set((c.days || []).map(Number))].sort((a, b) => a - b);
+      const periods = [...new Set((c.periods || []).map((p) => String(p).toUpperCase()))]
+        .sort((a, b) => PERIODS.indexOf(a) - PERIODS.indexOf(b));
+      return JSON.stringify([c.type, semester, days, periods]);
+    }
+    if (c.type === 'credit_range' || c.type === 'target_credits' || c.type === 'compact') {
+      return JSON.stringify([c.type, semester]);
+    }
+    if (c.keyword != null) return JSON.stringify([c.type, semester, String(c.keyword).normalize('NFKC').trim().toLocaleLowerCase()]);
+    return JSON.stringify([c.type, semester]);
   }
   function addConditions(hard, prefs) {
-    const add = (list, item) => {
-      if (item.type === 'credit_range' || item.type === 'target_credits') {
-        const i = list.findIndex((x) => x.type === item.type && x.semester === item.semester);
-        if (i >= 0) { list[i] = item; return; }
-      }
-      if (!list.some((x) => condKey(x) === condKey(item))) list.push(item);
+    const add = (kind, item) => {
+      const key = condKey(item);
+      state.conditions.hard = state.conditions.hard.filter((x) => condKey(x) !== key);
+      state.conditions.prefs = state.conditions.prefs.filter((x) => condKey(x) !== key);
+      state.conditions[kind].push(item);
     };
-    hard.forEach((x) => add(state.conditions.hard, x));
-    prefs.forEach((x) => add(state.conditions.prefs, x));
+    hard.forEach((x) => add('hard', x));
+    prefs.forEach((x) => add('prefs', x));
   }
   const SEM_TEXT = { all: '上下學期', 1: '上學期', 2: '下學期' };
   function condText(c) {
@@ -688,13 +698,21 @@
       if (found) {
         // 與尚未確認的條件合併（同類條件以新的為準）
         const prev = state.aiPending || { hard: [], prefs: [] };
-        const merge = (old, add) => {
-          const out = old.filter((o) => !add.some((n) => condKey(n) === condKey(o) ||
-            (['credit_range', 'target_credits'].includes(n.type) && n.type === o.type && n.semester === o.semester)));
-          return out.concat(add.map((c) => ({ ...c, keep: true })));
-        };
+        const incoming = [
+          ...r.preferences.map((c) => ({ ...c, keep: true, kind: 'prefs' })),
+          ...r.hard_constraints.map((c) => ({ ...c, keep: true, kind: 'hard' })),
+        ];
+        const incomingKeys = new Set(incoming.map(condKey));
+        const merged = new Map();
+        for (const item of [...prev.hard.map((c) => ({ ...c, kind: 'hard' })),
+          ...prev.prefs.map((c) => ({ ...c, kind: 'prefs' }))]) {
+          const key = condKey(item);
+          if (!incomingKeys.has(key) && !merged.has(key)) merged.set(key, item);
+        }
+        for (const item of incoming) merged.set(condKey(item), item);
         state.aiPending = { warnings: r.warnings, model: r.model,
-          hard: merge(prev.hard, r.hard_constraints), prefs: merge(prev.prefs, r.preferences) };
+          hard: [...merged.values()].filter((c) => c.kind === 'hard').map(({ kind, ...c }) => c),
+          prefs: [...merged.values()].filter((c) => c.kind === 'prefs').map(({ kind, ...c }) => c) };
       }
       let note = found ? `整理出 ${found} 項條件：${[...r.hard_constraints, ...r.preferences].map((c) => c.text).join('、')}（請在下方確認）` : '';
       if (r.fallback_from) note = [note, `（${r.fallback_from} 忙碌，這次改用 ${r.model} 回答）`].filter(Boolean).join('\n');
@@ -781,9 +799,8 @@
   function confirmAI() {
     const p = state.aiPending;
     const strip = (c) => { const { keep, ...rest } = c; return rest; };
-    const hard = [], prefs = [];
-    for (const c of p.hard) if (c.keep) (['forbid_time', 'credit_range', 'must_include', 'must_exclude'].includes(c.type) ? hard : prefs).push(strip(c));
-    for (const c of p.prefs) if (c.keep) (['forbid_time', 'credit_range', 'must_include', 'must_exclude'].includes(c.type) ? hard : prefs).push(strip(c));
+    const hard = p.hard.filter((c) => c.keep).map(strip);
+    const prefs = p.prefs.filter((c) => c.keep).map(strip);
     addConditions(hard, prefs);
     state.aiPending = null;
     state.chat.push({ role: 'system', content: `已確認 ${hard.length} 項硬限制、${prefs.length} 項偏好，並重新排課（保留鎖定班次）` });
@@ -862,21 +879,42 @@
   const c = ctx();
 
   // 產生多個可行方案
-  const opts = S.autoScheduleOptions(c, 5);
+  let opts;
+  try {
+    opts = S.autoScheduleOptions(c, 5);
+  } catch (error) {
+    console.error('一鍵排課失敗', error);
+    alert(`排課時發生錯誤：${error.message}`);
+    return;
+  }
+  if (!opts || !opts.length) {
+    alert('目前沒有找到可用的排課方案，請調整排課範圍或條件後重試。');
+    return;
+  }
   const res = opts[0];
 
   if (!res.ok) {
+    const conflicts = res.lockConflicts || [];
+    const conditionConflicts = res.conditionConflicts || [];
     state.lastRun = {
       at: Date.now(),
-      lockConflicts: res.lockConflicts || []
+      lockConflicts: conflicts,
+      conditionConflicts,
+      error: conflicts.length || conditionConflicts.length ? '' : '目前無法產生排課方案，請檢查課程資料及排課條件。',
     };
 
     state.options = null;
 
     // 顯示鎖定課程之間的衝堂
-    const conflicts = res.lockConflicts || [];
-
-    if (conflicts.length) {
+    if (conditionConflicts.length) {
+      const messages = conditionConflicts.map((x) =>
+        `【${TERM_NAME[x.term]}】「${x.name}」已鎖定在禁排時段 ${x.slots.join('、')}`);
+      alert(
+        '現有鎖定課程與硬限制衝突，因此沒有套用不符合條件的方案。\n\n' +
+        messages.join('\n') +
+        '\n\n請先解除或更換衝突課程，再重新排課。'
+      );
+    } else if (conflicts.length) {
       const messages = conflicts.map((x) => {
         const names = x.names || ['未知課程', '未知課程'];
         const slots = x.slots && x.slots.length
@@ -1101,12 +1139,21 @@
     const scope = activeTerms().length === 2 ? '上下學期' : TERM_NAME[activeTerms()[0]];
     if (!lr) { el.innerHTML = `<div class="report hint">按「一鍵排課」依畢業規則、年級與已確認條件安排${scope}；也可從下方查課手動加入。</div>`; return; }
     const when = new Date(lr.at).toLocaleTimeString('zh-TW', { hour12: false });
-    if (lr.lockConflicts) {
+    if (lr.conditionConflicts && lr.conditionConflicts.length) {
+      el.innerHTML = `<div class="report notice bad"><b>硬限制與鎖定課程衝突，未套用新方案（${when}）</b>：
+        ${lr.conditionConflicts.map((c) => `<div>【${TERM_NAME[c.term]}】「${h(c.name)}」與禁排時段衝突：${h(c.slots.join('、'))}</div>`).join('')}</div>`;
+      return;
+    }
+    if (lr.lockConflicts && lr.lockConflicts.length) {
       el.innerHTML = `<div class="report notice bad"><b>鎖定的課程彼此衝突，無法重排（${when}）</b>。請決定解鎖哪一門：
         ${lr.lockConflicts.map((c) => `<div class="lock-choice">${TERM_NAME[c.term]}：「${h(c.names[0])}」與「${h(c.names[1])}」
         ${c.dup ? '為同一科目' : `在 ${c.slots.join('、')} 衝堂`}
         <button class="btn small" data-act="unlock" data-term="${c.term}" data-id="${c.ids[0]}">解鎖 ${h(c.names[0])}</button>
         <button class="btn small" data-act="unlock" data-term="${c.term}" data-id="${c.ids[1]}">解鎖 ${h(c.names[1])}</button></div>`).join('')}</div>`;
+      return;
+    }
+    if (lr.error) {
+      el.innerHTML = `<div class="report notice bad"><b>${h(lr.error)}</b>（${when}）</div>`;
       return;
     }
     el.innerHTML = `<div class="report"><b>上次排課結果（${when}）</b>：考慮 ${lr.searched} 項需求，搜尋 ${Math.min(lr.nodes, lr.nodeLimit)} 個節點

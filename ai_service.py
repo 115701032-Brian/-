@@ -54,8 +54,9 @@ reply 是你對學生說的話：先直接回應他說的內容（打招呼就�
 學期 semester："all"=上下學期都適用，"1"=上學期，"2"=下學期。
 
 區分規則：
-- 「不能」「不行」「一定不要」「要打工」等不可違反的條件放進 hard_constraints。
+- 「不能」「不行」「不要排課」「不排課」「一定不要」「要打工」等不可違反的條件放進 hard_constraints。
 - 「盡量」「能避就避」「希望」「想」等可以妥協的條件放進 preferences。
+- 同一句若明確表示「不要／不能排」，即使沒有「一定」也屬硬限制；只有出現「盡量」「希望」等可妥協語氣才屬偏好。
 - 已確認條件裡已經有的，不要重複，除非學生要修改。
 
 只輸出一個 JSON 物件，不要任何其他文字，格式如下：
@@ -63,7 +64,7 @@ reply 是你對學生說的話：先直接回應他說的內容（打招呼就�
   "reply": "對學生說的話（繁體中文，自然口語）",
   "questions": ["最多 3 個追問，資訊足夠時給空陣列"],
   "hard_constraints": [
-    {"type": "forbid_time", "days": [5], "periods": [], "semester": "all", "text": "週五不排課"},
+    {"type": "forbid_time", "days": [5], "periods": [], "semester": "all", "text": "週五不要排課"},
     {"type": "credit_range", "min": 16, "max": 22, "semester": "all", "text": "每學期 16–22 學分"},
     {"type": "must_include", "keyword": "課名關鍵字", "semester": "all", "text": "一定要修…"},
     {"type": "must_exclude", "keyword": "課名關鍵字", "semester": "all", "text": "不修…"}

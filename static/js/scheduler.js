@@ -605,6 +605,12 @@
       }
     }
     guanTerm(2);
+    const conditionConflicts = [];
+    for (const t of terms) for (const sec of locked[t]) {
+      const slots = effectiveSlots(sec, sds[t]).filter((slot) => conds[t].forbid.has(slot));
+      if (slots.length) conditionConflicts.push({ term: t, id: sec.id, name: sec.name, slots });
+    }
+    if (conditionConflicts.length) return { ok: false, conditionConflicts };
     const lockConflicts = [];
     for (const t of terms) {
       const L = locked[t];
@@ -700,7 +706,7 @@
     // 3) 篩掉不可行的班次，記錄原因
     for (const d of demands) {
       d.options = [];
-      const st = (filterStats[d.key] = { blocked: [], forbidden: 0, locked: 0, excluded: 0, taken: 0, total: 0 });
+      const st = (filterStats[d.key] = { blocked: [], forbidden: 0, forbiddenRules: new Set(), locked: 0, excluded: 0, taken: 0, total: 0 });
       for (const t of d.terms) {
         if (!pub[t]) continue;
         const cond = conds[t];
@@ -721,7 +727,12 @@
           if (el.level === 'blocked') { st.blocked.push(el.reasons.join('；')); continue; }
           if (cond.exclude.some((k) => sec.name.includes(k)) || isDeclined(t, sec.code)) { st.excluded++; continue; }
           const eff = effectiveSlots(sec, sds[t]);
-          if (eff.some((s) => cond.forbid.has(s))) { st.forbidden++; continue; }
+          const blockedSlots = eff.filter((s) => cond.forbid.has(s));
+          if (blockedSlots.length) {
+            st.forbidden++;
+            for (const slot of blockedSlots) st.forbiddenRules.add(cond.forbid.get(slot));
+            continue;
+          }
           if (eff.some((s) => lockedSlots.has(s)) || lockedCodes.has(sec.code)) { st.locked++; continue; }
           // 備註擋修：沒修過先修課 → 選課系統會擋；備註先修（非擋修）沒修過 → 盡量不排
           const np = notePrereqIssues(sec, catalog, records, realCodes[t], t === 2 ? [...locked[1], ...fixed[1]] : []);
@@ -743,7 +754,17 @@
           if (t === 1 && active.has(2) && pub[2]) {
             const p2 = transferOf(sec, sds[2]);
             if (p2 && repeatOf(p2)) opt.partnerRepeat = p2; // 下學期會被轉檔，但屬重複修習 → 不佔課表，另外提醒
-            else if (p2) { opt.partner = p2; opt.partnerEff = effectiveSlots(p2, sds[2]); }
+            else if (p2) {
+              const partnerEff = effectiveSlots(p2, sds[2]);
+              const partnerBlocked = partnerEff.filter((slot) => conds[2].forbid.has(slot));
+              if (partnerBlocked.length) {
+                st.forbidden++;
+                for (const slot of partnerBlocked) st.forbiddenRules.add(conds[2].forbid.get(slot));
+                continue;
+              }
+              opt.partner = p2;
+              opt.partnerEff = partnerEff;
+            }
           }
           d.options.push(opt);
         }
@@ -883,6 +904,11 @@
 
     // 5) 組出新課表
     const newPlan = { 1: [], 2: [] };
+    const sectionsFor = (t) => {
+      const entries = active.has(t) ? newPlan[t] : (plan[t] || []);
+      return entries.filter((e) => !e.pending).map((e) => sds[t] && sds[t].byId[e.id]).filter(Boolean);
+    };
+    const selectedCredits = (t) => sectionsFor(t).reduce((sum, sec) => sum + sec.credits, 0);
     for (const t of terms) for (const s of locked[t]) {
       const ae = autoEnroll.find((a) => a.id === s.id);
       const entry = { id: s.id, locked: true, origin: ae ? 'auto-enroll' : (plan[t].find((e) => e.id === s.id) || {}).origin || 'manual' };
@@ -910,15 +936,10 @@
         genedTotal += credits;
       };
       for (const r of records || []) if (r.status !== STATUS.FAILED) addGenedCredits(r);
-      const sectionsFor = (t) => {
-        const entries = active.has(t) ? newPlan[t] : (plan[t] || []);
-        return entries.filter((e) => !e.pending).map((e) => sds[t] && sds[t].byId[e.id]).filter(Boolean);
-      };
       for (const t of [1, 2]) for (const sec of sectionsFor(t)) {
         if (!inRecords(t, sec)) addGenedCredits(sec);
       }
 
-      const selectedCredits = (t) => sectionsFor(t).reduce((sum, sec) => sum + sec.credits, 0);
       const selectedForTerm = (t) => sectionsFor(t);
       const allSelected = () => [1, 2].flatMap(selectedForTerm);
       for (const domain of N.genedLimits(profile.dept)) {
@@ -1038,7 +1059,10 @@
       }
       if (st.blocked.length) reasons.push(`${st.blocked.length} 班不符選課資格：${[...new Set(st.blocked)].slice(0, 2).join('；')}`);
       if (st.excluded) reasons.push(`${st.excluded} 班因「不修」條件或你移除的必修灌檔而排除`);
-      if (st.forbidden) reasons.push(`${st.forbidden} 班落在禁排時段`);
+      if (st.forbidden) {
+        const rules = [...st.forbiddenRules].filter(Boolean);
+        reasons.push(`${st.forbidden} 班與硬限制${rules.length ? `「${rules.join('」、「')}」` : '的禁排時段'}衝突，已排除`);
+      }
       if (st.locked) reasons.push(`${st.locked} 班與鎖定／灌檔課程衝堂、同名，或同類別每學期限修一門`);
       if (st.taken) reasons.push(`${st.taken} 班與你修過／正在修的課同名且學期別相同（重複修習）`);
       const left = d.options.length;

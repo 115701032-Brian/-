@@ -200,7 +200,40 @@ test('情境2：週五禁排＋早八避開，套用到上下學期', () => {
     }
   }
 });
-
+test('硬限制：實習時段也禁排，必修無班可選時說明衝突原因', () => {
+  const testCatalog = { ...catalog, sems: { ...catalog.sems } };
+  for (const term of [1, 2]) {
+    const sem = '114' + term;
+    const source = catalog.sems[sem];
+    const sections = source.sections.map((sec) => {
+      const match = A.matchRequirement(rule, sec);
+      if (!match || !match.req || match.req.id !== 'life') return sec;
+      return { ...sec, facts: { ...(sec.facts || {}), ta_slots: ['五7'] }, _eff: null, _extra: null };
+    });
+    testCatalog.sems[sem] = S.indexSemester(sem, sections);
+  }
+  const cond = { hard: [{ type: 'forbid_time', days: [5], periods: [], semester: 'all', text: '週五不要排課' }] };
+  const res = S.autoSchedule({ ...ctxFor('114', { 1: [], 2: [] }, cond), catalog: testCatalog });
+  assert.ok(res.ok);
+  for (const t of [1, 2]) {
+    const sd = testCatalog.sems['114' + t];
+    for (const e of res.plan[t]) {
+      assert.ok(!S.effectiveSlots(sd.byId[e.id], sd).some((slot) => slot[0] === '五'), `${e.id} 的正課或實習排在週五`);
+    }
+  }
+  const missed = res.unscheduled.find((item) => item.key === 'life');
+  assert.ok(missed, '衝突的必修應列入未排清單');
+  assert.ok(missed.reasons.some((reason) => /硬限制.*週五不要排課/.test(reason)), missed.reasons.join('；'));
+});
+test('硬限制：既有鎖定課與禁排時段衝突時不產生違反條件的方案', () => {
+  const sd = catalog.sems['1141'];
+  const friday = sd.sections.find((sec) => S.effectiveSlots(sec, sd).some((slot) => slot[0] === '五'));
+  assert.ok(friday, '測試資料需有週五課程');
+  const cond = { hard: [{ type: 'forbid_time', days: [5], periods: [], semester: 'all', text: '週五不要排課' }] };
+  const res = S.autoSchedule(ctxFor('114', { 1: [{ id: friday.id, locked: true }], 2: [] }, cond));
+  assert.strictEqual(res.ok, false);
+  assert.ok(res.conditionConflicts.some((conflict) => conflict.id === friday.id));
+});
 test('情境3：鎖定必修＋手動換到衝堂班次 → 偵測衝突 → 重排保留鎖定', () => {
   const sd = catalog.sems['1141'];
   const life = sd.sections.find((s) => s.name === '人壽保險');

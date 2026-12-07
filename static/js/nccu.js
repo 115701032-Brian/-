@@ -81,6 +81,17 @@
     return '';
   }
 
+  function genedUnitCategory(item, units) {
+    const code = String(item.unit || '');
+    const unit = units && units[code];
+    const source = String((unit && unit.name) || code);
+    const label = source.replace(/^[A-Z0-9]{2,4}\s*/i, '').trim();
+    return label.includes('通識') ? label : '';
+  }
+  function courseTypeLabels(item, units) {
+    return [...new Set([item.kind, genedUnitCategory(item, units)].map((s) => String(s || '').trim()).filter(Boolean))];
+  }
+
   // ---------- 通識 ----------
 
   const GENED = [
@@ -459,7 +470,7 @@
   }
 
   const Nccu = { SOURCES, RULES, ONE_PER_TERM, GENED, GENED_TOTAL, INFO_EXEMPT_DEPTS,
-    cleanCode, code6, code9th, secPart, recPart, isRepeat, termCategory, genedDomain, genedLimits,
+    cleanCode, code6, code9th, secPart, recPart, isRepeat, termCategory, genedUnitCategory, courseTypeLabels, genedDomain, genedLimits,
     creditLimits, fullYearPart1Status, targetsMine, guanDangFor, enrichRecords, collegeKey, englishGuanDang, isGraduateOnly, teacherRandom, notePrereqs, checkNotePrereqs,
     sameCourse, checkSysPrereqs, settingLimits };
   root.Nccu = Nccu;

@@ -50,6 +50,14 @@ test('課程查詢篩選：星期與節次採 AND，且不限條件不影響結�
   assert.ok(!S.matchesSearchFilters(section, { day: '二', period: '5' }));
   assert.ok(!S.matchesSearchFilters(section, { day: '一', period: '3' }));
 });
+test('通識開課單位名稱歸入課程類型，非通識單位維持原類型', () => {
+  const section = { unit: '2S5', kind: '選修' };
+  assert.strictEqual(N.genedUnitCategory(section, catalog.units), '自然科學類通識');
+  assert.deepStrictEqual(N.courseTypeLabels(section, catalog.units), ['選修', '自然科學類通識']);
+  assert.deepStrictEqual(N.courseTypeLabels({ unit: '308', kind: '必修' }, catalog.units), ['必修']);
+  assert.strictEqual(N.genedUnitCategory({ unit: '2S5自然科學類通識' }, {}), '自然科學類通識');
+  assert.strictEqual(N.genedUnitCategory({ unit: '2S9' }, { '2S9': { name: '跨領域通識課程' } }), '跨領域通識課程');
+});
 test('應用數學系 113–115 入學規則包含基礎必修且不設擋修', () => {
   assert.deepStrictEqual(mathRule.entryYears, [113, 114, 115]);
   const indexEntry = read('rules/index.json').rules.find((r) => r.dept === '701' && r.entryYears.includes(113));

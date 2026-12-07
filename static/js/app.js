@@ -176,6 +176,12 @@
   /** 學則的每學期學分上下限（依年級與輔系／雙主修） */
   function officialLimits() { return N.creditLimits(state.profile.grade, state.profile.extra); }
   function unitName(code) { return (D.units[code] && D.units[code].name) || code || ''; }
+  function searchUnitName(code) {
+    const name = unitName(code);
+    const category = N.genedUnitCategory({ unit: code }, D.units);
+    const remaining = category ? name.replace(category, '').trim() : name;
+    return remaining === String(code) ? '' : remaining;
+  }
   function deptName() {
     const c = state.profile.dept;
     return (D.units[c] && D.units[c].name) || (rule && String(rule.deptName).replace(/[（(].*$/, '')) || c;
@@ -1334,7 +1340,10 @@
   function fillUnits() {
     const used = new Set();
     for (const sd of Object.values(D.catalog.sems)) for (const s of sd.sections) used.add(s.unit);
-    $('#q-unit').innerHTML = '<option value="">全部開課單位</option>' + [...used].sort().map((c) => `<option value="${c}">${c} ${h(unitName(c))}</option>`).join('');
+    $('#q-unit').innerHTML = '<option value="">全部開課單位</option>' + [...used].sort().map((c) => {
+      const name = searchUnitName(c);
+      return `<option value="${c}">${c}${name ? ` ${h(name)}` : ''}</option>`;
+    }).join('');
   }
 
   function fillSearchFilters() {
@@ -1344,6 +1353,37 @@
       DAYS.map((day) => `<option value="${day}">星期${day}</option>`).join('');
     $('#q-period').innerHTML = '<option value="">不限節次</option>' +
       PERIODS.filter((period) => periods.has(period)).map((period) => `<option value="${period}">${period}</option>`).join('');
+    const kindSelect = $('#q-kind');
+    const existingKinds = new Set([...kindSelect.options].map((option) => option.value));
+    const genedKinds = [...new Set(sections.map((s) => N.genedUnitCategory(s, D.units)).filter(Boolean))]
+      .filter((kind) => !existingKinds.has(kind))
+      .sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+    kindSelect.insertAdjacentHTML('beforeend', genedKinds.map((kind) => `<option value="${h(kind)}">${h(kind)}</option>`).join(''));
+  }
+
+  function searchAddButtons(sec) {
+    return [1, 2].map((targetTerm) => {
+      const targetInfo = termInfo(targetTerm);
+      const targetSection = targetInfo.sd.published && targetInfo.sd.byId[sec.id];
+      return targetSection
+        ? `<button class="btn small" data-act="add" data-term="${targetTerm}" data-sem="${targetInfo.dataCode}" data-id="${targetSection.id}">加入${TERM_NAME[targetTerm]}</button>`
+        : `<button class="btn small" type="button" disabled title="此課程目前沒有${TERM_NAME[targetTerm]}的對應班次">加入${TERM_NAME[targetTerm]}</button>`;
+    }).join('');
+  }
+
+  function searchWarnings(sec, term) {
+    const realSem = Number(term ? semCodes()[term] : sec.sem);
+    const records = allRecords();
+    const taken = records.filter((r) => r.status !== STATUS.FAILED && Number(r.sem) < realSem);
+    const earlier = term === 2
+      ? state.plan[1].filter((e) => !e.pending).map((e) => semData(1).byId[e.id]).filter(Boolean) : [];
+    const rep = taken.find((r) => N.isRepeat(sec, r));
+    const np = S.notePrereqIssues(sec, D.catalog, records, realSem, earlier).filter((x) => x.missing);
+    const npHard = np.find((x) => x.hard);
+    return (rep ? `<span class="chip bad" title="${h(`${rep.sem}「${rep.name}」：同名且科目代碼第 9 碼相同，再修不計學分`)}">已修過（重複修習）</span>` : '') +
+      (npHard ? `<span class="chip bad" title="${h(npHard.text)}">擋修：未修 ${h(npHard.missing.join('、'))}</span>`
+        : np.length ? `<span class="chip warn" title="${h(np[0].text)}">先修：未修 ${h(np[0].missing.join('、'))}</span>` : '') +
+      (sec.tran === '必修灌檔' ? '<span class="chip info">必修灌檔</span>' : '');
   }
 
   function doSearch() {
@@ -1362,52 +1402,26 @@
       if (q && !(s.name.toLowerCase().includes(q) || s.id.includes(q) || s.teacher.includes(q))) return false;
       if (unit && s.unit !== unit && !(s.alsoUnits || []).includes(unit)) return false;
       if (!S.matchesSearchFilters(s, searchFilters)) return false;
-      if (kind === '通識' && !s.unit.startsWith('2S')) return false;
-      if (kind === '體育' && !s.unit.startsWith('6S')) return false;
-      if (['必修', '選修', '群修'].includes(kind) && s.kind !== kind) return false;
       if (kind === '需求') { const m = A.matchRequirement(rule, s); if (!m || !m.req) return false; }
+      else if (kind === '通識') {
+        if (!N.genedUnitCategory(s, D.units) && !String(s.unit || '').startsWith('2S') && s.kind !== '通識') return false;
+      } else if (kind === '體育') {
+        if (!String(s.unit || '').startsWith('6S')) return false;
+      } else if (kind && !N.courseTypeLabels(s, D.units).includes(kind)) return false;
       return true;
     });
     const LIMIT = 150;
     $('#search-msg').textContent = `${semLabel(sem)}：找到 ${rows.length} 個班次${rows.length > LIMIT ? `，只顯示前 ${LIMIT} 筆，請加上條件縮小範圍` : ''}。`;
-    // 重複修習：以前學期修過／正在修、同名且科目代碼第 9 碼相同
-    const realSem = Number(mode === 'plan' ? semCodes()[term] : sem);
-    const taken = allRecords().filter((r) => r.status !== STATUS.FAILED && Number(r.sem) < realSem);
-    const recsAll = allRecords();
-    const earlier = mode === 'plan' && Number(term) === 2
-      ? state.plan[1].filter((e) => !e.pending).map((e) => semData(1).byId[e.id]).filter(Boolean) : [];
-    const extraChips = (s) => {
-      const rep = taken.find((r) => N.isRepeat(s, r));
-      const np = S.notePrereqIssues(s, D.catalog, recsAll, realSem, earlier).filter((x) => x.missing);
-      const npHard = np.find((x) => x.hard);
-      return (rep ? `<span class="chip bad" title="${h(`${rep.sem}「${rep.name}」：同名且科目代碼第 9 碼相同，再修不計學分`)}">已修過（重複修習）</span>` : '') +
-        (npHard ? `<span class="chip bad" title="${h(npHard.text)}">擋修：未修 ${h(npHard.missing.join('、'))}</span>`
-          : np.length ? `<span class="chip warn" title="${h(np[0].text)}">先修：未修 ${h(np[0].missing.join('、'))}</span>` : '') +
-        (s.tran === '必修灌檔' ? `<span class="chip info" title="開課對象的學生由學校自動加入">必修灌檔</span>` : '');
-    };
     $('#search-table').innerHTML = `<thead><tr><th>課程名稱</th><th>教師</th><th>課程編號</th><th>類型／標籤</th><th>授課地點</th><th>課程時間</th><th>加入課表</th></tr></thead><tbody>` +
       rows.slice(0, LIMIT).map((s) => {
-        const m = A.matchRequirement(rule, s);
-        const tags = [s.kind, s.core ? '核心課程' : '', s.tran === '必修灌檔' ? '必修灌檔' : '',
-          m && m.req ? `必修：${m.req.name}` : ''].filter(Boolean);
-        const addButtons = [1, 2].map((targetTerm) => {
-          const targetInfo = termInfo(targetTerm);
-          const targetSection = targetInfo.sd.published && targetInfo.sd.byId[s.id];
-          return targetSection
-            ? `<button class="btn small" data-act="add" data-term="${targetTerm}" data-sem="${targetInfo.dataCode}" data-id="${targetSection.id}">加入${TERM_NAME[targetTerm]}</button>`
-            : `<button class="btn small" type="button" disabled title="此課程目前沒有${TERM_NAME[targetTerm]}的對應班次">加入${TERM_NAME[targetTerm]}</button>`;
-        }).join('');
-        const detailId = `search-detail-${s.id}`;
-        return `<tr class="search-result-row" data-act="search-toggle" data-id="${h(s.id)}" aria-expanded="false">
-          <td><button class="link search-course-toggle" type="button" data-act="search-toggle" data-id="${h(s.id)}" aria-expanded="false" aria-controls="${detailId}">${h(s.name)}</button></td>
+        const tags = N.courseTypeLabels(s, D.units);
+        const detailAttrs = `data-sem="${sem}" data-term="${mode === 'plan' ? term : ''}"`;
+        return `<tr class="search-result-row" data-act="search-detail" data-id="${h(s.id)}" ${detailAttrs}>
+          <td><button class="link search-course-toggle" type="button" data-act="search-detail" data-id="${h(s.id)}" ${detailAttrs} aria-haspopup="dialog">${h(s.name)}</button></td>
           <td>${h(teacherText(s))}</td><td>${h(s.code)}${s.cls ? `-${h(s.cls)}` : ''}</td>
           <td>${tags.map((tag) => `<span class="chip">${h(tag)}</span>`).join(' ')}</td>
-          <td>${h(s.room || '未定')}</td><td>${h(s.time || '未定')}</td><td><div class="search-add-actions">${addButtons}</div></td>
-        </tr><tr id="${detailId}" class="search-detail-row" hidden><td colspan="7">
-          <div class="search-detail-content">${sectionDetailContent(s, mode === 'plan' ? term : null)}
-            <div class="chips">${extraChips(s)}</div>
-          </div>
-        </td></tr>`;
+          <td>${h(s.room || '未定')}</td><td>${h(s.time || '未定')}</td><td><div class="search-add-actions">${searchAddButtons(s)}</div></td>
+        </tr>`;
       }).join('') + '</tbody>';
   }
 
@@ -1416,18 +1430,19 @@
     $('#detail-body').innerHTML = html;
     $('#detail-dialog').showModal();
   }
-  function sectionDetailContent(sec, term) {
+  function sectionDetailContent(sec, term, supplemental = '') {
     const sd = D.catalog.sems[sec.sem];
     const a = term ? audit.assign[`p:${term}:${sec.id}`] : null;
     const m = A.matchRequirement(rule, sec);
     const el = S.eligibility(sec, profileCtx(), D.units);
     const msgs = term ? entryMessages(term, sec) : [];
+    const typeLabels = N.courseTypeLabels(sec, D.units);
     return `<h3>${h(sec.name)}　<span class="hint">${sec.id}</span></h3><dl>
       <dt>學期</dt><dd>${semLabel(sec.sem)}${term && termInfo(term).estimated ? `<br><span class="chip warn">預估</span> <span class="hint">用來預估 ${semLabel(termInfo(term).code)}，實際以公告為準</span>` : ''}</dd>
-      <dt>學分／類別</dt><dd>${fmtCredits(sec.credits)} 學分，${h(sec.kind)}，${h(sec.smt)}</dd>
+    <dt>學分／類型</dt><dd>${fmtCredits(sec.credits)} 學分，${h(typeLabels.join('、') || '未分類')}，${h(sec.smt)}</dd>
       <dt>時間／教室</dt><dd>${h(sec.time || '未定')}　${h(sec.room)}</dd>
       <dt>有效節次</dt><dd>${S.effectiveSlots(sec, sd).join('、') || '無（不畫入課表）'}</dd>
-      <dt>開課單位</dt><dd>${h(sec.unit)} ${h(unitName(sec.unit))}${sec.alsoUnits ? `（亦列於 ${sec.alsoUnits.join('、')}）` : ''}</dd>
+      <dt>開課單位</dt><dd>${h(sec.unit)}${searchUnitName(sec.unit) ? ` ${h(searchUnitName(sec.unit))}` : ''}${sec.alsoUnits ? `（亦列於 ${sec.alsoUnits.join('、')}）` : ''}</dd>
       <dt>開課對象</dt><dd>${h(sec.target)}</dd>
       <dt>教師</dt><dd>${h(teacherText(sec, term ? state.plan[term].find((e) => e.id === sec.id) : null))}</dd>
       <dt>選課資格</dt><dd>${el.level === 'ok' ? '符合' : el.level === 'warn' ? '待確認' : '不符'}${el.reasons.length ? '：' + h(el.reasons.join('；')) : ''}</dd>
@@ -1435,9 +1450,9 @@
       ${m && m.req && m.req.prereqNote ? `<dt>先修</dt><dd>${h(m.req.prereqNote)}</dd>` : ''}
       ${msgs.length ? `<dt>檢查結果</dt><dd>${msgs.map(([lv, t]) => `<div class="${lv === 'error' ? 'chip bad' : lv === 'assume' ? 'chip warn' : 'hint'}">${h(t)}</div>`).join('')}</dd>` : ''}
       <dt>備註</dt><dd>${h(sec.note || '無')}</dd>
-      ${sec.syllabus ? `<dt>教學大綱</dt><dd><a href="${h(sec.syllabus)}" target="_blank" rel="noopener">開啟</a></dd>` : ''}</dl>`;
+      ${sec.syllabus ? `<dt>教學大綱</dt><dd><a href="${h(sec.syllabus)}" target="_blank" rel="noopener">開啟</a></dd>` : ''}</dl>${supplemental}`;
   }
-  function sectionDetail(sec, term) { openDetail(sectionDetailContent(sec, term)); }
+  function sectionDetail(sec, term, supplemental = '') { openDetail(sectionDetailContent(sec, term, supplemental)); }
   function recordDetail(r) {
     const a = audit.assign['r:' + r.id] || {};
     openDetail(`<h3>${h(r.name)}</h3><dl><dt>學期</dt><dd>${h(r.sem)}</dd><dt>狀態</dt><dd>${h(r.status)}</dd>
@@ -1515,6 +1530,16 @@
 
   // ---------- 事件 ----------
   function bindEvents() {
+    $('#detail-close').addEventListener('click', () => $('#detail-dialog').close());
+    $('#detail-dialog').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.close();
+    });
+    $('#detail-dialog').addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        $('#detail-dialog').close();
+      }
+    });
     $('#p-dept').addEventListener('change', async (e) => { state.profile.dept = e.target.value; state.profile.track = ''; renderTrackSelect(); await loadRule(); renderAll(); });
     $('#p-entry').addEventListener('change', async (e) => { state.profile.entry = Number(e.target.value); renderTrackSelect(); await loadRule(); renderAll(); });
     document.body.addEventListener('change', async (e) => {
@@ -1653,14 +1678,7 @@
       const act = b.dataset.act;
       const term = Number(b.dataset.term);
       const i = Number(b.dataset.i);
-      if (act === 'search-toggle') {
-        const detail = document.getElementById(`search-detail-${b.dataset.id}`);
-        if (!detail) return;
-        const expanded = detail.hidden;
-        detail.hidden = !expanded;
-        $('#search-table').querySelectorAll(`[data-act="search-toggle"][data-id="${b.dataset.id}"]`)
-          .forEach((toggle) => toggle.setAttribute('aria-expanded', String(expanded)));
-      } else if (act === 'rec-edit') {
+      if (act === 'rec-edit') {
         const r = state.records.find((x) => x.id === b.dataset.id);
         const f = $('#record-form').elements;
         f.sem.value = r.sem; f.code.value = r.code || ''; f.name.value = r.name; f.credits.value = r.credits;
@@ -1718,6 +1736,12 @@
           if (!state.declinedEnroll.includes(k)) state.declinedEnroll.push(k);
         }
         renderAll();
+      } else if (act === 'search-detail') {
+        const sec = D.catalog.sems[b.dataset.sem].byId[b.dataset.id];
+        const detailTerm = b.dataset.term ? Number(b.dataset.term) : null;
+        const warnings = searchWarnings(sec, detailTerm);
+        const supplemental = `${warnings ? `<div class="search-modal-notes"><h4>修課提醒</h4><div class="chips">${warnings}</div></div>` : ''}<div class="search-modal-actions">${searchAddButtons(sec)}</div>`;
+        sectionDetail(sec, detailTerm, supplemental);
       } else if (act === 'sec-detail') {
         const sem = b.dataset.sem || termInfo(term).dataCode;
         sectionDetail(D.catalog.sems[sem].byId[b.dataset.id], b.dataset.sem ? null : term);

@@ -18,7 +18,7 @@
 
   function defaultState() {
     return {
-      profile: { dept: '308', entry: 113, grade: 2, year: '114', terms: 'both', extra: 'none' },
+      profile: { dept: '308', entry: 113, grade: 2, year: '114', terms: 'both', extra: 'none', track: '' },
       termHintDismissed: '',
       declinedEnroll: [], // 使用者從課表移除的必修灌檔（「實際學期:科目代號」，例如 1142:308010），重排時不再放回
       records: [], nextId: 1, sampleLoaded: false,
@@ -85,9 +85,31 @@
     $('#source-note').innerHTML = `開課資料來源：${h(D.index.source)}；範圍：${h(D.index.scope)}；更新：${h(updated)}。`;
   }
 
+  /** 規則代碼 → 開課單位代碼：'102-nt' → '102'（分組的系用「單位代碼-組別」命名規則檔） */
+  function baseDept(code) { return String(code).split('-')[0]; }
+  /** 某系所＋入學年度適用的規則（分組的系會有多份，例如教育系師資組／非師資組） */
+  function rulesFor(dept, entry) {
+    return D.rulesIndex.rules.filter((r) => baseDept(r.dept) === dept && r.entryYears.includes(Number(entry)));
+  }
+  function trackLabel(r) {
+    const m = String(r.deptName || '').match(/[（(](.+?)[）)]/);
+    return m ? m[1] : (r.deptName || r.dept);
+  }
+  /** 有分組的系所才顯示「組別」選單 */
+  function renderTrackSelect() {
+    const label = $('#p-track-label');
+    if (!label) return;
+    const p = state.profile;
+    const list = rulesFor(p.dept, p.entry);
+    label.hidden = list.length < 2;
+    if (list.length < 2) return;
+    $('#p-track').innerHTML = list.map((r) => `<option value="${h(r.dept)}">${h(trackLabel(r))}</option>`).join('');
+    $('#p-track').value = (list.find((r) => r.dept === p.track) || list[0]).dept;
+  }
   async function loadRule() {
     const p = state.profile;
-    const entry = D.rulesIndex.rules.find((r) => r.dept === p.dept && r.entryYears.includes(Number(p.entry)));
+    const list = rulesFor(p.dept, p.entry);
+    const entry = list.find((r) => r.dept === p.track) || list[0];
     if (!entry) { rule = null; return; }
     if (!D.ruleCache[entry.file]) D.ruleCache[entry.file] = await getJSON('/data/' + entry.file);
     rule = D.ruleCache[entry.file];
@@ -155,7 +177,10 @@
   /** 學則的每學期學分上下限（依年級與輔系／雙主修） */
   function officialLimits() { return N.creditLimits(state.profile.grade, state.profile.extra); }
   function unitName(code) { return (D.units[code] && D.units[code].name) || code || ''; }
-  function deptName() { return unitName(state.profile.dept); }
+  function deptName() {
+    const c = state.profile.dept;
+    return (D.units[c] && D.units[c].name) || (rule && String(rule.deptName).replace(/[（(].*$/, '')) || c;
+  }
 
   // ---------- 重新計算 ----------
   function plannedForAudit() {
@@ -226,7 +251,16 @@
   function fillProfileSelects() {
     const depts = Object.values(D.units).filter((u) => /學院/.test(u.group) && u.levels.includes('學士班') && /^\d{3}$/.test(u.code))
       .sort((a, b) => a.code.localeCompare(b.code));
-    $('#p-dept').innerHTML = depts.map((u) => `<option value="${u.code}">${u.code} ${h(u.name)}</option>`).join('');
+    const opts = depts.map((u) => ({ code: u.code, name: u.name }));
+    for (const r of D.rulesIndex.rules) {
+      const b = baseDept(r.dept);
+      if (!opts.some((o) => o.code === b)) opts.push({ code: b, name: String(r.deptName || b).replace(/[（(].*$/, '') });
+    }
+    opts.sort((a, b) => a.code.localeCompare(b.code));
+    $('#p-dept').innerHTML = opts.map((o) => `<option value="${o.code}">${o.code} ${h(o.name)}</option>`).join('');
+    if (!$('#p-track-label')) {
+      $('#p-dept').parentElement.insertAdjacentHTML('afterend', '<label id="p-track-label" hidden>組別<select id="p-track"></select></label>');
+    }
     const years = [];
     for (let y = 116; y >= 105; y--) years.push(y);
     $('#p-entry').innerHTML = years.map((y) => `<option value="${y}">${y} 學年度入學</option>`).join('');
@@ -243,7 +277,7 @@
   }
   function syncProfileInputs() {
     const p = state.profile;
-    $('#p-dept').value = p.dept; $('#p-entry').value = String(p.entry);
+    $('#p-dept').value = p.dept; $('#p-entry').value = String(p.entry); renderTrackSelect();
     $('#p-grade').value = String(p.grade); $('#p-year').value = p.year;
     $('#p-terms').value = p.terms || 'both';
     $('#terms-note').textContent = `今天是 ${semLabel(currentSem())}：正在上的當學期一律不重排；全學年課程上學期選了，下學期自動灌檔。`;
@@ -1382,8 +1416,12 @@
 
   // ---------- 事件 ----------
   function bindEvents() {
-    $('#p-dept').addEventListener('change', async (e) => { state.profile.dept = e.target.value; await loadRule(); renderAll(); });
-    $('#p-entry').addEventListener('change', async (e) => { state.profile.entry = Number(e.target.value); await loadRule(); renderAll(); });
+    $('#p-dept').addEventListener('change', async (e) => { state.profile.dept = e.target.value; state.profile.track = ''; renderTrackSelect(); await loadRule(); renderAll(); });
+    $('#p-entry').addEventListener('change', async (e) => { state.profile.entry = Number(e.target.value); renderTrackSelect(); await loadRule(); renderAll(); });
+    document.body.addEventListener('change', async (e) => {
+      if (e.target.id !== 'p-track') return;
+      state.profile.track = e.target.value; await loadRule(); renderAll();
+    });
     $('#p-grade').addEventListener('change', (e) => {
       const before = officialLimits();
       state.profile.grade = Number(e.target.value); updateLimitDefaults(before); renderAll();

@@ -132,6 +132,8 @@
     const facts = sec.facts || {};
     const restr = facts.restriction || '';
     const grade = profile.grade || 1;
+    const programs = [{ dept: profile.dept, short: profile.short }, ...(profile.additionalPrograms || [])];
+    const deptShorts = programs.map((p) => p.short).filter(Boolean);
 
     if (N.isGraduateOnly(sec)) {
       if (grade <= 2) block(`學士班一、二年級不得選修研究所開設的科目（開課學制：${sec.level}）`);
@@ -139,16 +141,19 @@
     }
     const mg = /限大([一二三四])以上/.exec(restr + sec.note);
     if (mg && grade < GRADE_CH.indexOf(mg[1]) + 1) block(`限大${mg[1]}以上修習（目前大${GRADE_CH[grade - 1]}）`);
-    if (/限本系/.test(restr) && sec.unit !== profile.dept) block('限本系學生修習');
+    if (/限本系/.test(restr) && !programs.some((p) => p.dept === sec.unit || (sec.alsoUnits || []).includes(p.dept))) {
+      block('限本系學生修習');
+    }
     const other = restr.split('；').filter((r) => r && !/限大[一二三四]以上|限本系/.test(r) &&
-      !(profile.short && r.includes(profile.short)));
+      !deptShorts.some((short) => r.includes(short)));
     if (other.length) warn(`修課限制：${other.join('；')}`);
 
     if (isDeptUnit(sec.unit, units) && sec.target && profile.short) {
       const t = sec.target;
-      if (t.includes(profile.short)) {
+      const targetProgram = programs.find((p) => p.short && t.includes(p.short));
+      if (targetProgram) {
         const g = GRADE_CH[grade - 1];
-        if (!new RegExp(profile.short + '[' + GRADE_CH + ']').test(t) || t.includes(profile.short + g)) {
+        if (!new RegExp(targetProgram.short + '[' + GRADE_CH + ']').test(t) || t.includes(targetProgram.short + g)) {
           // 沒寫年級或包含本年級 → 符合
         } else warn(`開課對象為「${t}」，非本年級`);
       } else if (!/選修|全校|各系|不限/.test(t)) {
@@ -156,15 +161,16 @@
       }
     }
     if (facts.no_add) reasons.push('備註：不開放加簽');
-    for (const x of N.settingLimits(sec, profile, units)) {
+    for (const x of N.settingLimits(sec, { ...profile, additionalDepts: programs.slice(1).map((p) => p.dept) }, units)) {
       if (x.level === 'blocked') block(x.text);
       else reasons.push(x.text);
     }
     const priorityText = [sec.note, sec.remark, sec.remarks, sec.notes, facts.priority].filter(Boolean).join('；').normalize('NFKC');
+    const priorityShorts = [profile.short, ...(profile.priorityShorts || [])].filter(Boolean);
     const mine = priorityText.split(/[。；;，,\r\n]+/).some((clause) => {
       if (/外系\s*(?:優先|灌檔|限)|限\s*外系/.test(clause)) return false;
-      const local = clause.includes('本系') || (profile.short && clause.includes(profile.short));
-      return local && /優先|灌檔|限/.test(clause) && !/本系\s*(?:不|非)\s*(?:優先|灌檔|限)/.test(clause);
+      const local = clause.includes('本系') || priorityShorts.some((short) => clause.includes(short));
+      return local && /優先|灌檔|限|雙主修/.test(clause) && !/本系\s*(?:不|非)\s*(?:優先|灌檔|限)/.test(clause);
     });
     return { level, reasons, priorityMine: !!mine, priority: priorityText };
   }

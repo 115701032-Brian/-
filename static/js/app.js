@@ -25,9 +25,12 @@
   const STATUS_LABEL = { done: ['已完成', 'ok'], inProgress: ['修課中', 'warn'], planned: ['已規劃', 'info'],
     pending: ['規劃（待公告）', 'pending'], partial: ['部分完成', 'warn'], missing: ['仍缺', 'bad'] };
 
-  const D = { index: null, units: {}, catalog: { sems: {}, units: {} }, rulesIndex: { rules: [] }, ruleCache: {}, shortNames: {} };
+  const D = { index: null, units: {}, deptOptions: [], catalog: { sems: {}, units: {} }, rulesIndex: { rules: [] }, ruleCache: {}, shortNames: {} };
   let state = defaultState();
   let rule = null;
+  let mainRule = null;
+  let doubleMajorRule = null;
+  let doubleMajorRuleMissing = false;
   let analysis = null;
   let audit = null;
   let aiBusy = false;
@@ -40,7 +43,8 @@
 
   function defaultState() {
     return {
-      profile: { dept: '308', entry: 113, grade: 2, year: '114', terms: 'both', extra: 'none', track: '' },
+      profile: { dept: '308', entry: 113, grade: 2, year: '114', terms: 'both', extra: 'none', track: '',
+        doubleMajor: '', minor1: '', minor2: '' },
       termHintDismissed: '',
       declinedEnroll: [], // 使用者從課表移除的必修灌檔（「實際學期:科目代號」，例如 1142:308010），重排時不再放回
       records: [], nextId: 1, sampleLoaded: false,
@@ -60,6 +64,22 @@
       if (s && s.profile) {
         state = { ...defaultState(), ...s };
         state.profile = { ...defaultState().profile, ...s.profile };
+        const migrated = !['doubleMajor', 'minor1', 'minor2'].some((key) => Object.prototype.hasOwnProperty.call(s.profile, key));
+        if (migrated) {
+          const legacyExtra = state.profile.extra || 'none';
+          state.profile.doubleMajor = '';
+          state.profile.minor1 = '';
+          state.profile.minor2 = '';
+          state.profile.extra = 'none';
+          const oldLimit = N.creditLimits(state.profile.grade, legacyExtra);
+          const newLimit = N.creditLimits(state.profile.grade, 'none');
+          if (state.settings.maxCredits === oldLimit.max) state.settings.maxCredits = newLimit.max;
+          if (state.settings.minCredits === oldLimit.min) state.settings.minCredits = newLimit.min;
+        }
+        state.profile.doubleMajor = String(state.profile.doubleMajor || '');
+        state.profile.minor1 = String(state.profile.minor1 || '');
+        state.profile.minor2 = String(state.profile.minor2 || '');
+        state.profile.extra = state.profile.doubleMajor ? 'double' : (state.profile.minor1 || state.profile.minor2 ? 'minor' : 'none');
         state.declinedEnroll = migrateDeclined(state.declinedEnroll, state.profile.year);
         $('#save-status').textContent = '已從瀏覽器草稿接續編輯';
       }
@@ -117,6 +137,13 @@
     const m = String(r.deptName || '').match(/[（(](.+?)[）)]/);
     return m ? m[1] : (r.deptName || r.dept);
   }
+  async function loadRuleFor(dept, entry, track) {
+    const list = rulesFor(dept, entry);
+    const selected = list.find((r) => r.dept === track) || list[0];
+    if (!selected) return null;
+    if (!D.ruleCache[selected.file]) D.ruleCache[selected.file] = await getJSON('/data/' + selected.file);
+    return D.ruleCache[selected.file];
+  }
   /** 有分組的系所才顯示「組別」選單 */
   function renderTrackSelect() {
     const label = $('#p-track-label');
@@ -130,11 +157,12 @@
   }
   async function loadRule() {
     const p = state.profile;
-    const list = rulesFor(p.dept, p.entry);
-    const entry = list.find((r) => r.dept === p.track) || list[0];
-    if (!entry) { rule = null; return; }
-    if (!D.ruleCache[entry.file]) D.ruleCache[entry.file] = await getJSON('/data/' + entry.file);
-    rule = D.ruleCache[entry.file];
+    [mainRule, doubleMajorRule] = await Promise.all([
+      loadRuleFor(p.dept, p.entry, p.track),
+      p.doubleMajor ? loadRuleFor(p.doubleMajor, p.entry, '') : null,
+    ]);
+    doubleMajorRuleMissing = !!p.doubleMajor && !doubleMajorRule;
+    rule = A.combineRules(mainRule, doubleMajorRule);
   }
 
   function semCodes() {
@@ -184,8 +212,10 @@
   }
   function profileCtx() {
     const p = state.profile;
-    return { dept: p.dept, short: (rule && rule.deptShort) || D.shortNames[p.dept] || '', grade: Number(p.grade),
-      entry: Number(p.entry), extra: p.extra || 'none' };
+    const doubleShort = doubleMajorRule ? doubleMajorRule.deptShort : D.shortNames[p.doubleMajor];
+    return { dept: p.dept, short: (mainRule && mainRule.deptShort) || D.shortNames[p.dept] || '', grade: Number(p.grade),
+      entry: Number(p.entry), extra: p.extra || 'none', priorityShorts: doubleShort ? [doubleShort] : [],
+      additionalPrograms: p.doubleMajor ? [{ dept: p.doubleMajor, short: doubleShort || '' }] : [] };
   }
   function ctx() {
     return { catalog: D.catalog, plan: state.plan, semCodes: { 1: termInfo(1).dataCode, 2: termInfo(2).dataCode }, realSemCodes: semCodes(),
@@ -292,10 +322,12 @@
       if (!opts.some((o) => o.code === b)) opts.push({ code: b, name: String(r.deptName || b).replace(/[（(].*$/, '') });
     }
     opts.sort((a, b) => a.code.localeCompare(b.code));
+    D.deptOptions = opts;
     $('#p-dept').innerHTML = opts.map((o) => `<option value="${o.code}">${o.code} ${h(o.name)}</option>`).join('');
     if (excludedDepts.has(state.profile.dept) || !opts.some((o) => o.code === state.profile.dept)) {
       state.profile.dept = opts.some((o) => o.code === '308') ? '308' : (opts[0] && opts[0].code) || '';
     }
+    sanitizeExtraDepts(state.profile);
     if (!$('#p-track-label')) {
       $('#p-dept').parentElement.insertAdjacentHTML('afterend', '<label id="p-track-label" hidden>組別<select id="p-track"></select></label>');
     }
@@ -319,10 +351,36 @@
     $('#p-grade').value = String(p.grade); $('#p-year').value = p.year;
     $('#p-terms').value = p.terms || 'both';
     $('#terms-note').textContent = `今天是 ${semLabel(currentSem())}：一鍵排課會依排課範圍安排課程；全學年課程上學期選了，下學期自動灌檔。`;
-    $('#p-extra').value = p.extra || 'none';
+    syncExtraDeptSelects();
     $('#s-min').value = state.settings.minCredits; $('#s-max').value = state.settings.maxCredits;
     $('#s-nodes').value = state.settings.nodeLimit;
     $('#limits-note').textContent = `${officialLimits().text}；超過或不足要在期限內申請超修／減修`;
+  }
+  const EXTRA_DEPT_FIELDS = [
+    { key: 'doubleMajor', id: 'p-double-major', label: '雙主修' },
+    { key: 'minor1', id: 'p-minor1', label: '輔系 1' },
+    { key: 'minor2', id: 'p-minor2', label: '輔系 2' },
+  ];
+  function sanitizeExtraDepts(profile) {
+    const valid = new Set(D.deptOptions.map((o) => o.code));
+    const used = new Set([profile.dept]);
+    for (const field of EXTRA_DEPT_FIELDS) {
+      const code = String(profile[field.key] || '');
+      profile[field.key] = code && valid.has(code) && !used.has(code) ? code : '';
+      if (profile[field.key]) used.add(profile[field.key]);
+    }
+    profile.extra = profile.doubleMajor ? 'double' : (profile.minor1 || profile.minor2 ? 'minor' : 'none');
+  }
+  function syncExtraDeptSelects() {
+    const p = state.profile;
+    sanitizeExtraDepts(p);
+    for (const field of EXTRA_DEPT_FIELDS) {
+      const otherValues = new Set([p.dept, ...EXTRA_DEPT_FIELDS.filter((x) => x.key !== field.key).map((x) => p[x.key])].filter(Boolean));
+      const options = D.deptOptions.filter((o) => !otherValues.has(o.code) || o.code === p[field.key]);
+      $(`#${field.id}`).innerHTML = `<option value="">請選擇</option>${options.map((o) =>
+        `<option value="${h(o.code)}">${h(o.name)}</option>`).join('')}`;
+      $(`#${field.id}`).value = p[field.key];
+    }
   }
   /** 年級或輔系／雙主修改變時：學分上下限若仍是舊的學則預設值，就跟著換成新的學則值 */
   function updateLimitDefaults(before) {
@@ -381,17 +439,21 @@
   function renderCoverage() {
     const el = $('#rule-coverage');
     const p = state.profile;
+    const missingDoubleMajor = doubleMajorRuleMissing
+      ? `<div class="notice warn"><b>尚未建立該雙主修學系規則資料：</b>${h(unitName(p.doubleMajor))} ${p.entry} 學年度入學目前無可用規則；已選本系規則仍可正常審核與排課。</div>` : '';
     if (!rule) {
       el.className = 'notice warn';
       el.innerHTML = `<b>${h(deptName())} ${p.entry} 學年度入學：尚無可核對的畢業規則。</b><br>
         仍可使用全校查課、手動排課、衝堂檢查與匯出；畢業進度只加總學分，不判斷是否符合畢業條件。
-        目前完整驗證的案例：風險管理與保險學系 113–115 學年度入學（112 學年度為部分規則）。`;
+        目前完整驗證的案例：風險管理與保險學系 113–115 學年度入學（112 學年度為部分規則）。${missingDoubleMajor}`;
       return;
     }
     el.className = 'notice' + (rule.coverage === 'partial' ? ' warn' : '');
-    el.innerHTML = `<b>已套用畢業規則：</b>${h(rule.source.title)}
+    const sources = (rule.sources || [rule]).map((source) => h(source.source.title)).join('、');
+    el.innerHTML = `<b>已套用畢業規則：</b>${sources}
       <span class="chip ${rule.coverage === 'full' ? 'ok' : 'warn'}">${rule.coverage === 'full' ? '已核對' : '部分規則'}</span><br>
-      ${h(rule.coverageNote)}<br>來源：<a href="${h(rule.source.url || rule.source.registry)}" target="_blank" rel="noopener">${h(rule.source.url || '教務處必修科目表查詢頁')}</a>（擷取 ${h(rule.source.retrieved)}）`;
+      ${h(rule.coverageNote)}<br>來源：${(rule.sources || [rule]).map((source) =>
+        `<a href="${h(source.source.url || source.source.registry)}" target="_blank" rel="noopener">${h(source.source.url || '教務處必修科目表查詢頁')}</a>（擷取 ${h(source.source.retrieved)}）`).join('、')}${missingDoubleMajor}`;
   }
   // ---------- 2 修課紀錄 ----------
   function parseUnit(v) {
@@ -489,29 +551,54 @@
       $('#progress-reqs').innerHTML = '';
       return;
     }
-    const r = audit.required;
+    const mainReqs = audit.reqs.filter((x) => x.req.sourceType !== 'double');
+    const doubleReqs = audit.reqs.filter((x) => x.req.sourceType === 'double');
+    const reqTotals = (items) => items.reduce((sum, x) => ({
+      done: sum.done + x.done,
+      inProgress: sum.inProgress + x.inProgress,
+      planned: sum.planned + x.planned,
+      total: sum.total + x.req.credits,
+    }), { done: 0, inProgress: 0, planned: 0, total: 0 });
+    const reqProgress = (label, items) => {
+      if (!items.length) return '';
+      const progress = reqTotals(items);
+      return `<div style="margin-top:8px"><b>${h(label)}</b>：已完成 ${fmtCredits(progress.done)}、修課中 ${fmtCredits(progress.inProgress)}、規劃 ${fmtCredits(progress.planned)} ／ 需 ${fmtCredits(progress.total)}
+        ${bar(progress.done, progress.inProgress, progress.planned, progress.total)}</div>`;
+    };
     const lackNow = audit.reqs.filter((x) => x.status !== 'done' && x.status !== 'inProgress');
     const lackAfter = audit.reqs.filter((x) => x.status === 'missing' || x.status === 'partial');
     const sumRemain = (list) => list.reduce((s, x) => s + (x.req.credits - x.done - x.inProgress - (list === lackAfter ? x.planned : 0)), 0);
+    const lackGroup = (label, items) => {
+      const missing = items.filter((x) => x.status !== 'done' && x.status !== 'inProgress');
+      return items.length ? `<div class="lack"><b>${h(label)}</b> <span class="hint">共 ${missing.length} 科</span>
+        <div class="chips">${missing.map((x) => `<span class="chip bad">${h(x.req.name)} ${fmtCredits(x.remaining)} 學分</span>`).join('') || '<span class="chip ok">無</span>'}</div></div>` : '';
+    };
+    const reqList = (label, items) => items.length ? `<h4>${h(label)}</h4><ul class="req-list">${items.map((x) => {
+      const [status, cls] = STATUS_LABEL[x.status];
+      const sug = x.req.suggest.length ? '建議' + x.req.suggest.map((s) => '一二三四'[s[0] - 1] + (s[2] === '1' ? '上' : '下')).join('、') : '';
+      return `<li><button class="link" data-act="req-detail" data-id="${h(x.req.id)}">${h(x.req.name)}</button>
+        <span class="hint">${x.req.credits} 學分 ${sug}</span><span class="chip ${cls}">${status}</span></li>`;
+    }).join('')}</ul>` : '';
     sumEl.innerHTML = `
       <div><b>畢業總學分</b>：已完成 ${fmtCredits(c.done)}、修課中 ${fmtCredits(c.inProgress)}、本學年規劃 ${fmtCredits(c.planned)} ／ 需 ${c.total}
         ${bar(c.done, c.inProgress, c.planned, c.total)}
         <span class="hint">依規劃修畢後預計 ${fmtCredits(c.projected)} 學分，仍缺 ${fmtCredits(Math.max(0, c.total - c.projected))} 學分</span></div>
-      <div style="margin-top:8px"><b>專業必修</b>：已完成 ${fmtCredits(r.done)}、修課中 ${fmtCredits(r.inProgress)}、規劃 ${fmtCredits(r.planned)} ／ 需 ${r.total}
-        ${bar(r.done, r.inProgress, r.planned, r.total)}</div>
+      ${mainRule ? reqProgress('本系必修進度', mainReqs) : ''}
+      ${doubleMajorRule ? reqProgress(`雙主修（${unitName(state.profile.doubleMajor)}）必修進度`, doubleReqs) : ''}
+      ${doubleMajorRuleMissing ? `<div class="notice warn">尚未建立該雙主修學系規則資料：${h(unitName(state.profile.doubleMajor))} ${state.profile.entry} 學年度入學。</div>` : ''}
       ${legend}
       ${genedHtml()}
+      ${lackGroup('本系未修必修清單', mainReqs)}
+      ${doubleMajorRule ? lackGroup(`雙主修（${unitName(state.profile.doubleMajor)}）未修必修清單`, doubleReqs) : ''}
       <div class="lack"><b>目前仍缺</b> <span class="hint">未完成、也不在修課中，共 ${lackNow.length} 科 ${fmtCredits(sumRemain(lackNow))} 學分</span>
         <div class="chips">${lackNow.map((x) => `<span class="chip bad">${h(x.req.name)} ${fmtCredits(x.req.credits - x.done - x.inProgress)}</span>`).join('') || '<span class="chip ok">無</span>'}</div></div>
       ${c.planned > 0 ? `<div class="lack"><b>依本學年規劃修畢後仍缺</b> <span class="hint">共 ${lackAfter.length} 科 ${fmtCredits(sumRemain(lackAfter))} 學分</span>
         <div class="chips">${lackAfter.map((x) => `<span class="chip warn">${h(x.req.name)} ${fmtCredits(x.remaining)}</span>`).join('') || '<span class="chip ok">無</span>'}</div></div>`
         : '<p class="hint">排課後，這裡會顯示「依本學年規劃修畢後仍缺」的項目。</p>'}`;
-    $('#progress-reqs').innerHTML = `<ul class="req-list">` + audit.reqs.map((x) => {
-      const [label, cls] = STATUS_LABEL[x.status];
-      const sug = x.req.suggest && x.req.suggest.length ? '建議' + x.req.suggest.map((s) => '一二三四'[s[0] - 1] + (s[2] === '1' ? '上' : '下')).join('、') : '';
-      return `<li><button class="link" data-act="req-detail" data-id="${x.req.id}">${h(x.req.name)}</button>
-        <span class="hint">${x.req.credits} 學分 ${sug}</span><span class="chip ${cls}">${label}</span></li>`;
-    }).join('') + `</ul>` + (rule.specialRules.length ? `<details><summary>修課特殊規定</summary><ol>${rule.specialRules.map((s) => `<li>${h(s)}</li>`).join('')}</ol></details>` : '');
+    $('#progress-reqs').innerHTML = reqList('本系必修', mainReqs) +
+      (doubleMajorRule ? reqList(`雙主修（${unitName(state.profile.doubleMajor)}）必修`, doubleReqs) : '') +
+      (doubleMajorRuleMissing ? `<div class="notice warn">尚未建立該雙主修學系規則資料。</div>` : '') +
+      (rule.specialRules.length ? `<details><summary>修課特殊規定</summary><ol>${rule.specialRules.map((s) => `<li>${h(s)}</li>`).join('')}</ol></details>` : '');
   }
 
   // ---------- 4 AI ----------
@@ -1692,7 +1779,10 @@
     const x = audit.reqs.find((r) => r.req.id === id);
     const req = x.req;
     const scope = req.scope && rule.scopes[req.scope] ? rule.scopes[req.scope].label : '';
-    openDetail(`<h3>專業必修：${h(req.name)}</h3><dl>
+    const sourceTitle = req.sourceTitle || rule.source.title;
+    const sourceUrl = req.sourceUrl || rule.source.url || rule.source.registry;
+    const heading = req.sourceType === 'double' ? `雙主修（${h(req.sourceDeptName)}）必修` : '本系必修';
+    openDetail(`<h3>${heading}：${h(req.name)}</h3><dl>
       <dt>學分</dt><dd>${req.credits}（${req.semesters > 1 ? '全學年，' + req.semesters + ' 學期' : '單學期'}）</dd>
       <dt>狀態</dt><dd>${STATUS_LABEL[x.status][0]}：已完成 ${fmtCredits(x.done)}、修課中 ${fmtCredits(x.inProgress)}、規劃 ${fmtCredits(x.planned)}</dd>
       <dt>建議修課</dt><dd>${req.suggest.length ? req.suggest.map((s) => `大${'一二三四'[s[0] - 1]}${s[2] === '1' ? '上' : '下'}`).join('、') : '科目表未標示'}</dd>
@@ -1700,7 +1790,7 @@
       ${req.prereqNote ? `<dt>先修</dt><dd>${h(req.prereqNote)}</dd>` : ''}
       ${req.note ? `<dt>備註</dt><dd>${h(req.note)}</dd>` : ''}
       <dt>已計入的課</dt><dd>${x.items.length ? x.items.map((i) => `${h(i.sem)} ${h(i.name)}（${h(i.label)}）`).join('<br>') : '無'}</dd>
-      <dt>依據</dt><dd><a href="${h(rule.source.url || rule.source.registry)}" target="_blank" rel="noopener">${h(rule.source.title)}</a></dd></dl>`);
+      <dt>依據</dt><dd><a href="${h(sourceUrl)}" target="_blank" rel="noopener">${h(sourceTitle)}</a></dd></dl>`);
   }
 
   // ---------- 7 匯出 ----------
@@ -1749,6 +1839,7 @@
     if (state.sampleLoaded) todo.push('修課紀錄為模擬資料，非真實成績');
     if (state.lastRun && state.lastRun.truncated) todo.push('上次自動排課搜尋達上限，結果可能非最佳');
     return { profile: { dept: `${p.dept} ${deptName()}`, entry: p.entry, grade: p.grade, year: p.year,
+      doubleMajor: p.doubleMajor, minor1: p.minor1, minor2: p.minor2,
       scope: activeTerms().length === 2 ? '上下學期' : '只排' + TERM_NAME[activeTerms()[0]] },
       terms, audit, rule, lastRun: state.lastRun, todo, conditions: [...state.conditions.hard.map((c) => '硬限制：' + condText(c)), ...state.conditions.prefs.map((c) => '偏好：' + condText(c))],
       source: { courses: D.index.source, updated: Object.values(D.index.semesters).map((s) => s.updated).sort().pop() },
@@ -1767,7 +1858,16 @@
         $('#detail-dialog').close();
       }
     });
-    $('#p-dept').addEventListener('change', async (e) => { state.profile.dept = e.target.value; state.profile.track = ''; renderTrackSelect(); await loadRule(); renderAll(); });
+    $('#p-dept').addEventListener('change', async (e) => {
+      const before = officialLimits();
+      state.profile.dept = e.target.value;
+      state.profile.track = '';
+      sanitizeExtraDepts(state.profile);
+      renderTrackSelect();
+      await loadRule();
+      updateLimitDefaults(before);
+      renderAll();
+    });
     $('#p-entry').addEventListener('change', async (e) => { state.profile.entry = Number(e.target.value); renderTrackSelect(); await loadRule(); renderAll(); });
     document.body.addEventListener('change', async (e) => {
       if (e.target.id !== 'p-track') return;
@@ -1777,10 +1877,16 @@
       const before = officialLimits();
       state.profile.grade = Number(e.target.value); updateLimitDefaults(before); renderAll();
     });
-    $('#p-extra').addEventListener('change', (e) => {
-      const before = officialLimits();
-      state.profile.extra = e.target.value; updateLimitDefaults(before); renderAll();
-    });
+    for (const field of EXTRA_DEPT_FIELDS) {
+      $(`#${field.id}`).addEventListener('change', async (e) => {
+        const before = officialLimits();
+        state.profile[field.key] = e.target.value;
+        sanitizeExtraDepts(state.profile);
+        if (field.key === 'doubleMajor') await loadRule();
+        updateLimitDefaults(before);
+        renderAll();
+      });
+    }
     $('#p-year').addEventListener('change', (e) => {
       if ((state.plan[1].length || state.plan[2].length) && !confirm('切換規劃學年會清空目前課表（可用「復原」找回），要繼續嗎？')) {
         e.target.value = state.profile.year; return;

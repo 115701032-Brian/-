@@ -222,7 +222,7 @@
     return out;
   }
 
-  function guanDangFor(sd, profile) {
+  function guanDangForUnit(sd, profile) {
     if (!sd || !sd.published || !profile || !profile.short) return [];
     // 這個系級有哪些組（從本學期所有分組開課對象收集）；開課對象涵蓋所有組＝全年級都會灌
     const allTracks = new Set();
@@ -243,6 +243,22 @@
       if (mine === true) g.track = false;
     }
     return Object.values(by);
+  }
+  function guanDangFor(sd, profile) {
+    if (!profile) return [];
+    const profiles = [profile, ...(profile.additionalPrograms || []).map((p) => ({ ...profile, ...p, additionalPrograms: [] }))];
+    const byCode = new Map();
+    for (const program of profiles) {
+      for (const group of guanDangForUnit(sd, program)) {
+        const existing = byCode.get(group.code);
+        if (!existing) byCode.set(group.code, group);
+        else {
+          existing.sections = [...new Map([...existing.sections, ...group.sections].map((s) => [s.id, s])).values()];
+          existing.track = existing.track && group.track;
+        }
+      }
+    }
+    return [...byCode.values()];
   }
 
   // ---------- 用開課資料補齊修課紀錄 ----------
@@ -473,7 +489,8 @@
   function settingLimits(sec, profile, units) {
     const out = [];
     const u = units && units[sec.unit];
-    const own = sec.unit === profile.dept || (sec.alsoUnits || []).includes(profile.dept);
+    const depts = [profile.dept, ...(profile.additionalDepts || [])].filter(Boolean);
+    const own = depts.some((dept) => sec.unit === dept || (sec.alsoUnits || []).includes(dept));
     if (Array.isArray(sec.quota) && sec.quota.length === 10 && u && /學院/.test(u.group || '') && !own) {
       const sameCollege = collegeKey(units, sec.unit) && collegeKey(units, sec.unit) === collegeKey(units, profile.dept);
       const idx = sameCollege ? 7 : 8;

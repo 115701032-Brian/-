@@ -21,6 +21,72 @@
     return { ok: false, label: scope.label };
   }
 
+  function combineRules(primary, secondary) {
+    if (!primary && !secondary) return null;
+    const sources = [primary && { key: 'main', rule: primary }, secondary && { key: 'double', rule: secondary }].filter(Boolean);
+    const scopes = {};
+    const requirements = [];
+    const aliases = {};
+    const byCode = new Map();
+    for (const { key, rule } of sources) {
+      for (const [scopeId, scope] of Object.entries(rule.scopes || {})) scopes[`${key}:${scopeId}`] = scope;
+      for (const original of rule.requirements || []) {
+        const codes = [...new Set((original.codes || original.courseCodes || []).map((code) => N.code6(code)).filter(Boolean))];
+        const id = `${key}:${original.id}`;
+        const matching = codes.map((code) => byCode.get(code)).find(Boolean);
+        const req = matching || {
+          ...original,
+          id,
+          codes,
+          names: original.names || [original.name],
+          suggest: original.suggest || [],
+          semesters: Number(original.semesters) || 1,
+          scope: original.scope ? `${key}:${original.scope}` : '',
+          sourceType: key,
+          sourceDept: rule.dept,
+          sourceDeptName: rule.deptName,
+          sourceShort: rule.deptShort,
+          sourceTitle: rule.source && rule.source.title,
+          sourceUrl: rule.source && (rule.source.url || rule.source.registry),
+          sourceKey: key,
+          sourcePrereqs: (original.prereq || []).map((prereq) => `${key}:${prereq}`),
+        };
+        if (matching) {
+          req.codes = [...new Set([...req.codes, ...codes])];
+          req.names = [...new Set([...req.names, ...(original.names || [original.name])])];
+          req.credits = Math.max(Number(req.credits) || 0, Number(original.credits) || 0);
+          req.semesters = Math.max(req.semesters, Number(original.semesters) || 1);
+          req.sourceTypes = [...new Set([...(req.sourceTypes || [req.sourceType]), key])];
+          req.sourcePrereqs = [...new Set([...req.sourcePrereqs, ...(original.prereq || []).map((prereq) => `${key}:${prereq}`)])];
+        } else {
+          requirements.push(req);
+          for (const code of codes) byCode.set(code, req);
+        }
+        aliases[id] = req.id;
+      }
+    }
+    for (const req of requirements) {
+      req.prereq = (req.sourcePrereqs || []).map((id) => aliases[id] || id);
+      delete req.sourcePrereqs;
+    }
+    const allSpecialRules = sources.flatMap(({ key, rule }) => (rule.specialRules || []).map((text) =>
+      key === 'double' ? `雙主修（${rule.deptName}）：${text}` : text));
+    const primaryRule = primary || secondary;
+    return {
+      ...primaryRule,
+      source: primaryRule.source,
+      sources: sources.map((x) => x.rule),
+      requirements,
+      scopes,
+      creditRules: sources.flatMap((x) => x.rule.creditRules || []),
+      specialRules: allSpecialRules,
+      coverage: (primary || secondary).coverage,
+      coverageNote: sources.map((x) => x.rule.coverageNote).filter(Boolean).join('；'),
+      totalCredits: primary ? primary.totalCredits : secondary.totalCredits,
+      requiredCredits: requirements.reduce((total, req) => total + (Number(req.credits) || 0), 0),
+    };
+  }
+
   /**
    * 找出課程對應的必修條件；scope 或科目代碼不符時回傳 mismatch 供說明。
    * 同名課程可能是不同科目（例如風管系必修「保險學」308001 與商院選修「保險學」300921），
@@ -31,18 +97,20 @@
     const n = normName(item.name);
     const code = N.code6(item.code) || N.code6(item.id);
     for (const req of rule.requirements) {
-      const byName = req.names.some((x) => normName(x) === n);
-      const byCode = !!(code && req.codes && req.codes.includes(code));
+      const codes = req.codes || req.courseCodes || [];
+      const names = req.names || [req.name];
+      const byName = names.some((x) => normName(x) === n);
+      const byCode = !!(code && codes.includes(code));
       if (!byName && !byCode) continue;
       const sc = checkScope(rule, req, item);
       if (!sc.ok) return { req: null, mismatch: req, reason: `課名相同，但不符「${sc.label}」，不計入此必修` };
-      if (code && req.codes && !byCode) {
-        return { req: null, mismatch: req, reason: `課名相同，但科目代碼 ${code} 不是必修科目表「${req.name}」的科目代碼（${req.codes.join('、')}），是另一門同名課程，不計入此必修` };
+      if (code && codes.length && !byCode) {
+        return { req: null, mismatch: req, reason: `課名相同，但科目代碼 ${code} 不是必修科目表「${req.name}」的科目代碼（${codes.join('、')}），是另一門同名課程，不計入此必修` };
       }
-      let basis = `${rule.source.title}：${req.name} ${req.credits} 學分`;
+      let basis = `${req.sourceTitle || rule.source.title}：${req.name} ${req.credits} 學分`;
       if (req.semesters > 1) basis += `（全學年，需修 ${req.semesters} 學期）`;
       if (byCode) basis += `；科目代碼 ${code} 相符`;
-      else if (req.codes) basis += '；沒有科目代碼，只依課名比對（建議在修課紀錄補上科目代碼）';
+      else if (codes.length) basis += '；沒有科目代碼，只依課名比對（建議在修課紀錄補上科目代碼）';
       if (sc.label) basis += `；${sc.label}${sc.unknown ? '（紀錄未填開課單位，請自行確認）' : '，符合'}`;
       return { req, basis, scopeUnknown: !!sc.unknown };
     }
@@ -218,7 +286,7 @@
     return out.length ? out : null;
   }
 
-  const Audit = { checkScope, matchRequirement, run, dueSemesters };
+  const Audit = { checkScope, combineRules, matchRequirement, run, dueSemesters };
   root.Audit = Audit;
   if (typeof module !== 'undefined') module.exports = Audit;
 })(typeof window !== 'undefined' ? window : globalThis);

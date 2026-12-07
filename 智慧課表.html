@@ -43,11 +43,15 @@
       <label>入學年度<select id="p-entry"></select></label>
       <label>目前年級<select id="p-grade"></select></label>
       <label>規劃學年<select id="p-year"></select></label>
-      <label>加修學系（影響學分上限）<select id="p-extra">
-        <option value="none">無輔系／雙主修（上限 25）</option>
-        <option value="minor">有輔系（上限 28）</option>
-        <option value="double">有雙主修（上限 31）</option>
-      </select></label>
+      <div class="span2 profile-extras">
+        <div class="profile-extras-title">加修學系</div>
+        <div class="profile-extras-grid">
+          <label>雙主修<select id="p-double-major"></select></label>
+          <label>輔系 1<select id="p-minor1"></select></label>
+          <label>輔系 2<select id="p-minor2"></select></label>
+        </div>
+        <span class="hint">不可與本系或其他加修學系重複；加修學系會影響每學期學分上限。</span>
+      </div>
       <label class="span2">排課範圍<select id="p-terms">
         <option value="both">上下學期一起排</option>
         <option value="2">只排下學期（上學期已在修課紀錄中）</option>

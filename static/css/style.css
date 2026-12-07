@@ -92,6 +92,10 @@ textarea { width: 100%; resize: vertical; }
 .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .form-grid label { display: flex; flex-direction: column; gap: 5px; font-weight: 500; }
 .form-grid .span2 { grid-column: 1 / -1; }
+.profile-extras { display: grid; gap: 7px; }
+.profile-extras-title { font-weight: 600; color: var(--ink-2); }
+.profile-extras-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 600px) { .profile-extras-grid { grid-template-columns: 1fr; } }
 .btn {
   font: inherit; font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink);
   cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background .15s, box-shadow .15s, transform .15s, border-color .15s;

@@ -28,6 +28,7 @@ function loadRecords() {
 const catalog = loadCatalog();
 const rule = read('rules/308_113-115.json');
 const mathRule = read('rules/701_113-115.json');
+const psychologyRule = read('rules/702_115.json');
 const records = loadRecords();
 const profile = { dept: '308', short: '風管', grade: 2 };
 const settings = { minCredits: 0, maxCredits: 25, nodeLimit: 30000 };
@@ -40,6 +41,36 @@ const ctxFor = (y, plan, conditions = {}, extra = {}) => ({ catalog, plan, semCo
   rule, records, conditions, settings: { ...settings, ...extra } });
 
 test('簡稱推導：308 → 風管', () => assert.strictEqual(catalog.shortNames['308'], '風管'));
+test('雙主修規則整合：來源 ID 不衝突，且 courseCodes 可比對', () => {
+  const combined = A.combineRules(mathRule, psychologyRule);
+  assert.strictEqual(combined.requirements.length, mathRule.requirements.length + psychologyRule.requirements.length);
+  assert.strictEqual(new Set(combined.requirements.map((r) => r.id)).size, combined.requirements.length);
+  const match = A.matchRequirement(combined, { name: '普通心理學', code: '702001', unit: '702' });
+  assert.strictEqual(match.req.sourceType, 'double');
+  assert.strictEqual(match.req.name, '普通心理學');
+});
+test('雙主修共用科目代碼只合併計算一次', () => {
+  const source = (dept) => ({ dept, deptName: dept, deptShort: dept, source: { title: dept }, coverage: 'full',
+    requirements: [{ id: 'same', name: dept, credits: 3, semesters: 1, names: [dept], codes: ['999999'] }] });
+  const combined = A.combineRules(source('本系'), source('雙主修'));
+  assert.strictEqual(combined.requirements.length, 1);
+  assert.strictEqual(combined.requiredCredits, 3);
+});
+test('雙主修必修會進入自動排課候選', () => {
+  const section = { id: '702001001', sem: '1151', code: '702001', cls: '00', part: '1',
+    name: '普通心理學', credits: 3, unit: '702', kind: '必修', target: '心理一',
+    level: '學士班', time: '', slots: [], note: '', facts: {} };
+  const syntheticCatalog = { ...catalog, sems: { ...catalog.sems,
+    1151: S.indexSemester('1151', [section]), 1152: S.indexSemester('1152', [], true) } };
+  const combined = A.combineRules(mathRule, psychologyRule);
+  const res = S.autoSchedule({ ...ctxFor('115', { 1: [], 2: [] }), catalog: syntheticCatalog, rule: combined,
+    records: [], profile: { dept: '701', short: '應數', priorityShorts: ['心理'],
+      additionalPrograms: [{ dept: '702', short: '心理' }], grade: 1, entry: 115 },
+    activeTerms: [1] });
+  assert.ok(res.plan[1].some((e) => e.id === section.id));
+  assert.strictEqual(S.eligibility(section, { dept: '701', short: '應數', additionalPrograms: [{ dept: '702', short: '心理' }],
+    grade: 1 }, catalog.units).level, 'ok');
+});
 test('已收錄課程的開課單位代碼都能對應 units.json', () => {
   for (const sd of Object.values(catalog.sems)) {
     for (const section of sd.sections) {
@@ -568,6 +599,9 @@ test('必修候選班次優先選擇備註標示本系優先的班次', () => {
     { 701: { group: '理學院' } }).priorityMine, false);
   assert.strictEqual(S.eligibility({ ...section('04', '限外系') }, { dept: '701', short: '應數', grade: 1 },
     { 701: { group: '理學院' } }).priorityMine, false);
+  assert.strictEqual(S.eligibility({ ...section('05', '心理雙主修優先') },
+    { dept: '701', short: '應數', priorityShorts: ['心理'], grade: 1 },
+    { 701: { group: '理學院' } }).priorityMine, true);
 });
 
 test('硬限制「必排含關鍵字」會優先於衝突的普通必修', () => {

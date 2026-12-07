@@ -40,6 +40,13 @@ const ctxFor = (y, plan, conditions = {}, extra = {}) => ({ catalog, plan, semCo
   rule, records, conditions, settings: { ...settings, ...extra } });
 
 test('簡稱推導：308 → 風管', () => assert.strictEqual(catalog.shortNames['308'], '風管'));
+test('已收錄課程的開課單位代碼都能對應 units.json', () => {
+  for (const sd of Object.values(catalog.sems)) {
+    for (const section of sd.sections) {
+      assert.ok(catalog.units[section.unit], `${section.sem} ${section.id}: ${section.unit}`);
+    }
+  }
+});
 test('課程查詢篩選：星期與節次採 AND，且不限條件不影響結果', () => {
   const section = { slots: ['一D', '一5', '二3'] };
   assert.ok(S.matchesSearchFilters(section, {}));
@@ -49,6 +56,15 @@ test('課程查詢篩選：星期與節次採 AND，且不限條件不影響結�
   assert.ok(!S.matchesSearchFilters(section, { day: '三' }));
   assert.ok(!S.matchesSearchFilters(section, { day: '二', period: '5' }));
   assert.ok(!S.matchesSearchFilters(section, { day: '一', period: '3' }));
+});
+test('課程查詢篩選：多選星期與節次以任一符合時段命中', () => {
+  const section = { slots: ['一D', '一5', '二3'] };
+  assert.ok(S.matchesSearchFilters(section, { days: ['一', '二'], periods: ['3', '5'] }));
+  assert.ok(S.matchesSearchFilters(section, { days: ['二', '三'], periods: [] }));
+  assert.ok(S.matchesSearchFilters(section, { days: [], periods: ['D', 'A'] }));
+  assert.ok(!S.matchesSearchFilters(section, { days: ['二', '三'], periods: ['5'] }));
+  assert.ok(S.matchesSearchFilters(section, { days: ['五'], periods: ['7'] }, ['五7', '五8']));
+  assert.ok(!S.matchesSearchFilters(section, { days: ['五'], periods: ['7'] }));
 });
 test('通識開課單位名稱歸入課程類型，非通識單位維持原類型', () => {
   const section = { unit: '2S5', kind: '選修' };
@@ -84,6 +100,16 @@ test('大學英文（一）通識詳情補全外文中心名稱並顯示不限',
   assert.ok(section);
   assert.strictEqual(section.target, '外文中');
   assert.deepStrictEqual(N.genedDetailDisplay(section, catalog.units), { unit: '外文中心', audience: '不限' });
+  assert.strictEqual(N.courseUnitDisplay(section, catalog.units), '外文中心');
+});
+test('課程詳情以各學期的開課系級顯示開課單位，空值回退代碼名稱', () => {
+  for (const sd of Object.values(catalog.sems)) {
+    for (const section of sd.sections) {
+      if (!section.target || N.genedDetailDisplay(section, catalog.units)) continue;
+      assert.strictEqual(N.courseUnitDisplay(section, catalog.units), section.target, `${section.sem} ${section.id}`);
+    }
+  }
+  assert.strictEqual(N.courseUnitDisplay({ unit: '308', target: '' }, catalog.units), '308 風險管理與保險學系');
 });
 test('通識單位名稱能對應領域，並以領域計入通識學分', () => {
   const section = catalog.sems['1151'].sections.find((s) => s.unit === '2S5');
@@ -248,6 +274,42 @@ test('TA 備註時段解析並納入衝堂，不增加學分', () => {
   assert.strictEqual(an[1].conflicts.length, 1);
   assert.ok(an[1].conflicts[0].slots.includes('四E'));
   assert.strictEqual(an[1].credits, 5);
+});
+
+test('備註實習多組星期節次完整納入詳情節次與衝堂檢查', () => {
+  const ta = { id: 'multi-ta', sem: '1141', code: 'multi-ta', cls: '01', part: '1', name: '實習課程', credits: 3,
+    unit: 'ZZZ', kind: '選修', smt: '', target: '', level: '學士班', time: '一1', slots: ['一1'],
+    teacher: '', room: '', note: '實習課為三、C及五、78' };
+  const clash = { ...ta, id: 'fri-clash', code: 'fri-clash', name: '週五課程', credits: 2,
+    time: '五7', slots: ['五7'], note: '' };
+  const sd = S.indexSemester('1141', [ta, clash]);
+  const testCatalog = { ...catalog, sems: { ...catalog.sems, '1141': sd } };
+  const an = S.analyze({ ...ctxFor('114', { 1: [{ id: ta.id }, { id: clash.id }], 2: [] }),
+    catalog: testCatalog, rule: null, records: [] });
+
+  assert.deepStrictEqual(ta.facts.ta_slots, ['三C', '五7', '五8']);
+  assert.deepStrictEqual(S.effectiveSlots(ta, sd), ['一1', '三C', '五7', '五8']);
+  assert.ok(an[1].conflicts.some((conflict) => conflict.slots.includes('五7')));
+});
+
+test('自動排課納入零學分體育課並避開已占用時段', () => {
+  const section = (id, name, credits, unit, time) => ({
+    id, sem: '1141', code: id.slice(0, 6), cls: '01', part: '1', name, credits, unit,
+    kind: '必修', smt: '單學期科目', target: '體育', level: '學士班', time, slots: [time],
+    teacher: '', room: '', note: '',
+  });
+  const locked = section('308999001', '已鎖定課程', 3, '308', '一1');
+  const unavailable = section('002901001', '零學分體育（衝堂）', 0, '6S1', '一1');
+  const available = section('002902001', '零學分體育（可排）', 0, '6S1', '二1');
+  const sd1 = S.indexSemester('1141', [locked, unavailable, available]);
+  const sd2 = S.indexSemester('1142', []);
+  const testCatalog = { ...catalog, sems: { ...catalog.sems, '1141': sd1, '1142': sd2 } };
+  const res = S.autoSchedule({ ...ctxFor('114', { 1: [{ id: locked.id, locked: true }], 2: [] }),
+    catalog: testCatalog, rule: null, records: [], activeTerms: [1] });
+
+  assert.ok(res.ok);
+  assert.ok(res.plan[1].some((entry) => entry.id === available.id && entry.origin === 'auto-pe'));
+  assert.ok(!res.plan[1].some((entry) => entry.id === unavailable.id));
 });
 
 test('選課資格：企業倫理限大三以上', () => {

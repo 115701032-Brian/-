@@ -6,12 +6,14 @@
   const { STATUS, normName, slotsOf } = U;
   const GRADE_CH = '一二三四五六';
 
-  function matchesSearchFilters(sec, filters = {}) {
-    const { day = '', period = '' } = filters;
-    const slots = sec.slots || [];
-    if (day && period) return slots.includes(day + period);
-    if (day && !slots.some((slot) => slot.startsWith(day))) return false;
-    if (period && !slots.some((slot) => slot.slice(1) === period)) return false;
+  function matchesSearchFilters(sec, filters = {}, effective = sec.slots || []) {
+    const days = Array.isArray(filters.days) ? filters.days : filters.day ? [filters.day] : [];
+    const periods = Array.isArray(filters.periods) ? filters.periods : filters.period ? [filters.period] : [];
+    if (days.length && periods.length) {
+      return effective.some((slot) => days.includes(slot[0]) && periods.includes(slot.slice(1)));
+    }
+    if (days.length) return effective.some((slot) => days.includes(slot[0]));
+    if (periods.length) return effective.some((slot) => periods.includes(slot.slice(1)));
     return true;
   }
 
@@ -22,8 +24,8 @@
     const labRe = /(?:^|[^A-Za-z])TA(?![A-Za-z])|實習|討論/i;
     if (!labRe.test(text)) return null;
     const slots = [];
-    const re = /(?:星期|週|周)?\s*[（(]?\s*([一二三四五六日])\s*[）)]?\s*(?:第\s*)?([0-9A-G](?:\s*[、,，/和及&]?\s*[0-9A-G])*)/gi;
-    for (const segment of text.split(/[。；，,;!?！？\r\n]+/)) {
+    const re = /(?:星期|週|周)?\s*[（(]?\s*([一二三四五六日])\s*[）)]?\s*[、,，]?\s*(?:第\s*)?([0-9A-G](?:\s*[、,，/和及與或&]?\s*[0-9A-G])*)/gi;
+    for (const segment of text.split(/[。；;!?！？\r\n]+/)) {
       if (!labRe.test(segment)) continue;
       re.lastIndex = 0;
       let m;
@@ -960,6 +962,27 @@
           genedTotal += sec.credits;
         }
       }
+    }
+    // 體育必修不屬於畢業規則或通識學分需求；每學期獨立補入一門可修且不衝堂的班次。
+    for (const t of terms) {
+      if (!pub[t]) continue;
+      const current = sectionsFor(t);
+      if (current.some((sec) => N.termCategory(sec) === '體育必修') ||
+        (records || []).some((r) => String(r.sem) === String(realCodes[t]) && r.status !== STATUS.FAILED &&
+          N.termCategory(r) === '體育必修')) continue;
+      const credits = selectedCredits(t);
+      const maxCredits = conds[t].max == null ? N.creditLimits(profile.grade, profile.extra).max
+        : Math.min(N.creditLimits(profile.grade, profile.extra).max, conds[t].max);
+      const occupied = new Set(current.flatMap((sec) => effectiveSlots(sec, sds[t])));
+      const candidates = sds[t].sections.filter((sec) => N.termCategory(sec) === '體育必修' &&
+        !repeatOf(sec) && !current.some((x) => x.code === sec.code || normName(x.name) === normName(sec.name)) &&
+        !effectiveSlots(sec, sds[t]).some((slot) => occupied.has(slot)) &&
+        credits + sec.credits <= maxCredits && !condBlock(t, sec) &&
+        eligibility(sec, profile, units).level !== 'blocked' &&
+        !sectionsFor(3 - t).some((x) => N.isRepeat(sec, { name: x.name, code: x.id })));
+      const sec = candidates[0];
+      if (sec) newPlan[t].push({ id: sec.id, locked: false, origin: 'auto-pe',
+        reason: '自動排入體育必修（每學期至多一門）' });
     }
     // 保留原本就在待公告學期的手動項目
     for (const t of terms) if (!pub[t]) for (const e of plan[t] || []) if (e.pending && e.origin === 'manual') newPlan[t].push(e);

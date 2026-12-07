@@ -178,12 +178,6 @@
   /** 學則的每學期學分上下限（依年級與輔系／雙主修） */
   function officialLimits() { return N.creditLimits(state.profile.grade, state.profile.extra); }
   function unitName(code) { return (D.units[code] && D.units[code].name) || code || ''; }
-  function searchUnitName(code) {
-    const name = unitName(code);
-    const category = N.genedUnitCategory({ unit: code }, D.units);
-    const remaining = category ? name.replace(category, '').trim() : name;
-    return remaining === String(code) ? '' : remaining;
-  }
   function genedCreditCondition(sec) {
     const domain = N.genedDomain(sec, D.units);
     if (!domain) return '';
@@ -267,15 +261,21 @@
 
   // ---------- 1 基本資料 ----------
   function fillProfileSelects() {
-    const depts = Object.values(D.units).filter((u) => /學院/.test(u.group) && u.levels.includes('學士班') && /^\d{3}$/.test(u.code))
+    const excludedDepts = new Set(['100', '300', '400', '404']);
+    const depts = Object.values(D.units).filter((u) => !excludedDepts.has(u.code) && /學院/.test(u.group) &&
+      u.levels.includes('學士班') && /^\d{3}$/.test(u.code))
       .sort((a, b) => a.code.localeCompare(b.code));
     const opts = depts.map((u) => ({ code: u.code, name: u.name }));
     for (const r of D.rulesIndex.rules) {
       const b = baseDept(r.dept);
+      if (excludedDepts.has(b)) continue;
       if (!opts.some((o) => o.code === b)) opts.push({ code: b, name: String(r.deptName || b).replace(/[（(].*$/, '') });
     }
     opts.sort((a, b) => a.code.localeCompare(b.code));
     $('#p-dept').innerHTML = opts.map((o) => `<option value="${o.code}">${o.code} ${h(o.name)}</option>`).join('');
+    if (excludedDepts.has(state.profile.dept) || !opts.some((o) => o.code === state.profile.dept)) {
+      state.profile.dept = opts.some((o) => o.code === '308') ? '308' : (opts[0] && opts[0].code) || '';
+    }
     if (!$('#p-track-label')) {
       $('#p-dept').parentElement.insertAdjacentHTML('afterend', '<label id="p-track-label" hidden>組別<select id="p-track"></select></label>');
     }
@@ -1227,9 +1227,11 @@
       if (!sec) return `<li class="entry has-error">找不到班次 ${h(e.id)} <button class="btn small" data-act="entry-del" data-term="${term}" data-i="${i}">刪除</button></li>`;
       const enrolled = e.origin === 'auto-enroll';
       const autoGened = e.origin === 'auto-gened';
+      const autoPe = e.origin === 'auto-pe';
       const msgs = entryMessages(term, sec).filter((m) => !(enrolled && e.guan && m[1].startsWith('選課方式「必修灌檔」')));
       if (enrolled) msgs.unshift(['info', e.reason || '全學年課程：上學期選了，下學期由學校自動灌檔']);
       else if (autoGened) msgs.unshift(['info', e.reason || '依通識領域需求自動排入']);
+      else if (autoPe) msgs.unshift(['info', e.reason || '自動排入體育必修']);
       const hasErr = msgs.some((m) => m[0] === 'error');
       const a = assignOf(term, sec.id);
       const alts = enrolled ? [] : (sd.byCode[sec.code] || []).filter((x) => x.id !== sec.id && x.part === sec.part);
@@ -1237,11 +1239,11 @@
       return `<li class="entry ${hasErr ? 'has-error' : ''}" data-id="${sec.id}" style="--c:${colorOf(sec.code)}"><div class="entry-top">
           <i class="cdot"></i><button class="link name" data-act="sec-detail" data-term="${term}" data-id="${sec.id}">${h(sec.name)}</button>
           <span class="hint">${idText}｜${h(sec.time || '時間未定')}｜${fmtCredits(sec.credits)} 學分｜${h(teacherText(sec, e))}</span>
-          ${enrolled ? `<span class="chip info">${e.guan ? '必修灌檔' : '自動灌檔'}</span>` : autoGened ? '<span class="chip info">自動通識</span>' : e.locked ? '<span class="chip info">🔒 已鎖定</span>' : ''}${hasErr ? '<span class="chip bad">有衝突</span>' : ''}
+          ${enrolled ? `<span class="chip info">${e.guan ? '必修灌檔' : '自動灌檔'}</span>` : autoGened ? '<span class="chip info">自動通識</span>' : autoPe ? '<span class="chip info">自動體育</span>' : e.locked ? '<span class="chip info">🔒 已鎖定</span>' : ''}${hasErr ? '<span class="chip bad">有衝突</span>' : ''}
           ${a.reqId ? `<span class="chip ok">${h(a.reqName)}</span>` : a.repeat ? '<span class="chip bad">重複修習</span>' : ''}</div>
         <div class="entry-actions">
           ${enrolled ? `<span class="hint">${e.guan ? '學校會自動加入；不想修可以刪除（開學後要自己退選）' : '灌檔班次跟著上學期的班別，不能單獨換班'}</span>`
-            : `${autoGened ? `<span class="hint">${h(e.reason || '自動填補通識領域需求')}</span>` : ''}<button class="btn small" data-act="lock" data-term="${term}" data-i="${i}">${e.locked ? '解除鎖定' : '鎖定班次'}</button>`}
+            : `${autoGened || autoPe ? `<span class="hint">${h(e.reason || (autoPe ? '自動排入體育必修' : '自動填補通識領域需求'))}</span>` : ''}<button class="btn small" data-act="lock" data-term="${term}" data-i="${i}">${e.locked ? '解除鎖定' : '鎖定班次'}</button>`}
           ${enrolled ? '' : alts.length ? `<select data-act="swap" data-term="${term}" data-i="${i}"><option value="">換同科目其他班次（${alts.length}）…</option>${alts.map((x) => {
             const el = S.eligibility(x, profileCtx(), D.units);
             return `<option value="${x.id}">${x.id} ${h(x.time || '未定')} ${h(teacherText(x))}${el.level !== 'ok' ? '（資格待確認）' : ''}</option>`;
@@ -1350,22 +1352,12 @@
     sel.innerHTML = opts.map(([v, l]) => `<option value="${v}">${h(l)}</option>`).join('');
     if (opts.some((o) => o[0] === prev)) sel.value = prev;
   }
-  function fillUnits() {
-    const used = new Set();
-    for (const sd of Object.values(D.catalog.sems)) for (const s of sd.sections) used.add(s.unit);
-    $('#q-unit').innerHTML = '<option value="">全部開課單位</option>' + [...used].sort().map((c) => {
-      const name = searchUnitName(c);
-      return `<option value="${c}">${c}${name ? ` ${h(name)}` : ''}</option>`;
-    }).join('');
-  }
-
   function fillSearchFilters() {
     const sections = Object.values(D.catalog.sems).flatMap((sd) => sd.sections);
-    const periods = new Set(sections.flatMap((s) => s.slots || []).map((slot) => slot.slice(1)));
-    $('#q-day').innerHTML = '<option value="">不限星期</option>' +
-      DAYS.map((day) => `<option value="${day}">星期${day}</option>`).join('');
-    $('#q-period').innerHTML = '<option value="">不限節次</option>' +
-      PERIODS.filter((period) => periods.has(period)).map((period) => `<option value="${period}">${period}</option>`).join('');
+    $('#q-days').innerHTML = DAYS.map((day) =>
+      `<label><input type="checkbox" name="q-day" value="${day}">${day}</label>`).join('');
+    $('#q-periods').innerHTML = PERIODS.map((period) =>
+      `<label><input type="checkbox" name="q-period" value="${period}">${period}</label>`).join('');
     const kindSelect = $('#q-kind');
     const existingKinds = new Set([...kindSelect.options].map((option) => option.value));
     const genedKinds = [...new Set(sections.map((s) => N.genedUnitCategory(s, D.units)).filter(Boolean))]
@@ -1406,16 +1398,14 @@
     if (!sd) return;
     if (resetPage) searchPage = 1;
     const q = $('#q-text').value.trim().toLowerCase();
-    const unit = $('#q-unit').value;
     const kind = $('#q-kind').value;
     const searchFilters = {
-      day: $('#q-day').value,
-      period: $('#q-period').value,
+      days: [...document.querySelectorAll('input[name="q-day"]:checked')].map((input) => input.value),
+      periods: [...document.querySelectorAll('input[name="q-period"]:checked')].map((input) => input.value),
     };
     const rows = sd.sections.filter((s) => {
       if (q && !(s.name.toLowerCase().includes(q) || s.id.includes(q) || s.teacher.includes(q))) return false;
-      if (unit && s.unit !== unit && !(s.alsoUnits || []).includes(unit)) return false;
-      if (!S.matchesSearchFilters(s, searchFilters)) return false;
+      if (!S.matchesSearchFilters(s, searchFilters, S.effectiveSlots(s, sd))) return false;
       if (kind === '需求') { const m = A.matchRequirement(rule, s); if (!m || !m.req) return false; }
       else if (kind === '通識') {
         if (!N.genedUnitCategory(s, D.units) && !String(s.unit || '').startsWith('2S') && s.kind !== '通識') return false;
@@ -1460,10 +1450,7 @@
     const typeLabels = N.courseTypeLabels(sec, D.units);
     const genedCondition = genedCreditCondition(sec);
     const genedDisplay = N.genedDetailDisplay(sec, D.units);
-    const unitCode = String(sec.unit || '');
-    const unitLabel = unitName(unitCode);
-    const unitDisplay = genedDisplay ? genedDisplay.unit
-      : unitLabel && unitLabel !== unitCode ? `${unitCode} ${unitLabel}` : unitLabel || '未提供';
+    const unitDisplay = N.courseUnitDisplay(sec, D.units);
     const audienceDisplay = genedDisplay ? genedDisplay.audience : sec.target || '未提供';
     return `<h3>${h(sec.name)}　<span class="hint">${sec.id}</span></h3><dl>
       <dt>學期</dt><dd>${semLabel(sec.sem)}${term && termInfo(term).estimated ? `<br><span class="chip warn">預估</span> <span class="hint">用來預估 ${semLabel(termInfo(term).code)}，實際以公告為準</span>` : ''}</dd>
@@ -1871,7 +1858,6 @@
       return;
     }
     fillProfileSelects();
-    fillUnits();
     fillSearchFilters();
     renderSchoolRules();
     bindEvents();

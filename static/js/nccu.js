@@ -99,6 +99,15 @@
     const openingUnit = aliases[target] || (names.includes(target) ? target : matches.length === 1 ? matches[0] : target);
     return { unit: openingUnit || '未提供', audience: '不限' };
   }
+  function courseUnitDisplay(item, units) {
+    const gened = genedDetailDisplay(item, units);
+    if (gened) return gened.unit;
+    const target = String(item.target || '').trim();
+    if (target) return target;
+    const code = String(item.unit || '');
+    const name = String((units && units[code] && units[code].name) || code);
+    return name && name !== code ? `${code} ${name}` : name || '未提供';
+  }
   function courseTypeLabels(item, units) {
     const core = /^(?:是|yes|true|1)$/i.test(String(item.core || '').trim()) ? '核心通識' : '';
     return [...new Set([item.kind, genedUnitCategory(item, units), core].map((s) => String(s || '').trim()).filter(Boolean))];
@@ -484,7 +493,7 @@
   }
 
   const Nccu = { SOURCES, RULES, ONE_PER_TERM, GENED, GENED_TOTAL, INFO_EXEMPT_DEPTS,
-    cleanCode, code6, code9th, secPart, recPart, isRepeat, termCategory, genedUnitCategory, genedDetailDisplay, courseTypeLabels, genedDomain, genedLimits,
+    cleanCode, code6, code9th, secPart, recPart, isRepeat, termCategory, genedUnitCategory, genedDetailDisplay, courseUnitDisplay, courseTypeLabels, genedDomain, genedLimits,
     creditLimits, fullYearPart1Status, targetsMine, guanDangFor, enrichRecords, collegeKey, englishGuanDang, isGraduateOnly, teacherRandom, notePrereqs, checkNotePrereqs,
     sameCourse, checkSysPrereqs, settingLimits };
   root.Nccu = Nccu;

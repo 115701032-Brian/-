@@ -12,6 +12,10 @@ class CourseNoteFactsTest(unittest.TestCase):
             "(四)CD節為TA課": ["四C", "四D"],
             "討論課：星期五第C、D節": ["五C", "五D"],
             "實習課為五7": ["五7"],
+            "實習課為三、C及五、78": ["三C", "五7", "五8"],
+            "實習課為週一、A與週三、C": ["一A", "三C"],
+            "實習課為周四,B和周五,EF": ["四B", "五E", "五F"],
+            "實習課為二C或六G": ["二C", "六G"],
         }
 
         for note, expected in examples.items():

@@ -169,11 +169,13 @@
     <form id="search-form" class="search-form">
       <input id="q-text" placeholder="課名、課號、教師">
       <select id="q-sem"></select>
-      <select id="q-unit"><option value="">全部開課單位</option></select>
-      <label class="search-time">時間
-        <select id="q-day"><option value="">不限星期</option></select>
-        <select id="q-period"><option value="">不限節次</option></select>
-      </label>
+      <details class="search-time-filters">
+        <summary>時間篩選（可複選）</summary>
+        <div class="search-time-options">
+          <fieldset><legend>星期</legend><div id="q-days"></div></fieldset>
+          <fieldset><legend>節次</legend><div id="q-periods"></div></fieldset>
+        </div>
+      </details>
       <select id="q-kind">
         <option value="">全部類型</option>
         <option value="必修">必修</option>

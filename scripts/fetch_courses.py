@@ -92,10 +92,10 @@ def mine_note(note):
         slots = []
         time_pattern = re.compile(
             r"(?:星期|週|周)?\s*[（(]?\s*([一二三四五六日])\s*[）)]?\s*"
-            r"(?:第\s*)?([0-9A-G](?:\s*[、,，/和及&]?\s*[0-9A-G])*)",
+            r"\s*[、,，]?\s*(?:第\s*)?([0-9A-G](?:\s*[、,，/和及與或&]?\s*[0-9A-G])*)",
             re.I,
         )
-        for segment in re.split(r"[。；，,;!?！？\r\n]+", normalized_note):
+        for segment in re.split(r"[。；;!?！？\r\n]+", normalized_note):
             if not lab_re.search(segment):
                 continue
             for day, periods in time_pattern.findall(segment):

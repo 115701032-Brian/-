@@ -315,8 +315,14 @@ td.conflict .cell-course { --c: #c2362b; min-height: 0; }
 /* ---------- 查課、對話框 ---------- */
 .search-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
 .search-form #q-text { flex: 1; min-width: 220px; }
-.search-time { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.search-time select { max-width: 115px; }
+.search-time-filters { flex-basis: 100%; }
+.search-time-filters > summary { cursor: pointer; color: var(--ink-2); font-size: 13px; }
+.search-time-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-top: 8px; }
+.search-time-options fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.search-time-options legend { color: var(--muted); font-size: 12px; }
+.search-time-options fieldset > div { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.search-time-options label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.search-time-options input { margin: 0; }
 .search-result-row { cursor: pointer; }
 .search-add-actions { display: flex; flex-wrap: wrap; gap: 5px; }
 .search-add-actions .btn { white-space: nowrap; }

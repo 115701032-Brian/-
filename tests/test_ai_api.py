@@ -142,8 +142,9 @@ class AIApiTest(unittest.TestCase):
         })
         self.assertEqual(code, 200, data)
         r = data["result"]
-        self.assertEqual(r["hard_constraints"][0]["days"], [5])
-        self.assertEqual(r["preferences"][0]["periods"], ["1"])
+        self.assertEqual(r["hard_constraints"], [])
+        self.assertTrue(any(c["days"] == [5] and c["type"] == "avoid_time" for c in r["preferences"]))
+        self.assertTrue(any(c["periods"] == ["1"] for c in r["preferences"]))
         self.assertEqual(len(r["questions"]), 2)
         sent = json.dumps(Fake.received[0]["body"], ensure_ascii=False)
         self.assertNotIn("110308001", sent)
@@ -154,12 +155,23 @@ class AIApiTest(unittest.TestCase):
         self.assertEqual(Fake.received[0]["auth"], f"Bearer {FAKE_KEY}")
         self.assertNotIn(FAKE_KEY, json.dumps(data))
 
+    def test_explicit_hard_phrase_keeps_hard_constraints(self):
+        code, data = self.post({"message": "週五不能排，這是硬限制"})
+        self.assertEqual(code, 200, data)
+        self.assertEqual(data["result"]["hard_constraints"][0]["days"], [5])
+
+    def test_negated_hard_phrase_stays_a_preference(self):
+        code, data = self.post({"message": "週五不排，但這不是硬限制"})
+        self.assertEqual(code, 200, data)
+        self.assertEqual(data["result"]["hard_constraints"], [])
+        self.assertTrue(any(c["type"] == "avoid_time" for c in data["result"]["preferences"]))
+
     def test_fenced_json(self):
         code, data = self.post({"message": "週五不排"})
         Fake.mode = "fenced"
         code, data = self.post({"message": "週五不排"})
         self.assertEqual(code, 200)
-        self.assertEqual(len(data["result"]["preferences"]), 2)
+        self.assertEqual(len(data["result"]["preferences"]), 3)
 
     def test_missing_fields_default_empty(self):
         Fake.mode = "missing_fields"
@@ -180,12 +192,26 @@ class AIApiTest(unittest.TestCase):
         code, data = self.post({"message": "週五不能排，早八盡量避開"})
         self.assertEqual(code, 200, data)
         r = data["result"]
-        self.assertEqual([(c["type"], c["days"], c["periods"]) for c in r["hard_constraints"]],
-                         [("forbid_time", [5], []), ("forbid_time", [5], [])])
+        self.assertEqual(r["hard_constraints"], [])
         self.assertEqual([(c["type"], c["days"], c["periods"]) for c in r["preferences"]],
-                         [("avoid_time", [1, 2, 3, 4, 5], ["1"]), ("avoid_time", [1, 2, 3, 4, 5], ["1"])])
-        self.assertEqual(r["hard_constraints"][0]["text"], "週五不能排")
+                         [("avoid_time", [5], []), ("avoid_time", [1, 2, 3, 4, 5], ["1"])])
         self.assertEqual(r["warnings"], [])
+
+    def test_hard_and_soft_duplicate_rules_are_deduplicated_in_preferences(self):
+        result = ai_service.validate_result({
+            "reply": "收到",
+            "questions": [],
+            "hard_constraints": [
+                {"type": "must_include", "keyword": "統計", "semester": "all", "text": "必修統計"},
+                {"type": "must_exclude", "keyword": "微積分", "semester": "all", "text": "不修微積分"},
+            ],
+            "preferences": [
+                {"type": "prefer_keyword", "keyword": "統計", "semester": "all", "weight": 3},
+                {"type": "avoid_keyword", "keyword": "微積分", "semester": "all", "weight": 3},
+            ],
+        }, "我想修統計，盡量避開微積分")
+        self.assertEqual(result["hard_constraints"], [])
+        self.assertEqual([c["type"] for c in result["preferences"]], ["prefer_keyword", "avoid_keyword"])
 
     def test_schema_requested(self):
         self.post({"message": "x"})
@@ -194,6 +220,7 @@ class AIApiTest(unittest.TestCase):
         schema = fmt["json_schema"]["schema"]
         self.assertEqual(set(schema["required"]), {"reply", "questions", "hard_constraints", "preferences"})
         self.assertIn("forbid_time", schema["properties"]["hard_constraints"]["items"]["properties"]["type"]["enum"])
+        self.assertIn("avoid_keyword", schema["properties"]["preferences"]["items"]["properties"]["type"]["enum"])
 
     def test_model_busy_retry(self):
         Fake.mode = "503"
@@ -226,10 +253,13 @@ class AIApiTest(unittest.TestCase):
         self.assertEqual(code, 200)
         r = data["result"]
         self.assertEqual(r["questions"], ["ok?"])
-        self.assertEqual(r["hard_constraints"], [{"type": "credit_range", "semester": "1", "text": "學分 16–22", "min": 16, "max": 22}])
-        self.assertEqual(r["preferences"][0]["periods"], ["1", "C"])
+        self.assertEqual(r["hard_constraints"], [])
+        self.assertEqual(r["preferences"][0]["type"], "credit_range")
+        self.assertEqual((r["preferences"][0]["min"], r["preferences"][0]["max"]), (16, 22))
         self.assertEqual(r["preferences"][0]["weight"], 3)
-        self.assertEqual(r["preferences"][0]["semester"], "all")
+        self.assertEqual(r["preferences"][1]["periods"], ["1", "C"])
+        self.assertEqual(r["preferences"][1]["weight"], 3)
+        self.assertEqual(r["preferences"][1]["semester"], "all")
         joined = "；".join(r["warnings"])
         for s in ("星期 8", "節次 '9'", "超出", "teleport"):
             self.assertIn(s, joined)

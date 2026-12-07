@@ -10,6 +10,7 @@ import logging
 import os
 import re
 import time
+import unicodedata
 
 import requests
 
@@ -19,7 +20,7 @@ PERIODS = ["A", "B", "1", "2", "3", "4", "C", "D", "5", "6", "7", "8", "E", "F",
 DAY_NAMES = "一二三四五六日"
 SEMESTERS = {"all", "1", "2"}
 HARD_TYPES = {"forbid_time", "credit_range", "must_include", "must_exclude"}
-PREF_TYPES = {"avoid_time", "prefer_keyword", "target_credits", "compact"}
+PREF_TYPES = {"avoid_time", "avoid_keyword", "credit_range", "prefer_keyword", "target_credits", "compact"}
 MAX_CREDITS = 31  # 單學期學分上限（學則：雙主修最多 31；驗證用，實際上限由學生確認）
 
 CONTEXT_KEYS = {  # 傳給模型的排課摘要只留這些欄位（不含學號、姓名、成績）
@@ -53,10 +54,10 @@ reply 是你對學生說的話：先直接回應他說的內容（打招呼就�
 星期用數字：1=週一 … 5=週五 6=週六 7=週日。
 學期 semester："all"=上下學期都適用，"1"=上學期，"2"=下學期。
 
-區分規則：
-- 「不能」「不行」「不要排課」「不排課」「一定不要」「要打工」等不可違反的條件放進 hard_constraints。
-- 「盡量」「能避就避」「希望」「想」等可以妥協的條件放進 preferences。
-- 同一句若明確表示「不要／不能排」，即使沒有「一定」也屬硬限制；只有出現「盡量」「希望」等可妥協語氣才屬偏好。
+歸類規則：
+- 所有條件預設放進 preferences，視為「盡量做到」；不能只因「不能」「不要」「一定」等字眼就放進 hard_constraints。
+- 只有學生在該句明確寫出「硬限制」三字時，才可將該條件放進 hard_constraints。
+- 不確定分類時一律放進 preferences。
 - 已確認條件裡已經有的，不要重複，除非學生要修改。
 
 只輸出一個 JSON 物件，不要任何其他文字，格式如下：
@@ -64,13 +65,15 @@ reply 是你對學生說的話：先直接回應他說的內容（打招呼就�
   "reply": "對學生說的話（繁體中文，自然口語）",
   "questions": ["最多 3 個追問，資訊足夠時給空陣列"],
   "hard_constraints": [
-    {"type": "forbid_time", "days": [5], "periods": [], "semester": "all", "text": "週五不要排課"},
-    {"type": "credit_range", "min": 16, "max": 22, "semester": "all", "text": "每學期 16–22 學分"},
-    {"type": "must_include", "keyword": "課名關鍵字", "semester": "all", "text": "一定要修…"},
-    {"type": "must_exclude", "keyword": "課名關鍵字", "semester": "all", "text": "不修…"}
+    {"type": "forbid_time", "days": [5], "periods": [], "semester": "all", "text": "硬限制：週五不要排課"},
+    {"type": "credit_range", "min": 16, "max": 22, "semester": "all", "text": "硬限制：每學期 16–22 學分"},
+    {"type": "must_include", "keyword": "課名關鍵字", "semester": "all", "text": "硬限制：一定要修…"},
+    {"type": "must_exclude", "keyword": "課名關鍵字", "semester": "all", "text": "硬限制：不修…"}
   ],
   "preferences": [
     {"type": "avoid_time", "days": [1,2,3,4,5], "periods": ["1"], "weight": 3, "semester": "all", "text": "早八盡量避開"},
+    {"type": "avoid_keyword", "keyword": "課名關鍵字", "weight": 3, "semester": "all", "text": "盡量避開…"},
+    {"type": "credit_range", "min": 16, "max": 22, "weight": 3, "semester": "all", "text": "盡量安排每學期 16–22 學分"},
     {"type": "prefer_keyword", "keyword": "統計", "weight": 3, "semester": "all", "text": "想多修統計"},
     {"type": "target_credits", "value": 20, "semester": "all", "text": "希望每學期約 20 學分"},
     {"type": "compact", "weight": 2, "semester": "all", "text": "課集中、少空堂"}
@@ -432,7 +435,7 @@ def validate_items(items, allowed, warnings):
                 warnings.append(f"{where}：學分下限大於上限，已略過")
                 continue
             item.update(min=lo, max=hi)
-        elif t in ("must_include", "must_exclude", "prefer_keyword"):
+        elif t in ("must_include", "must_exclude", "avoid_keyword", "prefer_keyword"):
             kw = it.get("keyword")
             if not isinstance(kw, str) or not kw.strip() or len(kw) > 30:
                 warnings.append(f"{where}：課程關鍵字不合法，已略過")
@@ -463,6 +466,7 @@ def describe(item):
         "credit_range": lambda: f"學分 {item.get('min') or 0}–{item.get('max') or MAX_CREDITS}",
         "must_include": lambda: f"必排含「{item['keyword']}」的課",
         "must_exclude": lambda: f"不排含「{item['keyword']}」的課",
+        "avoid_keyword": lambda: f"盡量避開含「{item['keyword']}」的課",
         "prefer_keyword": lambda: f"偏好「{item['keyword']}」相關課程",
         "target_credits": lambda: f"目標每學期約 {item['value']} 學分",
         "compact": lambda: "課程集中、少空堂",
@@ -490,7 +494,31 @@ def parse_model_json(content):
     return data
 
 
-def validate_result(data):
+def _condition_key(item):
+    kind = {
+        "forbid_time": "time", "avoid_time": "time",
+        "must_include": "include", "prefer_keyword": "include",
+        "must_exclude": "exclude", "avoid_keyword": "exclude",
+    }.get(item["type"], item["type"])
+    fields = [kind, item.get("semester", "all")]
+    if kind == "time":
+        fields.extend((item.get("days", []), item.get("periods", [])))
+    elif kind in ("include", "exclude"):
+        fields.append(str(item.get("keyword", "")).strip().casefold())
+    elif kind == "credit_range":
+        fields.extend((item.get("min"), item.get("max")))
+    elif kind == "target_credits":
+        fields.append(item.get("value"))
+    return json.dumps(fields, ensure_ascii=False, sort_keys=True)
+
+
+def _explicit_hard_request(message):
+    text = unicodedata.normalize("NFKC", message)
+    text = re.sub(r"(?:不是|並非|不算|不要|不需|不用|無須|別).{0,8}硬限制", "", text)
+    return "硬限制" in text
+
+
+def validate_result(data, message=""):
     warnings = []
     keys = ("reply", "questions", "hard_constraints", "preferences")
     if not any(k in data for k in keys):
@@ -505,11 +533,32 @@ def validate_result(data):
     if len(questions) != len([q for q in data["questions"]][:3]):
         warnings.append("部分追問格式錯誤，已略過")
     reply = data.get("reply") if isinstance(data.get("reply"), str) else ""
+    hard = validate_items(data["hard_constraints"], HARD_TYPES, warnings)
+    prefs = validate_items(data["preferences"], PREF_TYPES, warnings)
+    if not _explicit_hard_request(message):
+        converted = []
+        soft_type = {"forbid_time": "avoid_time", "must_include": "prefer_keyword", "must_exclude": "avoid_keyword"}
+        for item in hard:
+            item = dict(item)
+            item["type"] = soft_type.get(item["type"], item["type"])
+            item["text"] = describe(item)
+            converted.append(item)
+        prefs = validate_items(converted, PREF_TYPES, warnings) + prefs
+        hard = []
+    seen = set()
+    unique_hard, unique_prefs = [], []
+    for kind, items in (("hard", hard), ("prefs", prefs)):
+        for item in items:
+            key = _condition_key(item)
+            if key in seen:
+                continue
+            seen.add(key)
+            (unique_hard if kind == "hard" else unique_prefs).append(item)
     return {
         "reply": reply[:1200],
         "questions": questions,
-        "hard_constraints": validate_items(data["hard_constraints"], HARD_TYPES, warnings),
-        "preferences": validate_items(data["preferences"], PREF_TYPES, warnings),
+        "hard_constraints": unique_hard,
+        "preferences": unique_prefs,
         "warnings": warnings,
     }
 
@@ -539,7 +588,7 @@ def _post(cfg, payload):
 
 def call_model(req):
     data, model, cfg = _chat_json(build_messages(req), RESPONSE_SCHEMA, "schedule_follow_up")
-    result = validate_result(data)
+    result = validate_result(data, req["message"])
     result["model"] = model
     if model != cfg["model"]:
         result["fallback_from"] = cfg["model"]

@@ -517,17 +517,19 @@
   // ---------- 4 AI ----------
   function condKey(c) {
     const semester = c.semester || 'all';
-    if (c.type === 'forbid_time' || c.type === 'avoid_time') {
+    const type = { forbid_time: 'time', avoid_time: 'time', must_include: 'include', prefer_keyword: 'include',
+      must_exclude: 'exclude', avoid_keyword: 'exclude' }[c.type] || c.type;
+    if (type === 'time') {
       const days = [...new Set((c.days || []).map(Number))].sort((a, b) => a - b);
       const periods = [...new Set((c.periods || []).map((p) => String(p).toUpperCase()))]
         .sort((a, b) => PERIODS.indexOf(a) - PERIODS.indexOf(b));
-      return JSON.stringify([c.type, semester, days, periods]);
+      return JSON.stringify([type, semester, days, periods]);
     }
-    if (c.type === 'credit_range' || c.type === 'target_credits' || c.type === 'compact') {
-      return JSON.stringify([c.type, semester]);
+    if (type === 'credit_range' || type === 'target_credits' || type === 'compact') {
+      return JSON.stringify([type, semester, c.min, c.max, c.value]);
     }
-    if (c.keyword != null) return JSON.stringify([c.type, semester, String(c.keyword).normalize('NFKC').trim().toLocaleLowerCase()]);
-    return JSON.stringify([c.type, semester]);
+    if (c.keyword != null) return JSON.stringify([type, semester, String(c.keyword).normalize('NFKC').trim().toLocaleLowerCase()]);
+    return JSON.stringify([type, semester]);
   }
   function addConditions(hard, prefs) {
     const add = (kind, item) => {
@@ -549,6 +551,7 @@
     $('#conditions-list').innerHTML = items.length ? items.map(({ c, i, kind }) =>
       `<li><span class="chip ${kind === 'hard' ? 'bad' : 'info'}">${kind === 'hard' ? '硬限制' : '偏好'}</span>
         <span class="grow">${h(condText(c))}</span>
+        <button class="btn small ghost" data-act="cond-toggle" data-kind="${kind}" data-i="${i}">改為${kind === 'hard' ? '偏好' : '硬限制'}</button>
         <button class="btn small ghost danger" data-act="cond-del" data-kind="${kind}" data-i="${i}">移除</button></li>`).join('')
       : '<li class="hint">尚無條件。經 AI 辨識並確認，或用手動設定加入。</li>';
   }
@@ -601,12 +604,11 @@
     if (!p || (!p.hard.length && !p.prefs.length)) { box.hidden = true; return; }
     box.hidden = false;
     const row = (c, kind, i) => {
-      const swappable = { forbid_time: 'avoid_time', avoid_time: 'forbid_time', must_include: 'prefer_keyword', prefer_keyword: 'must_include' };
       return `<div class="ai-item"><input type="checkbox" data-act="ai-keep" data-kind="${kind}" data-i="${i}" ${c.keep ? 'checked' : ''}>
         <span class="chip ${kind === 'hard' ? 'bad' : 'info'}">${kind === 'hard' ? '硬限制' : '偏好'}</span>
         <span>${h(c.text)}</span>
         <select data-act="ai-sem" data-kind="${kind}" data-i="${i}">${['all', '1', '2'].map((s) => `<option value="${s}" ${c.semester === s ? 'selected' : ''}>${SEM_TEXT[s]}</option>`).join('')}</select>
-        ${swappable[c.type] ? `<button class="btn small ghost" data-act="ai-swap" data-kind="${kind}" data-i="${i}">改為${kind === 'hard' ? '偏好' : '硬限制'}</button>` : ''}</div>`;
+        <button class="btn small ghost" data-act="ai-swap" data-kind="${kind}" data-i="${i}">改為${kind === 'hard' ? '偏好' : '硬限制'}</button></div>`;
     };
     box.innerHTML = `<b>AI 從對話整理出的排課條件</b>　<span class="hint">勾選要用的條件、確認學期，再按套用（已由 Python 驗證）</span>
       ${p.hard.length ? `<div class="ai-group"><span class="ai-group-title">一定要遵守（硬限制）</span>${p.hard.map((c, i) => row(c, 'hard', i)).join('')}</div>` : ''}
@@ -808,14 +810,33 @@
   }
 
   function swapKind(c) {
-    const map = { forbid_time: ['avoid_time', '盡量避開'], avoid_time: ['forbid_time', '禁排'],
-      must_include: ['prefer_keyword', '偏好'], prefer_keyword: ['must_include', '必排'] };
-    const [type] = map[c.type];
+    const map = { forbid_time: 'avoid_time', avoid_time: 'forbid_time',
+      must_include: 'prefer_keyword', prefer_keyword: 'must_include',
+      must_exclude: 'avoid_keyword', avoid_keyword: 'must_exclude' };
+    const type = map[c.type] || c.type;
     const n = { ...c, type };
-    if (type === 'avoid_time' || type === 'prefer_keyword') n.weight = c.weight || 3; else delete n.weight;
-    n.text = c.text.replace(/^(禁排|盡量避開|不能|不排)\s*/, '') ;
-    n.text = (type === 'forbid_time' ? '禁排 ' : type === 'avoid_time' ? '盡量避開 ' : type === 'must_include' ? '必排 ' : '偏好 ') + n.text;
+    if (type === 'forbid_time' || type === 'avoid_time') {
+      const days = (c.days || []).map((d) => '週' + DAYS[d - 1]).join('、');
+      const periods = (c.periods || []).length ? `第${c.periods.join('')}節` : '整天';
+      n.text = `${type === 'forbid_time' ? '禁排 ' : '盡量避開 '}${days}${periods}`;
+    } else if (['must_include', 'prefer_keyword', 'must_exclude', 'avoid_keyword'].includes(type)) {
+      n.text = {
+        must_include: `必排含「${c.keyword}」的課`,
+        prefer_keyword: `偏好「${c.keyword}」相關課程`,
+        must_exclude: `不排含「${c.keyword}」的課`,
+        avoid_keyword: `盡量避開含「${c.keyword}」的課`,
+      }[type];
+    }
     return n;
+  }
+
+  function moveCondition(collections, kind, index) {
+    const from = collections[kind];
+    const [item] = from.splice(index, 1);
+    if (!item) return;
+    const nextKind = kind === 'hard' ? 'prefs' : 'hard';
+    const next = swapKind(item);
+    if (!collections[nextKind].some((c) => condKey(c) === condKey(next))) collections[nextKind].push(next);
   }
 
   function manualCondition(form) {
@@ -1932,6 +1953,8 @@
         reqDetail(b.dataset.id);
       } else if (act === 'cond-del') {
         state.conditions[b.dataset.kind].splice(i, 1); renderAll();
+      } else if (act === 'cond-toggle') {
+        moveCondition(state.conditions, b.dataset.kind, i); renderAll();
       } else if (act === 'ai-retry') {
         sendChat(state.aiError.lastMessage, true);
       } else if (act === 'ai-manual') {
@@ -1942,9 +1965,7 @@
         state.aiPending = null; renderAll();
       } else if (act === 'ai-swap') {
         const p = state.aiPending;
-        const [c] = p[b.dataset.kind].splice(i, 1);
-        const n = swapKind(c);
-        (b.dataset.kind === 'hard' ? p.prefs : p.hard).push(n);
+        moveCondition(p, b.dataset.kind, i);
         renderAll();
       } else if (act === 'ai-answer') {
         $('#chat-input').value = '';

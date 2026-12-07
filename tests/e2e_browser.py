@@ -156,9 +156,12 @@ def main():
         # 情境 2：AI 辨識 → 追問 → 回答 → 合併條件 → 確認 → 套用上下學期
         page.fill("#chat-input", "週五不能排，早八盡量避開")
         page.click("#chat-send")
-        expect(page.locator("#ai-result")).to_contain_text("週五不排課", timeout=20000)
+        expect(page.locator("#ai-result")).to_contain_text("盡量避開 週五整天", timeout=20000)
         txt = page.locator("#ai-result").inner_text()
-        check("AI 回傳硬限制與偏好分開顯示", "一定要遵守（硬限制）" in txt and "盡量做到（偏好）" in txt and "早八盡量避開" in txt)
+        check("AI 條件預設歸類為偏好", "一定要遵守（硬限制）" not in txt and "盡量做到（偏好）" in txt and "早八盡量避開" in txt)
+        page.locator("#ai-result [data-act=ai-swap]").first.click()
+        txt = page.locator("#ai-result").inner_text()
+        check("AI 條件可直接切換為硬限制", "一定要遵守（硬限制）" in txt and "盡量做到（偏好）" in txt)
         check("追問以按鈕呈現", "每學期希望修幾學分" in page.locator("#chat-suggest").inner_text())
         sent = json.dumps(FakeAI.calls[-1], ensure_ascii=False)
         check("送給 AI 的資料不含修課紀錄明細", "308002001" not in sent and "已通過" not in sent and "風險管理與保險學系" in sent
@@ -168,12 +171,19 @@ def main():
         page.fill("#chat-input", "大概 20 學分")
         page.click("#chat-send")
         expect(page.locator("#ai-result")).to_contain_text("每學期約 20 學分", timeout=20000)
-        check("回答追問後保留前一輪未確認條件", "週五不排課" in page.locator("#ai-result").inner_text())
+        check("回答追問後保留前一輪未確認條件", "禁排 週五整天" in page.locator("#ai-result").inner_text())
         page.locator("#ai-card").screenshot(path=str(OUT / "2_ai_card.png"))
         page.click("[data-act=ai-confirm]")
-        expect(page.locator("#schedule-report")).to_contain_text("週五不排課")
+        expect(page.locator("#schedule-report")).to_contain_text("禁排 週五整天")
         st = state(page)
         check("條件已確認", len(st["conditions"]["hard"]) == 1 and len(st["conditions"]["prefs"]) == 2)
+        friday = page.locator("#conditions-list li").filter(has_text="週五")
+        friday.locator("[data-act=cond-toggle]").click()
+        check("已確認條件可直接切換為偏好", len(state(page)["conditions"]["hard"]) == 0 and
+              len(state(page)["conditions"]["prefs"]) == 3)
+        page.locator("#conditions-list li").filter(has_text="週五").locator("[data-act=cond-toggle]").click()
+        check("已確認條件可切回硬限制", len(state(page)["conditions"]["hard"]) == 1 and
+              len(state(page)["conditions"]["prefs"]) == 2)
         bad = page.evaluate("""() => {
           const bad = [];
           for (const t of [1,2]) for (const td of document.querySelectorAll('#term-' + t + ' table.tt td')) {
@@ -194,7 +204,7 @@ def main():
         rank_sent = json.dumps(FakeAI.calls[-1], ensure_ascii=False)
         check("一鍵排課產生多個方案、AI 排出前幾名", n_cards >= 2 and ai_chips[:2] == ["AI 推薦 #1", "AI 推薦 #2"] and len(ai_chips) == 2,
               f"{n_cards} 個方案，{ai_chips}")
-        check("方案排序只送課名、時間與統計（不含修課紀錄）", "308002001" not in rank_sent and "已通過" not in rank_sent and "週五不排課" in rank_sent)
+        check("方案排序只送課名、時間與統計（不含修課紀錄）", "308002001" not in rank_sent and "已通過" not in rank_sent and "禁排 週五整天" in rank_sent)
         top = cards.first
         top_id = top.get_attribute("data-opt")
         check("AI 第 1 名排在最前面並附理由", top_id == str(n_cards) and "週五沒課" in top.inner_text(), top_id)
@@ -310,7 +320,7 @@ def main():
         check("模型失敗顯示具體狀態與重試", page.locator("[data-act=ai-retry]").count() == 1)
         FakeAI.mode = "good"
         page.click("[data-act=ai-retry]")
-        expect(page.locator("#ai-result")).to_contain_text("週五不排課", timeout=20000)
+        expect(page.locator("#ai-result")).to_contain_text("盡量避開 週五整天", timeout=20000)
         check("重試成功", page.locator("#ai-error").is_hidden())
         page.click("[data-act=ai-dismiss]")
 

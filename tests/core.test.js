@@ -536,6 +536,56 @@ test('全學年課程：上學期未修時仍可排下學期並提示確認', ()
     '全學年必修的下學期不應依賴本次也排入上學期');
 });
 
+test('建議下學期的單學期必修只會排入下學期', () => {
+  const section = (term) => ({ id: `70177700${term}`, sem: `114${term}`, code: '701777', cls: '00',
+    part: String(term), name: '下學期必修', credits: 3, unit: '701', target: '應數一',
+    level: '學士班', time: '', slots: [], note: '', facts: {} });
+  const singleTermRule = { source: { title: '測試規則' }, coverage: 'full', requirements: [
+    { id: 'term-two', name: '下學期必修', credits: 3, semesters: 1, suggest: ['1-2'], names: ['下學期必修'] },
+  ] };
+  const syntheticCatalog = { ...catalog, sems: { ...catalog.sems,
+    1141: S.indexSemester('1141', [section(1)]), 1142: S.indexSemester('1142', [section(2)]) } };
+  const res = S.autoSchedule({ ...ctxFor('114', { 1: [], 2: [] }), catalog: syntheticCatalog,
+    rule: singleTermRule, records: [], profile: { dept: '701', short: '應數', grade: 1 } });
+  assert.ok(!res.plan[1].some((e) => e.id === '701777001'), '不得把下學期必修提前排入上學期');
+  assert.ok(res.plan[2].some((e) => e.id === '701777002'), '下學期班次應排入下學期');
+});
+
+test('必修候選班次優先選擇備註標示本系優先的班次', () => {
+  const section = (cls, note) => ({ id: `7017780${cls}`, sem: '1141', code: '701778', cls,
+    part: '1', name: '優先班必修', credits: 3, unit: '701', target: '應數一',
+    level: '學士班', time: '', slots: [], note, facts: {} });
+  const priorityRule = { source: { title: '測試規則' }, coverage: 'full', requirements: [
+    { id: 'priority', name: '優先班必修', credits: 3, semesters: 1, suggest: ['1-1'], names: ['優先班必修'] },
+  ] };
+  const syntheticCatalog = { ...catalog, sems: { ...catalog.sems,
+    1141: S.indexSemester('1141', [section('01', ''), section('02', '應數優先，灌檔')]) } };
+  const res = S.autoSchedule({ ...ctxFor('114', { 1: [], 2: [] }), catalog: syntheticCatalog,
+    rule: priorityRule, records: [], profile: { dept: '701', short: '應數', grade: 1 } });
+  assert.ok(res.plan[1].some((e) => e.id === '701778002'), '應優先排入備註「應數優先」班次');
+  assert.ok(!res.plan[1].some((e) => e.id === '701778001'), '無備註班次不應勝過本系優先班次');
+  assert.strictEqual(S.eligibility({ ...section('03', '外系優先') }, { dept: '701', short: '應數', grade: 1 },
+    { 701: { group: '理學院' } }).priorityMine, false);
+  assert.strictEqual(S.eligibility({ ...section('04', '限外系') }, { dept: '701', short: '應數', grade: 1 },
+    { 701: { group: '理學院' } }).priorityMine, false);
+});
+
+test('硬限制「必排含關鍵字」會優先於衝突的普通必修', () => {
+  const section = (id, name) => ({ id, sem: '1141', code: id.slice(0, 6), cls: id.slice(-2),
+    part: '1', name, credits: 3, unit: '701', target: '應數一', level: '學士班',
+    time: '一2', slots: ['一2'], note: '', facts: {} });
+  const reqRule = { source: { title: '測試規則' }, coverage: 'full', requirements: [
+    { id: 'ordinary', name: '普通必修', credits: 3, semesters: 1, suggest: ['1-1'], names: ['普通必修'] },
+  ] };
+  const syntheticCatalog = { ...catalog, sems: { ...catalog.sems,
+    1141: S.indexSemester('1141', [section('701779001', '普通必修'), section('701780001', '指定課')]) } };
+  const res = S.autoSchedule({ ...ctxFor('114', { 1: [], 2: [] }), catalog: syntheticCatalog,
+    rule: reqRule, records: [], profile: { dept: '701', short: '應數', grade: 1, entry: 108 },
+    conditions: { hard: [{ type: 'must_include', keyword: '指定', semester: '1' }] }, activeTerms: [1] });
+  assert.ok(res.plan[1].some((e) => e.id === '701780001'), '必排關鍵字課程應勝出');
+  assert.ok(!res.plan[1].some((e) => e.id === '701779001'), '衝突普通必修應讓位給硬限制');
+});
+
 test('學則學分上下限與研究所科目限制', () => {
   assert.deepStrictEqual([N.creditLimits(2, 'none').min, N.creditLimits(2, 'none').max], [12, 25]);
   assert.deepStrictEqual([N.creditLimits(4, 'minor').min, N.creditLimits(4, 'minor').max], [10, 28]);

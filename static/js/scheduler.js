@@ -160,9 +160,13 @@
       if (x.level === 'blocked') block(x.text);
       else reasons.push(x.text);
     }
-    const prio = facts.priority || '';
-    const mine = profile.short && prio.includes(profile.short);
-    return { level, reasons, priorityMine: !!mine, priority: prio };
+    const priorityText = [sec.note, sec.remark, sec.remarks, sec.notes, facts.priority].filter(Boolean).join('；').normalize('NFKC');
+    const mine = priorityText.split(/[。；;，,\r\n]+/).some((clause) => {
+      if (/外系\s*(?:優先|灌檔|限)|限\s*外系/.test(clause)) return false;
+      const local = clause.includes('本系') || (profile.short && clause.includes(profile.short));
+      return local && /優先|灌檔|限/.test(clause) && !/本系\s*(?:不|非)\s*(?:優先|灌檔|限)/.test(clause);
+    });
+    return { level, reasons, priorityMine: !!mine, priority: priorityText };
   }
 
   // ---------- 條件 ----------
@@ -173,23 +177,33 @@
     const applies = (c) => !c.semester || c.semester === 'all' || c.semester === String(term);
     const forbid = new Map();
     let min = settings.minCredits, max = settings.maxCredits;
+    let hardMin = null, hardCompact = false;
     const include = [], exclude = [];
     for (const c of hard.filter(applies)) {
-      if (c.type === 'forbid_time') for (const s of slotsOf(c)) forbid.set(s, c.text);
-      if (c.type === 'credit_range') { if (c.min != null) min = c.min; if (c.max != null) max = c.max; }
-      if (c.type === 'must_include') include.push(c.keyword);
-      if (c.type === 'must_exclude') exclude.push(c.keyword);
+      if (c.type === 'forbid_time' || c.type === 'avoid_time') for (const s of slotsOf(c)) forbid.set(s, c.text);
+      if (c.type === 'credit_range') {
+        if (c.min != null) { min = c.min; hardMin = c.min; }
+        if (c.max != null) max = c.max;
+      }
+      if (c.type === 'target_credits') { min = c.value; max = c.value; hardMin = c.value; }
+      if (c.type === 'must_include' || c.type === 'prefer_keyword') include.push(c.keyword);
+      if (c.type === 'must_exclude' || c.type === 'avoid_keyword') exclude.push(c.keyword);
+      if (c.type === 'compact') hardCompact = true;
     }
     const avoid = new Map();
     let target = settings.targetCredits || null, compact = 0;
-    const preferKw = [];
+    const preferKw = [], avoidKw = [];
+    let softMin = null, softMax = null;
     for (const c of prefs.filter(applies)) {
-      if (c.type === 'avoid_time') for (const s of slotsOf(c)) avoid.set(s, Math.max(avoid.get(s) || 0, c.weight || 3));
+      if (c.type === 'forbid_time' || c.type === 'avoid_time') for (const s of slotsOf(c)) avoid.set(s, Math.max(avoid.get(s) || 0, c.weight || 3));
+      if (c.type === 'credit_range') { softMin = c.min; softMax = c.max; }
       if (c.type === 'target_credits') target = c.value;
       if (c.type === 'compact') compact = c.weight || 2;
-      if (c.type === 'prefer_keyword') preferKw.push({ kw: c.keyword, weight: c.weight || 3 });
+      if (c.type === 'must_include' || c.type === 'prefer_keyword') preferKw.push({ kw: c.keyword, weight: c.weight || 3 });
+      if (c.type === 'must_exclude' || c.type === 'avoid_keyword') avoidKw.push({ kw: c.keyword, weight: c.weight || 3 });
     }
-    return { forbid, min, max, include, exclude, avoid, target, compact, preferKw };
+    return { forbid, min, max, hardMin, hardCompact, include, exclude, avoid, target, compact,
+      softMin, softMax, preferKw, avoidKw };
   }
 
   // ---------- 先修 ----------
@@ -663,9 +677,11 @@
               raw: { [term]: matchSecs(term, (s) => isMatch(s) && (s.part === String(part) || s.smt !== '全學年科目')) } });
           }
         } else {
+          const dueTerms = [...new Set(due.map((d) => d.term))];
           const prefTerm = due[0].term;
+          const allowedTerms = dueTerms.length === 1 ? dueTerms : [1, 2];
           demands.push({ key: req.id, label: req.name, reqId: req.id, gain: 1000 + (overdue ? 200 : 0), kind: 'required',
-            terms: [1, 2], prefTerm, credits: req.credits, prereqKeys: (req.prereq || []).slice(),
+            terms: allowedTerms, prefTerm, credits: req.credits, prereqKeys: (req.prereq || []).slice(),
             raw: { 1: matchSecs(1, isMatch), 2: matchSecs(2, isMatch) } });
         }
       }
@@ -675,7 +691,7 @@
         const key = 'inc:' + kw;
         if (demands.some((d) => d.key === key)) { demands.find((d) => d.key === key).terms.push(t); continue; }
         if ([...locked[1], ...locked[2]].some((s) => s.name.includes(kw))) continue;
-        demands.push({ key, label: `必排：含「${kw}」的課`, gain: 800, kind: 'include', terms: [t], credits: 0, prereqKeys: [],
+        demands.push({ key, label: `必排：含「${kw}」的課`, gain: 800, kind: 'include', hard: true, terms: [t], credits: 0, prereqKeys: [],
           raw: { 1: matchSecs(1, (s) => s.name.includes(kw) && s.credits > 0), 2: matchSecs(2, (s) => s.name.includes(kw) && s.credits > 0) } });
       }
     }
@@ -743,8 +759,9 @@
           const dk = sec.code + '@' + sec.time;
           if (diversify[dk]) pen += diversify[dk] * divWeight;
           for (const s of eff) pen += (cond.avoid.get(s) || 0) * 4;
+          for (const { kw, weight } of cond.avoidKw) if (sec.name.includes(kw)) pen += weight * 5;
           if (el.level === 'warn') pen += d.kind === 'required' ? 40 : 15;
-          if (el.priorityMine) pen -= 6;
+          if (el.priorityMine) pen -= 100;
           if (d.prefTerm && t !== d.prefTerm) pen += 8;
           if (d.keepId === sec.id) pen -= 3;
           if (!eff.length) pen += 5;
@@ -833,8 +850,11 @@
       for (const t of terms) {
         if (!pub[t]) continue;
         const c = conds[t];
+        if (c.hardMin != null && cred[t] < c.hardMin) return Infinity;
         if (c.min != null && cred[t] < c.min) pen += (c.min - cred[t]) * 15;
         if (c.target) pen += Math.abs(cred[t] - c.target) * 3;
+        if (c.softMin != null && cred[t] < c.softMin) pen += (c.softMin - cred[t]) * 15;
+        if (c.softMax != null && cred[t] > c.softMax) pen += (cred[t] - c.softMax) * 15;
         if (c.compact) {
           const byDay = {};
           for (const s of occ[t].keys()) (byDay[s[0]] = byDay[s[0]] || []).push(U.PERIODS.indexOf(s.slice(1)));
@@ -842,6 +862,14 @@
             ps.sort((a, b) => a - b);
             pen += (ps[ps.length - 1] - ps[0] + 1 - ps.length) * c.compact * 2;
           }
+        }
+        if (c.hardCompact) {
+          const byDay = {};
+          for (const s of occ[t].keys()) (byDay[s[0]] = byDay[s[0]] || []).push(U.PERIODS.indexOf(s.slice(1)));
+          if (Object.values(byDay).some((ps) => {
+            ps.sort((a, b) => a - b);
+            return ps[ps.length - 1] - ps[0] + 1 !== ps.length;
+          })) return Infinity;
         }
       }
       return pen;
@@ -853,6 +881,7 @@
       if (gain - pen + maxRemain[i] <= best.score) return;
       if (i === searchable.length) {
         const score = gain - pen - leafPenalty();
+        if (!Number.isFinite(score)) return;
         if (score > best.score) best = { score, assign: { ...assigned } };
         return;
       }
@@ -897,7 +926,7 @@
         delete assigned[d.key];
         if (truncated) return;
       }
-      dfs(i + 1, gain, pen); // 不排這項
+      if (!d.hard) dfs(i + 1, gain, pen); // 一般需求可略過；硬性必排條件不可略過
     }
     dfs(0, 0, 0);
     if (best.score === -Infinity) best = { score: 0, assign: {} };
@@ -986,6 +1015,8 @@
               if (!eff.length) pen += 5;
               for (const slot of eff) pen += (conds[t].avoid.get(slot) || 0) * 4;
               for (const { kw, weight } of conds[t].preferKw) if (sec.name.includes(kw)) pen -= weight * 5;
+              for (const { kw, weight } of conds[t].avoidKw) if (sec.name.includes(kw)) pen += weight * 5;
+              if (eligibilityResult.priorityMine) pen -= 100;
               if (sec.core === '是') pen -= 5;
               if (diversify[sec.code + '@' + sec.time]) pen += diversify[sec.code + '@' + sec.time] * divWeight;
               candidates.push({ term: t, sec, pen });

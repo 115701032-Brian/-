@@ -1,6 +1,6 @@
 {
-  "id": "Z01-115",
-  "dept": "Z01",
+  "id": "ZU1-115",
+  "dept": "ZU1",
   "deptName": "創新國際學院學士班",
   "deptShort": "創國",
   "degree": "學士班",
@@ -20,7 +20,7 @@
     "dept": {
       "label": "需為本系開課",
       "units": [
-        "Z01"
+        "ZU1"
       ]
     },
     "college": {

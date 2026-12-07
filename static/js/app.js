@@ -340,7 +340,7 @@
   function fillProfileSelects() {
     const excludedDepts = new Set(['100', '300', '400', '404']);
     const depts = Object.values(D.units).filter((u) => !excludedDepts.has(u.code) && /學院/.test(u.group) &&
-      u.levels.includes('學士班') && /^\d{3}$/.test(u.code))
+      u.levels.includes('學士班') && /^[A-Z0-9]{3}$/i.test(u.code))
       .sort((a, b) => a.code.localeCompare(b.code));
     const opts = depts.map((u) => ({ code: u.code, name: u.name }));
     for (const r of D.rulesIndex.rules) {

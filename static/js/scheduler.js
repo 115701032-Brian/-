@@ -84,7 +84,7 @@
     const counts = {};
     for (const sd of semDatas) {
       for (const s of sd.sections) {
-        if (!/^\d{3}$/.test(s.unit) || s.code.slice(0, 3) !== s.unit) continue;
+        if (!/^[A-Z0-9]{3}$/i.test(s.unit) || s.code.slice(0, 3) !== s.unit) continue;
         const m = /^([^\s一二三四五六]{1,4}?)[一二三四五六]/.exec(s.target || '');
         if (!m) continue;
         const c = (counts[s.unit] = counts[s.unit] || {});

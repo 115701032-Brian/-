@@ -12,7 +12,7 @@
     const text = [item.unitText, item.target].filter(Boolean).join(' ');
     if (!unit && !text) return { ok: true, unknown: true, label: scope.label };
     if (scope.units && scope.units.includes(unit)) return { ok: true, label: scope.label };
-    if (scope.unitPrefixes && /^\d{3}$/.test(unit) && scope.unitPrefixes.some((p) => unit.startsWith(p))) {
+    if (scope.unitPrefixes && /^[A-Z0-9]{3}$/i.test(unit) && scope.unitPrefixes.some((p) => unit.startsWith(p))) {
       return { ok: true, label: scope.label };
     }
     if (scope.targetIncludes && scope.targetIncludes.some((t) => text.includes(t) || unit.includes(t))) {

@@ -496,13 +496,13 @@
       "coverage": "full"
     },
     {
-      "dept": "Z01",
+      "dept": "ZU1",
       "deptName": "創新國際學院學士班",
       "deptShort": "創國",
       "entryYears": [
         115
       ],
-      "file": "rules/Z01_115.json",
+      "file": "rules/ZU1_115.json",
       "coverage": "full"
     }
   ]

@@ -29,9 +29,12 @@ const catalog = loadCatalog();
 const rule = read('rules/308_113-115.json');
 const mathRule = read('rules/701_113-115.json');
 const psychologyRule = read('rules/702_115.json');
+const iciRulesIndex = read('rules/index.json');
+const iciRule = read('rules/ZU1_115.json');
 const minorIndex = JSON.parse(fs.readFileSync(path.join(DATA, 'rules/minors/index.json'), 'utf8'));
 const psychologyMinor = read('rules/minors/702_115.json');
 const koreanMinor = read('rules/minors/507_115.json');
+const iciMinor = read('rules/minors/ZU1_115.json');
 const records = loadRecords();
 const profile = { dept: '308', short: '風管', grade: 2 };
 const settings = { minCredits: 0, maxCredits: 25, nodeLimit: 30000 };
@@ -44,6 +47,18 @@ const ctxFor = (y, plan, conditions = {}, extra = {}) => ({ catalog, plan, semCo
   rule, records, conditions, settings: { ...settings, ...extra } });
 
 test('簡稱推導：308 → 風管', () => assert.strictEqual(catalog.shortNames['308'], '風管'));
+test('ZU1 系所代碼可載入本系與輔系規則及課程簡稱', () => {
+  const primary = iciRulesIndex.rules.find((item) => item.deptName === '創新國際學院學士班');
+  const minor = minorIndex.programs.find((item) => item.dept === 'ZU1');
+  assert.strictEqual(primary.dept, 'ZU1');
+  assert.strictEqual(primary.file, 'rules/ZU1_115.json');
+  assert.deepStrictEqual(iciRule.scopes.dept.units, ['ZU1']);
+  assert.strictEqual(minor.file, 'rules/minors/ZU1_115.json');
+  assert.strictEqual(iciMinor.requiredCredits, 33);
+  assert.ok(catalog.shortNames.ZU1);
+  assert.strictEqual(A.checkScope({ scopes: { college: { label: '本院開課', unitPrefixes: ['Z'] } } },
+    { scope: 'college' }, { unit: 'ZU1' }).ok, true);
+});
 test('雙主修規則整合：來源 ID 不衝突，且 courseCodes 可比對', () => {
   const combined = A.combineRules(mathRule, psychologyRule);
   assert.strictEqual(combined.requirements.length, mathRule.requirements.length + psychologyRule.requirements.length);

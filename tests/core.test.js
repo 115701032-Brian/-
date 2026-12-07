@@ -58,6 +58,28 @@ test('通識開課單位名稱歸入課程類型，非通識單位維持原類�
   assert.strictEqual(N.genedUnitCategory({ unit: '2S5自然科學類通識' }, {}), '自然科學類通識');
   assert.strictEqual(N.genedUnitCategory({ unit: '2S9' }, { '2S9': { name: '跨領域通識課程' } }), '跨領域通識課程');
 });
+test('通識開課對象顯示通識單位，資格判定仍採一般課程原始對象', () => {
+  const gened = catalog.sems['1151'].sections.find((s) => s.unit === '2S5');
+  assert.ok(gened);
+  assert.notStrictEqual(gened.target, catalog.units[gened.unit].name);
+  assert.strictEqual(N.genedAudience(gened, catalog.units), catalog.units[gened.unit].name);
+  const regular = { unit: 'dept', target: '財管三', facts: {}, note: '', level: '學士班' };
+  assert.strictEqual(N.genedAudience(regular, {}), '');
+  const eligibility = S.eligibility(regular, { grade: 2, short: '風管', dept: '308' }, { dept: { group: '學院' } });
+  assert.ok(eligibility.reasons.some((reason) => reason.includes('開課對象為「財管三」')));
+});
+test('通識單位名稱能對應領域，並以領域計入通識學分', () => {
+  const section = catalog.sems['1151'].sections.find((s) => s.unit === '2S5');
+  assert.ok(section);
+  assert.strictEqual(N.genedDomain({ unit: '2S9' }, { '2S9': { name: '自然科學類通識' } }).key, 'nat');
+  const planned = { key: `p:1:${section.id}`, id: section.id, code: section.code, name: section.name,
+    credits: section.credits, unit: section.unit, sem: section.sem, part: section.part };
+  const result = A.run(null, [], [planned], { dept: '308', entry: 115, units: catalog.units });
+  const natural = result.gened.domains.find((domain) => domain.key === 'nat');
+  assert.strictEqual(natural.planned, section.credits);
+  assert.strictEqual(result.assign[planned.key].reqName, '通識：自然科學');
+  assert.match(result.assign[planned.key].basis, /自然科學領域/);
+});
 test('應用數學系 113–115 入學規則包含基礎必修且不設擋修', () => {
   assert.deepStrictEqual(mathRule.entryYears, [113, 114, 115]);
   const indexEntry = read('rules/index.json').rules.find((r) => r.dept === '701' && r.entryYears.includes(113));

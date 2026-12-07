@@ -182,6 +182,17 @@
     const remaining = category ? name.replace(category, '').trim() : name;
     return remaining === String(code) ? '' : remaining;
   }
+  function genedCreditCondition(sec) {
+    const domain = N.genedDomain(sec, D.units);
+    if (!domain) return '';
+    if (Number(state.profile.entry) < 109) {
+      return `通識類別：${domain.label}（此入學年度未套用目前通識學分架構，請另行確認）`;
+    }
+    const limits = N.genedLimits(state.profile.dept).find((g) => g.key === domain.key);
+    if (!limits) return `通識：${domain.label}領域；實際採計依通識課程架構及上限`;
+    const range = limits.min === limits.max ? String(limits.max) : `${limits.min}–${limits.max}`;
+    return `通識：${domain.label}領域 ${range} 學分；個人採計受領域上限與通識總數 ${N.GENED_TOTAL} 學分限制`;
+  }
   function deptName() {
     const c = state.profile.dept;
     return (D.units[c] && D.units[c].name) || (rule && String(rule.deptName).replace(/[（(].*$/, '')) || c;
@@ -238,7 +249,7 @@
   function assignOf(term, id) { return audit.assign[`p:${term}:${id}`] || audit.assign['r:cur:' + id] || {}; }
   function recompute() {
     analysis = S.analyze(ctx());
-    audit = A.run(rule, allRecords(), plannedForAudit(), { dept: state.profile.dept, entry: state.profile.entry });
+    audit = A.run(rule, allRecords(), plannedForAudit(), { dept: state.profile.dept, entry: state.profile.entry, units: D.units });
   }
   function renderAll() {
     recompute();
@@ -1437,16 +1448,17 @@
     const el = S.eligibility(sec, profileCtx(), D.units);
     const msgs = term ? entryMessages(term, sec) : [];
     const typeLabels = N.courseTypeLabels(sec, D.units);
+    const genedCondition = genedCreditCondition(sec);
     return `<h3>${h(sec.name)}　<span class="hint">${sec.id}</span></h3><dl>
       <dt>學期</dt><dd>${semLabel(sec.sem)}${term && termInfo(term).estimated ? `<br><span class="chip warn">預估</span> <span class="hint">用來預估 ${semLabel(termInfo(term).code)}，實際以公告為準</span>` : ''}</dd>
     <dt>學分／類型</dt><dd>${fmtCredits(sec.credits)} 學分，${h(typeLabels.join('、') || '未分類')}，${h(sec.smt)}</dd>
       <dt>時間／教室</dt><dd>${h(sec.time || '未定')}　${h(sec.room)}</dd>
       <dt>有效節次</dt><dd>${S.effectiveSlots(sec, sd).join('、') || '無（不畫入課表）'}</dd>
       <dt>開課單位</dt><dd>${h(sec.unit)}${searchUnitName(sec.unit) ? ` ${h(searchUnitName(sec.unit))}` : ''}${sec.alsoUnits ? `（亦列於 ${sec.alsoUnits.join('、')}）` : ''}</dd>
-      <dt>開課對象</dt><dd>${h(sec.target)}</dd>
+      <dt>開課對象</dt><dd>${h(N.genedAudience(sec, D.units) || sec.target || '未提供')}</dd>
       <dt>教師</dt><dd>${h(teacherText(sec, term ? state.plan[term].find((e) => e.id === sec.id) : null))}</dd>
       <dt>選課資格</dt><dd>${el.level === 'ok' ? '符合' : el.level === 'warn' ? '待確認' : '不符'}${el.reasons.length ? '：' + h(el.reasons.join('；')) : ''}</dd>
-      <dt>計入條件</dt><dd>${a ? `${h(a.reqName || '')}<br><span class="hint">${h(a.basis || '')}</span>` : m && m.req ? `可計入專業必修：${h(m.req.name)}<br><span class="hint">${h(m.basis)}</span>` : m && m.reason ? h(m.reason) : rule ? '選修／其他（計入畢業總學分）' : '無可核對的畢業規則'}</dd>
+      <dt>計入條件</dt><dd>${a ? `${h(a.reqName || '')}<br><span class="hint">${h(a.basis || '')}</span>` : m && m.req ? `可計入專業必修：${h(m.req.name)}<br><span class="hint">${h(m.basis)}</span>` : m && m.reason ? h(m.reason) : genedCondition ? `可計入${h(genedCondition)}` : rule ? '選修／其他（計入畢業總學分）' : '無可核對的畢業規則'}</dd>
       ${m && m.req && m.req.prereqNote ? `<dt>先修</dt><dd>${h(m.req.prereqNote)}</dd>` : ''}
       ${msgs.length ? `<dt>檢查結果</dt><dd>${msgs.map(([lv, t]) => `<div class="${lv === 'error' ? 'chip bad' : lv === 'assume' ? 'chip warn' : 'hint'}">${h(t)}</div>`).join('')}</dd>` : ''}
       <dt>備註</dt><dd>${h(sec.note || '無')}</dd>

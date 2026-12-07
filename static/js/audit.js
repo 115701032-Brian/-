@@ -128,7 +128,7 @@
         capUsed[cr.label] = used + counted;
         if (counted < c) note = `${cr.label}（此課只採計 ${counted} 學分）`;
       }
-      const gd = genApplies ? N.genedDomain(it.item) : null;
+      const gd = genApplies ? N.genedDomain(it.item, opts.units) : null;
       if (gd && counted > 0) {
         const g = gen[gd.key];
         g[it.bucket] += counted;

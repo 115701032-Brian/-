@@ -108,15 +108,25 @@
   const INFO_EXEMPT_DEPTS = ['304', '306', '701', '703', 'ZU1'];
 
   /** 通識領域（依開課單位，其次科目代碼前 3 碼，再其次課名） */
-  function genedDomain(item) {
+  function genedDomain(item, units) {
     const unit = String(item.unit || '').toUpperCase();
     const p = (code6(item.code) || code6(item.id)).slice(0, 3);
     for (const g of GENED) if (g.units.includes(unit)) return g;
+    const unitName = String((units && units[item.unit] && units[item.unit].name) || item.unitText || item.unit || '');
+    for (const g of GENED) if (g.names.some((re) => re.test(unitName))) return g;
     if (/^2S/.test(unit)) return null;
     for (const g of GENED) if (g.prefixes.includes(p)) return g;
     const n = String(item.name || '');
     for (const g of GENED) if (g.names.some((re) => re.test(n))) return g;
     return null;
+  }
+  function genedAudience(item, units) {
+    const category = genedUnitCategory(item, units);
+    if (category) return category;
+    const unit = String(item.unit || '');
+    if (/^2S/i.test(unit)) return (units && units[unit] && units[unit].name) || unit;
+    const domain = genedDomain(item, units);
+    return domain ? `${domain.label}通識` : '';
   }
   function genedLimits(dept) {
     return GENED.map((g) => (g.key === 'info' && INFO_EXEMPT_DEPTS.includes(String(dept)) ? { ...g, min: 0 } : g));
@@ -470,7 +480,7 @@
   }
 
   const Nccu = { SOURCES, RULES, ONE_PER_TERM, GENED, GENED_TOTAL, INFO_EXEMPT_DEPTS,
-    cleanCode, code6, code9th, secPart, recPart, isRepeat, termCategory, genedUnitCategory, courseTypeLabels, genedDomain, genedLimits,
+    cleanCode, code6, code9th, secPart, recPart, isRepeat, termCategory, genedUnitCategory, courseTypeLabels, genedDomain, genedAudience, genedLimits,
     creditLimits, fullYearPart1Status, targetsMine, guanDangFor, enrichRecords, collegeKey, englishGuanDang, isGraduateOnly, teacherRandom, notePrereqs, checkNotePrereqs,
     sameCourse, checkSysPrereqs, settingLimits };
   root.Nccu = Nccu;

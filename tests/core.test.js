@@ -58,6 +58,15 @@ test('通識開課單位名稱歸入課程類型，非通識單位維持原類�
   assert.strictEqual(N.genedUnitCategory({ unit: '2S5自然科學類通識' }, {}), '自然科學類通識');
   assert.strictEqual(N.genedUnitCategory({ unit: '2S9' }, { '2S9': { name: '跨領域通識課程' } }), '跨領域通識課程');
 });
+test('核心通識標記加入課程類型，跨學期生效且不重複或影響非核心課程', () => {
+  const coreSections = Object.values(catalog.sems).flatMap((sd) => sd.sections).filter((s) => s.core === '是');
+  assert.ok(coreSections.length > 0, '本地學期資料應包含核心通識標記');
+  for (const section of coreSections) {
+    assert.ok(N.courseTypeLabels(section, catalog.units).includes('核心通識'), section.id);
+  }
+  assert.deepStrictEqual(N.courseTypeLabels({ kind: '必修', core: '否' }, {}), ['必修']);
+  assert.deepStrictEqual(N.courseTypeLabels({ kind: '核心通識', core: 'Yes' }, {}), ['核心通識']);
+});
 test('通識詳情分開顯示單位與原始對象，資格判定仍採一般課程原始對象', () => {
   const gened = catalog.sems['1151'].sections.find((s) => s.unit === '2S5');
   assert.ok(gened);

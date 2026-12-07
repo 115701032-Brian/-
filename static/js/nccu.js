@@ -100,7 +100,8 @@
     return { unit: openingUnit || '未提供', audience: '不限' };
   }
   function courseTypeLabels(item, units) {
-    return [...new Set([item.kind, genedUnitCategory(item, units)].map((s) => String(s || '').trim()).filter(Boolean))];
+    const core = /^(?:是|yes|true|1)$/i.test(String(item.core || '').trim()) ? '核心通識' : '';
+    return [...new Set([item.kind, genedUnitCategory(item, units), core].map((s) => String(s || '').trim()).filter(Boolean))];
   }
 
   // ---------- 通識 ----------

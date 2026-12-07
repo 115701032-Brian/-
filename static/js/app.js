@@ -1690,9 +1690,6 @@
       pushUndo(); state.plan = { 1: [], 2: [] }; state.lastRun = null; renderAll();
     });
     $('#search-form').addEventListener('submit', (e) => { e.preventDefault(); doSearch(); });
-    $('#search-form').addEventListener('change', (e) => {
-      if (['q-text', 'q-sem', 'q-unit', 'q-day', 'q-period', 'q-kind'].includes(e.target.id)) doSearch();
-    });
 
     // 匯出
     $('#btn-png-1').addEventListener('click', () => { recompute(); window.Exporter.png(exportModel(), 1); });

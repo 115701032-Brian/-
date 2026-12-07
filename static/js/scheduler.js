@@ -7,8 +7,7 @@
   const GRADE_CH = '一二三四五六';
 
   function matchesSearchFilters(sec, filters = {}) {
-    const { language = '', day = '', period = '' } = filters;
-    if (language && sec.lang !== language) return false;
+    const { day = '', period = '' } = filters;
     const slots = sec.slots || [];
     if (day && period) return slots.includes(day + period);
     if (day && !slots.some((slot) => slot.startsWith(day))) return false;

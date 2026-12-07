@@ -1,0 +1,101 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "102",
+  "deptName": "教育學系",
+  "deptShort": "教育",
+  "requiredCredits": 30,
+  "name": "教育學系",
+  "short": "教育",
+  "notes": "表列基礎科目應至少修畢18學分；應修學分以本系或本校師資培育中心所開課程為原則；教育概論需達85分以上始得續修教育哲學、輔導原理與實務及學習評量。",
+  "requirements": [
+    {
+      "id": "minor_edu_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 8,
+      "maxCredits": 12,
+      "courses": [
+        {
+          "name": "教育概論",
+          "credits": 2,
+          "maxCredits": 3
+        },
+        {
+          "name": "教育心理學",
+          "credits": 2,
+          "maxCredits": 3
+        },
+        {
+          "name": "教育哲學",
+          "credits": 2,
+          "maxCredits": 3,
+          "prereq": [
+            "教育概論"
+          ]
+        },
+        {
+          "name": "教育社會學",
+          "credits": 2,
+          "maxCredits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_edu_group",
+      "name": "輔系群修（8科選5）",
+      "kind": "group",
+      "credits": 10,
+      "maxCredits": 15,
+      "minCourses": 5,
+      "courses": [
+        {
+          "name": "教學原理",
+          "credits": 2,
+          "maxCredits": 3
+        },
+        {
+          "name": "班級經營",
+          "credits": 2,
+          "maxCredits": 3
+        },
+        {
+          "name": "教學媒體與運用",
+          "credits": 2,
+          "maxCredits": 3
+        },
+        {
+          "name": "課程發展與設計",
+          "credits": 2,
+          "maxCredits": 3
+        },
+        {
+          "name": "輔導原理與實務",
+          "credits": 2,
+          "maxCredits": 3,
+          "prereq": [
+            "教育概論"
+          ]
+        },
+        {
+          "name": "特殊教育導論",
+          "credits": 2,
+          "maxCredits": 3
+        },
+        {
+          "name": "學習評量",
+          "credits": 2,
+          "maxCredits": 3,
+          "prereq": [
+            "教育概論"
+          ]
+        },
+        {
+          "name": "教育議題專題",
+          "credits": 2,
+          "maxCredits": 3
+        }
+      ]
+    }
+  ]
+}

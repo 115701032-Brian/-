@@ -1,0 +1,38 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "502",
+  "deptName": "阿拉伯語文學系",
+  "deptShort": "阿文",
+  "requiredCredits": 14,
+  "name": "阿拉伯語文學系",
+  "short": "阿文",
+  "notes": "全學年課程必須修滿始採計學分。",
+  "requirements": [
+    {
+      "id": "minor_ara_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 14,
+      "courses": [
+        {
+          "name": "阿拉伯語(一)",
+          "credits": 6,
+          "fullYear": true
+        },
+        {
+          "name": "阿拉伯語詞法概論",
+          "credits": 2
+        },
+        {
+          "name": "阿拉伯語(二)",
+          "credits": 6,
+          "fullYear": true,
+          "prereq": [
+            "阿拉伯語(一)"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "202",
+  "deptName": "政治學系",
+  "deptShort": "政治",
+  "requiredCredits": 30,
+  "name": "政治學系",
+  "short": "政治",
+  "notes": "公行及外交兩系同學選修本系為輔系者，抵免學分上限為十學分。",
+  "requirements": [
+    {
+      "id": "minor_pol_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 18,
+      "courses": [
+        {
+          "name": "政治學",
+          "credits": 6
+        },
+        {
+          "name": "中華民國憲法與政府",
+          "credits": 6
+        },
+        {
+          "name": "比較政府與政治",
+          "credits": 6
+        }
+      ]
+    },
+    {
+      "id": "minor_pol_group",
+      "name": "輔系群修（三學門任選兩學門，每學門至少6學分）",
+      "kind": "group",
+      "credits": 12,
+      "minGroups": 2,
+      "minCreditsPerGroup": 6,
+      "groups": {
+        "經驗政治學門": [
+          {
+            "name": "政黨政治",
+            "credits": 3
+          },
+          {
+            "name": "計量分析軟體在社會科學的應用",
+            "credits": 3
+          },
+          {
+            "name": "國會與立法行為",
+            "credits": 3
+          },
+          {
+            "name": "經驗政治理論",
+            "credits": 3
+          },
+          {
+            "name": "選舉與投票行為",
+            "credits": 3
+          },
+          {
+            "name": "民意與調查",
+            "credits": 3
+          }
+        ],
+        "政治思想與歷史學門": [
+          {
+            "name": "中國政治思想史",
+            "credits": 3
+          },
+          {
+            "name": "中國政治思想典籍導讀",
+            "credits": 3
+          },
+          {
+            "name": "西洋政治思想史",
+            "credits": 3
+          },
+          {
+            "name": "西洋政治思想典籍導讀",
+            "credits": 3
+          },
+          {
+            "name": "意識型態理論",
+            "credits": 3
+          },
+          {
+            "name": "自由、人權與市民社會",
+            "credits": 3
+          }
+        ],
+        "比較政治學門": [
+          {
+            "name": "中國大陸政府與政治",
+            "credits": 3
+          },
+          {
+            "name": "兩岸關係概論",
+            "credits": 3
+          },
+          {
+            "name": "國際關係",
+            "credits": 3
+          },
+          {
+            "name": "歐陸政府與政治",
+            "credits": 3
+          },
+          {
+            "name": "拉丁美洲政府與政治",
+            "credits": 3
+          },
+          {
+            "name": "東亞政府與政治",
+            "credits": 3
+          }
+        ]
+      }
+    }
+  ]
+}

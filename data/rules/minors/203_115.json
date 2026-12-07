@@ -1,0 +1,120 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "203",
+  "deptName": "外交學系",
+  "deptShort": "外交",
+  "requiredCredits": 30,
+  "name": "外交學系",
+  "short": "外交",
+  "notes": "國際關係請修習輔系專班或外交整合開課（需繳學分費）；區域研究與國際經貿事務各至多選修2門；外交系選修以6學分為限。",
+  "requirements": [
+    {
+      "id": "minor_dip_hist",
+      "name": "外交史群修（至少1門）",
+      "kind": "group",
+      "credits": 3,
+      "minCourses": 1,
+      "courses": [
+        {
+          "name": "西洋外交史",
+          "credits": 3
+        },
+        {
+          "name": "中國外交史",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_dip_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 10,
+      "courses": [
+        {
+          "name": "國際關係",
+          "credits": 3
+        },
+        {
+          "name": "國際公法",
+          "credits": 4,
+          "maxCredits": 6,
+          "prereq": [
+            "國際關係"
+          ]
+        },
+        {
+          "name": "國際組織",
+          "credits": 3,
+          "prereq": [
+            "國際關係"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_dip_elec",
+      "name": "輔系專業選修與群修",
+      "kind": "elective",
+      "credits": 17,
+      "courses": [
+        {
+          "name": "國際安全",
+          "credits": 3,
+          "prereq": [
+            "國際關係"
+          ]
+        },
+        {
+          "name": "中國大陸研究",
+          "credits": 3
+        },
+        {
+          "name": "領導與外交決策分析",
+          "credits": 3,
+          "prereq": [
+            "國際關係"
+          ]
+        },
+        {
+          "name": "國際政治經濟學",
+          "credits": 3,
+          "prereq": [
+            "國際關係"
+          ]
+        },
+        {
+          "name": "國際談判",
+          "credits": 3,
+          "prereq": [
+            "國際關係"
+          ]
+        }
+      ],
+      "groups": {
+        "區域研究": {
+          "creditsRange": [
+            3,
+            6
+          ],
+          "maxCourses": 2
+        },
+        "國際經貿事務": {
+          "creditsRange": [
+            2,
+            6
+          ],
+          "maxCourses": 2
+        },
+        "外交學系選修": {
+          "creditsRange": [
+            2,
+            6
+          ],
+          "maxCredits": 6
+        }
+      }
+    }
+  ]
+}

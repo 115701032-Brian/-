@@ -1,0 +1,130 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "509",
+  "deptName": "歐洲語文學系",
+  "deptShort": "歐文",
+  "requiredCredits": 19,
+  "name": "歐洲語文學系",
+  "short": "歐文",
+  "notes": "全學年科目未選修或未通過上學期不得跳修下學期；必修皆為隨班附讀。",
+  "tracks": {
+    "法文組": {
+      "requiredCredits": 19,
+      "requirements": [
+        {
+          "id": "minor_eu_fr_req",
+          "name": "法文組必修",
+          "kind": "required",
+          "credits": 16,
+          "courses": [
+            {
+              "name": "初級法文閱讀",
+              "credits": 4,
+              "fullYear": true
+            },
+            {
+              "name": "初級法文語法",
+              "credits": 4,
+              "fullYear": true
+            },
+            {
+              "name": "初級法文聽力會話",
+              "credits": 4,
+              "fullYear": true
+            },
+            {
+              "name": "初級法文應用",
+              "credits": 4,
+              "fullYear": true
+            }
+          ]
+        },
+        {
+          "id": "minor_eu_fr_elec",
+          "name": "全校選修課（與歐洲、歐盟、法文或法語系國家相關，不含通識）",
+          "kind": "elective",
+          "credits": 3
+        }
+      ]
+    },
+    "德文組": {
+      "requiredCredits": 19,
+      "requirements": [
+        {
+          "id": "minor_eu_de_req",
+          "name": "德文組必修",
+          "kind": "required",
+          "credits": 16,
+          "courses": [
+            {
+              "name": "初級德文閱讀",
+              "credits": 4,
+              "fullYear": true
+            },
+            {
+              "name": "初級德文語法",
+              "credits": 4,
+              "fullYear": true
+            },
+            {
+              "name": "初級德文聽力會話",
+              "credits": 4,
+              "fullYear": true
+            },
+            {
+              "name": "初級德文應用",
+              "credits": 4,
+              "fullYear": true
+            }
+          ]
+        },
+        {
+          "id": "minor_eu_de_elec",
+          "name": "全校選修課（與歐洲、歐盟、德文或德語系國家相關，不含通識）",
+          "kind": "elective",
+          "credits": 3
+        }
+      ]
+    },
+    "西班牙文組": {
+      "requiredCredits": 19,
+      "requirements": [
+        {
+          "id": "minor_eu_es_req",
+          "name": "西班牙文組必修",
+          "kind": "required",
+          "credits": 16,
+          "courses": [
+            {
+              "name": "初級西文閱讀",
+              "credits": 4,
+              "fullYear": true
+            },
+            {
+              "name": "初級西文語法",
+              "credits": 4,
+              "fullYear": true
+            },
+            {
+              "name": "初級西文聽力會話",
+              "credits": 4,
+              "fullYear": true
+            },
+            {
+              "name": "初級西文應用",
+              "credits": 4,
+              "fullYear": true
+            }
+          ]
+        },
+        {
+          "id": "minor_eu_es_elec",
+          "name": "全校選修課（與歐洲、歐盟、西班牙文或西語系國家相關，不含通識）",
+          "kind": "elective",
+          "credits": 3
+        }
+      ]
+    }
+  }
+}

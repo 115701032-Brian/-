@@ -1,0 +1,107 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "305",
+  "deptName": "企業管理學系",
+  "deptShort": "企管",
+  "requiredCredits": 43,
+  "name": "企業管理學系",
+  "short": "企管",
+  "notes": "管理學限修習非本系專班；微積分若修習學年課，須修畢上下學期，上學期認列必修、下學期計入選修學分。",
+  "requirements": [
+    {
+      "id": "minor_ba_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 28,
+      "courses": [
+        {
+          "name": "經濟學",
+          "credits": 6
+        },
+        {
+          "name": "初級會計學(一)",
+          "credits": 3
+        },
+        {
+          "name": "微積分",
+          "credits": 3
+        },
+        {
+          "name": "初級會計學(二)",
+          "credits": 3,
+          "prereq": [
+            "初級會計學(一)"
+          ]
+        },
+        {
+          "name": "管理學",
+          "credits": 3,
+          "note": "限修習非本系專班"
+        },
+        {
+          "name": "統計學",
+          "credits": 6
+        },
+        {
+          "name": "組織行為",
+          "credits": 3,
+          "prereq": [
+            "管理學"
+          ]
+        },
+        {
+          "name": "社會責任與倫理",
+          "credits": 1
+        }
+      ]
+    },
+    {
+      "id": "minor_ba_group",
+      "name": "輔系群修（六選五）",
+      "kind": "group",
+      "credits": 15,
+      "minCourses": 5,
+      "courses": [
+        {
+          "name": "人力資源管理",
+          "credits": 3,
+          "prereq": [
+            "管理學",
+            "組織行為"
+          ]
+        },
+        {
+          "name": "行銷管理",
+          "credits": 3,
+          "prereq": [
+            "管理學",
+            "經濟學"
+          ]
+        },
+        {
+          "name": "財務管理",
+          "credits": 3,
+          "prereq": [
+            "經濟學",
+            "初級會計學(一)",
+            "初級會計學(二)"
+          ]
+        },
+        {
+          "name": "營運與供應鏈管理",
+          "credits": 3
+        },
+        {
+          "name": "資訊管理",
+          "credits": 3
+        },
+        {
+          "name": "策略管理",
+          "credits": 3,
+          "prereqNote": "先修五管共15學分"
+        }
+      ]
+    }
+  ]
+}

@@ -95,6 +95,7 @@ textarea { width: 100%; resize: vertical; }
 .profile-extras { display: grid; gap: 7px; }
 .profile-extras-title { font-weight: 600; color: var(--ink-2); }
 .profile-extras-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.minor-track-grid label[hidden] { display: none; }
 @media (max-width: 600px) { .profile-extras-grid { grid-template-columns: 1fr; } }
 .btn {
   font: inherit; font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink);

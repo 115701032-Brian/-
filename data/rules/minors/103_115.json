@@ -1,0 +1,84 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "103",
+  "deptName": "歷史學系",
+  "deptShort": "歷史",
+  "requiredCredits": 30,
+  "name": "歷史學系",
+  "short": "歷史",
+  "notes": "專史類課程必選6學分，專題類課程必選3學分，應於基礎課程、進階課程、總整課程中修滿30學分。",
+  "requirements": [
+    {
+      "id": "minor_hist_base",
+      "name": "基礎課程（任選至少15學分）",
+      "kind": "group",
+      "credits": 15,
+      "courses": [
+        {
+          "name": "台灣、東亞與世界文明(一)",
+          "credits": 3,
+          "alt": [
+            "台灣史"
+          ]
+        },
+        {
+          "name": "台灣、東亞與世界文明(二)",
+          "credits": 3,
+          "alt": [
+            "中國通史(上)",
+            "中國通史(下)"
+          ]
+        },
+        {
+          "name": "台灣、東亞與世界文明(三)",
+          "credits": 3,
+          "alt": [
+            "世界通史(上)",
+            "世界通史(下)"
+          ]
+        },
+        {
+          "name": "歷史思惟與方法",
+          "credits": 3,
+          "alt": [
+            "史學導論"
+          ]
+        },
+        {
+          "name": "歷史閱讀與書寫",
+          "credits": 3,
+          "alt": [
+            "史學導論"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_hist_adv",
+      "name": "進階課程（至少9學分：專史類6學分＋專題類3學分）",
+      "kind": "group",
+      "credits": 9,
+      "groups": {
+        "專史類": {
+          "credits": 6
+        },
+        "專題類": {
+          "credits": 3
+        }
+      }
+    },
+    {
+      "id": "minor_hist_cap",
+      "name": "總整課程",
+      "kind": "group",
+      "credits": 3,
+      "courses": [
+        {
+          "name": "史學多元實踐",
+          "credits": 3
+        }
+      ]
+    }
+  ]
+}

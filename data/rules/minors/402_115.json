@@ -1,0 +1,71 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "402",
+  "deptName": "廣告學系",
+  "deptShort": "廣告",
+  "requiredCredits": 21,
+  "name": "廣告學系",
+  "short": "廣告",
+  "notes": "上列必修科目在課表公告採系所分派僅限於本系生，輔系生不適用分派需自行選課。",
+  "requirements": [
+    {
+      "id": "minor_ad_req",
+      "name": "傳播學院院必修（輔系生不適用分派）",
+      "kind": "required",
+      "credits": 9,
+      "noPriority": true,
+      "courses": [
+        {
+          "name": "傳播概論",
+          "credits": 3
+        },
+        {
+          "name": "傳播與社會",
+          "credits": 3
+        },
+        {
+          "name": "資料分析基礎與策略",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_ad_group",
+      "name": "廣告系群修（7選4）",
+      "kind": "group",
+      "credits": 12,
+      "minCourses": 4,
+      "courses": [
+        {
+          "name": "數位行銷企劃實務",
+          "credits": 3
+        },
+        {
+          "name": "企業公共關係",
+          "credits": 3
+        },
+        {
+          "name": "互動科技與品牌體驗",
+          "credits": 3
+        },
+        {
+          "name": "行銷公關",
+          "credits": 3
+        },
+        {
+          "name": "品牌行銷",
+          "credits": 3
+        },
+        {
+          "name": "公共報導與公關寫作",
+          "credits": 3
+        },
+        {
+          "name": "消費者洞察分析",
+          "credits": 3
+        }
+      ]
+    }
+  ]
+}

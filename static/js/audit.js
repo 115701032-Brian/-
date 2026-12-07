@@ -21,18 +21,136 @@
     return { ok: false, label: scope.label };
   }
 
-  function combineRules(primary, secondary) {
-    if (!primary && !secondary) return null;
-    const sources = [primary && { key: 'main', rule: primary }, secondary && { key: 'double', rule: secondary }].filter(Boolean);
+  function minorRuleRequirements(rule, key) {
+    const raw = rule.requirements || [];
+    const requirements = [];
+    const aliases = {};
+    const sourcePrereqs = [];
+    const choicesByRequirement = [];
+    const normalizeChoice = (course, group) => {
+      const item = typeof course === 'string' ? { name: course } : course || {};
+      const names = [...new Set([item.name, ...(item.alt || []), ...(item.names || [])].filter(Boolean))];
+      return {
+        ...item,
+        names,
+        group: group || '',
+        credits: Number(item.credits) || 0,
+      };
+    };
+    for (const original of raw) {
+      const kind = original.kind || 'required';
+      const groupChoices = [];
+      for (const [group, courses] of Object.entries(original.groups || {})) {
+        if (Array.isArray(courses)) groupChoices.push(...courses.map((course) => normalizeChoice(course, group)));
+      }
+      const courses = (original.courses || []).map((course) => normalizeChoice(course, ''));
+      const names = (original.names || []).map((name) => normalizeChoice(name, ''));
+      const choices = [...groupChoices, ...courses, ...names];
+      if (kind === 'required' || kind === 'prerequisite') {
+        const requiredChoices = choices.length ? choices : [normalizeChoice(original, '')];
+        requiredChoices.forEach((choice, index) => {
+          const id = `${key}:${original.id || original.name}:${index + 1}`;
+          const req = {
+            ...original,
+            ...choice,
+            id,
+            name: choice.name || choice.names[0] || original.name,
+            names: choice.names.length ? choice.names : [choice.name || original.name],
+            codes: [...new Set((choice.codes || choice.courseCodes || []).map((code) => N.code6(code)).filter(Boolean))],
+            credits: choice.credits || (Number(original.credits) / requiredChoices.length) || 0,
+            semesters: choice.fullYear ? 2 : (Number(choice.semesters) || 1),
+            suggest: choice.term ? [`1-${choice.term}`] : (choice.suggest || ['1-1', '1-2']),
+            sourceType: key,
+            sourceDept: rule.dept,
+            sourceDeptName: rule.deptName,
+            sourceShort: rule.deptShort,
+            sourceKey: key,
+            minorKind: kind,
+            sourcePrereqNames: [...(original.prereq || []), ...(choice.prereq || [])],
+          };
+          requirements.push(req);
+          aliases[`${key}:${original.id || original.name}:${index + 1}`] = id;
+          aliases[`${key}:${original.id || original.name}`] = aliases[`${key}:${original.id || original.name}`] || id;
+          for (const name of req.names) aliases[`${key}:name:${normName(name)}`] = id;
+        });
+      } else {
+        const allChoices = choices;
+        const id = `${key}:${original.id || original.name}`;
+        const allNames = [...new Set(allChoices.flatMap((choice) => choice.names))];
+        requirements.push({
+          ...original,
+          id,
+          name: original.name,
+          names: allNames.length ? allNames : (original.names || [original.name]),
+          codes: [],
+          credits: Number(original.credits) || 0,
+          semesters: 1,
+          suggest: ['1-1', '1-2'],
+          sourceType: key,
+          sourceDept: rule.dept,
+          sourceDeptName: rule.deptName,
+          sourceShort: rule.deptShort,
+          sourceKey: key,
+          minorKind: kind,
+          choices: allChoices,
+          minCourses: Number(original.minCourses) || 0,
+          minGroups: Number(original.minGroups) || 0,
+          minPerGroup: Number(original.minPerGroup) || 0,
+        });
+        aliases[`${key}:${original.id || original.name}`] = id;
+        for (const name of allNames) aliases[`${key}:name:${normName(name)}`] = id;
+        choicesByRequirement.push({ reqId: id, choices: allChoices });
+      }
+      const sourceId = `${key}:${original.id || original.name}`;
+      const reqsForSource = requirements.filter((req) => req.id === sourceId || req.id.startsWith(sourceId + ':'));
+      for (const req of reqsForSource) {
+        const names = req.sourcePrereqNames || [];
+        sourcePrereqs.push({ req, names });
+        delete req.sourcePrereqNames;
+      }
+    }
+    const resolveNames = (names) => names.map((name) => aliases[`${key}:name:${normName(name)}`] || aliases[`${key}:${name}`]).filter(Boolean);
+    for (const { req, names } of sourcePrereqs) {
+      req.prereq = [...new Set(resolveNames(names))];
+      req.prereqNames = names.filter((name) => !aliases[`${key}:name:${normName(name)}`] && !aliases[`${key}:${name}`]);
+    }
+    for (const { reqId, choices } of choicesByRequirement) {
+      const req = requirements.find((item) => item.id === reqId);
+      req.choicePrereqs = choices.map((choice) => ({
+        names: choice.names,
+        codes: choice.codes || [],
+        prereq: resolveNames(choice.prereq || []).filter((id) => id !== reqId),
+        prereqNames: (choice.prereq || []).filter((name) =>
+          aliases[`${key}:name:${normName(name)}`] === reqId || !aliases[`${key}:name:${normName(name)}`]),
+      }));
+      req.groupCourses = choices.filter((choice) => choice.group).map((choice) => ({
+        names: choice.names, group: choice.group,
+      }));
+    }
+    return { requirements, aliases };
+  }
+
+  function combineRules(primary, secondary, minor1, minor2) {
+    if (![primary, secondary, minor1, minor2].some(Boolean)) return null;
+    const sources = [
+      primary && { key: 'main', rule: primary },
+      secondary && { key: 'double', rule: secondary },
+      minor1 && { key: 'minor1', rule: minor1 },
+      minor2 && { key: 'minor2', rule: minor2 },
+    ].filter(Boolean);
     const scopes = {};
     const requirements = [];
     const aliases = {};
     const byCode = new Map();
     for (const { key, rule } of sources) {
       for (const [scopeId, scope] of Object.entries(rule.scopes || {})) scopes[`${key}:${scopeId}`] = scope;
-      for (const original of rule.requirements || []) {
+      const normalized = rule.programType === 'minor' ? minorRuleRequirements(rule, key) : {
+        requirements: rule.requirements || [],
+        aliases: Object.fromEntries((rule.requirements || []).map((req) => [`${key}:${req.id}`, `${key}:${req.id}`])),
+      };
+      for (const original of normalized.requirements) {
         const codes = [...new Set((original.codes || original.courseCodes || []).map((code) => N.code6(code)).filter(Boolean))];
-        const id = `${key}:${original.id}`;
+        const id = original.id.startsWith(`${key}:`) ? original.id : `${key}:${original.id}`;
         const matching = codes.map((code) => byCode.get(code)).find(Boolean);
         const req = matching || {
           ...original,
@@ -49,7 +167,7 @@
           sourceTitle: rule.source && rule.source.title,
           sourceUrl: rule.source && (rule.source.url || rule.source.registry),
           sourceKey: key,
-          sourcePrereqs: (original.prereq || []).map((prereq) => `${key}:${prereq}`),
+          sourcePrereqs: (original.prereq || []).map((prereq) => String(prereq).startsWith(`${key}:`) ? prereq : `${key}:${prereq}`),
         };
         if (matching) {
           req.codes = [...new Set([...req.codes, ...codes])];
@@ -57,32 +175,45 @@
           req.credits = Math.max(Number(req.credits) || 0, Number(original.credits) || 0);
           req.semesters = Math.max(req.semesters, Number(original.semesters) || 1);
           req.sourceTypes = [...new Set([...(req.sourceTypes || [req.sourceType]), key])];
-          req.sourcePrereqs = [...new Set([...req.sourcePrereqs, ...(original.prereq || []).map((prereq) => `${key}:${prereq}`)])];
+          req.prereqNames = [...new Set([...(req.prereqNames || []), ...(original.prereqNames || [])])];
+          req.sourcePrereqs = [...new Set([...req.sourcePrereqs, ...(original.prereq || []).map((prereq) =>
+            String(prereq).startsWith(`${key}:`) ? prereq : `${key}:${prereq}`)])];
         } else {
           requirements.push(req);
           for (const code of codes) byCode.set(code, req);
         }
         aliases[id] = req.id;
       }
+      for (const [alias, target] of Object.entries(normalized.aliases)) aliases[alias] = aliases[target] || target;
     }
     for (const req of requirements) {
       req.prereq = (req.sourcePrereqs || []).map((id) => aliases[id] || id);
       delete req.sourcePrereqs;
+      if (req.choicePrereqs) {
+        req.choicePrereqs = req.choicePrereqs.map((choice) => ({
+          ...choice,
+          prereq: (choice.prereq || []).map((id) => aliases[id] || id),
+        }));
+      }
     }
-    const allSpecialRules = sources.flatMap(({ key, rule }) => (rule.specialRules || []).map((text) =>
-      key === 'double' ? `雙主修（${rule.deptName}）：${text}` : text));
-    const primaryRule = primary || secondary;
+    const allSpecialRules = sources.flatMap(({ key, rule }) => {
+      const notes = rule.specialRules || rule.notes || [];
+      return (Array.isArray(notes) ? notes : [notes]).filter(Boolean).map((text) =>
+        key === 'double' ? `雙主修（${rule.deptName}）：${text}` :
+          key.startsWith('minor') ? `${key === 'minor1' ? '輔系 1' : '輔系 2'}（${rule.deptName}）：${text}` : text);
+    });
+    const primaryRule = primary || secondary || minor1 || minor2;
     return {
       ...primaryRule,
-      source: primaryRule.source,
+      source: primaryRule.source || { title: primaryRule.deptName || '輔系規則' },
       sources: sources.map((x) => x.rule),
       requirements,
       scopes,
       creditRules: sources.flatMap((x) => x.rule.creditRules || []),
       specialRules: allSpecialRules,
-      coverage: (primary || secondary).coverage,
+      coverage: primary ? primary.coverage : secondary ? secondary.coverage : 'full',
       coverageNote: sources.map((x) => x.rule.coverageNote).filter(Boolean).join('；'),
-      totalCredits: primary ? primary.totalCredits : secondary.totalCredits,
+      totalCredits: primary ? primary.totalCredits : secondary ? secondary.totalCredits : null,
       requiredCredits: requirements.reduce((total, req) => total + (Number(req.credits) || 0), 0),
     };
   }
@@ -115,6 +246,16 @@
       return { req, basis, scopeUnknown: !!sc.unknown };
     }
     return null;
+  }
+
+  function groupForItem(req, item) {
+    if (!req || !req.choices) return '';
+    const name = normName(item.name);
+    const code = N.code6(item.code) || N.code6(item.id);
+    const choice = req.choices.find((candidate) =>
+      (candidate.names || []).some((value) => normName(value) === name) ||
+      (code && (candidate.codes || candidate.courseCodes || []).some((value) => N.code6(value) === code)));
+    return choice && choice.group || '';
   }
 
   /** 判斷重複修習用的課程識別：課名、科目代碼前 6 碼、學期別（第 9 碼） */
@@ -219,14 +360,25 @@
         const st = reqState[m.req.id];
         const already = st.done + st.inProgress + st.planned;
         if (already >= m.req.credits - 1e-9) {
-          a.reqName = '選修／其他';
-          a.basis = `${m.req.name} 已滿足，超出部分計入選修／其他學分`;
+          if (m.req.minorKind === 'group') {
+            const courseKey = N.code6(it.item.code) || normName(it.item.name);
+            if (!st.items.some((x) => x.courseKey === courseKey)) {
+              st.items.push({ key: it.key, label: it.label, name: it.item.name, sem: it.item.sem,
+                courseKey, group: groupForItem(m.req, it.item) });
+            }
+            a.reqName = `輔系群修：${m.req.name}`;
+            a.basis = `${m.req.name} 已達學分門檻，此課仍用於確認選課門數／組別`;
+          } else {
+            a.reqName = '選修／其他';
+            a.basis = `${m.req.name} 已滿足，超出部分計入選修／其他學分`;
+          }
         } else {
           const use = Math.min(counted, m.req.credits - already);
           st[it.bucket] += use;
           st.parts[it.bucket] += 1;
           if (it.pending) st.pending += use;
-          st.items.push({ key: it.key, label: it.label, name: it.item.name, sem: it.item.sem });
+          st.items.push({ key: it.key, label: it.label, name: it.item.name, sem: it.item.sem,
+            courseKey: N.code6(it.item.code) || normName(it.item.name), group: groupForItem(m.req, it.item) });
           Object.assign(a, { reqId: m.req.id, reqName: `專業必修：${m.req.name}`, basis: m.basis, scopeUnknown: m.scopeUnknown });
         }
       } else if (m && m.mismatch) {
@@ -241,13 +393,19 @@
 
     const reqs = rule ? rule.requirements.map((req) => {
       const st = reqState[req.id];
-      const full = (x) => x >= req.credits - 1e-9;
+      const enoughCredits = (x) => x >= req.credits - 1e-9;
+      const courses = new Set(st.items.map((item) => item.courseKey).filter(Boolean));
+      const groups = new Set(st.items.map((item) => item.group).filter(Boolean));
+      const enoughCourses = !req.minCourses || courses.size >= req.minCourses;
+      const enoughGroups = !req.minGroups || groups.size >= req.minGroups;
+      const complete = (x) => enoughCredits(x) && enoughCourses && enoughGroups;
       let status = 'missing';
-      if (full(st.done)) status = 'done';
-      else if (full(st.done + st.inProgress)) status = 'inProgress';
-      else if (full(st.done + st.inProgress + st.planned)) status = st.pending ? 'pending' : 'planned';
+      if (complete(st.done)) status = 'done';
+      else if (complete(st.done + st.inProgress)) status = 'inProgress';
+      else if (complete(st.done + st.inProgress + st.planned)) status = st.pending ? 'pending' : 'planned';
       else if (st.done + st.inProgress + st.planned > 0) status = 'partial';
-      return { ...st, status, remaining: Math.max(0, req.credits - st.done - st.inProgress - st.planned) };
+      return { ...st, courseCount: courses.size, groupCount: groups.size, status,
+        remaining: Math.max(0, req.credits - st.done - st.inProgress - st.planned) };
     }) : [];
 
     const sum = (k) => reqs.reduce((s, r) => s + r[k], 0);
@@ -286,7 +444,7 @@
     return out.length ? out : null;
   }
 
-  const Audit = { checkScope, combineRules, matchRequirement, run, dueSemesters };
+  const Audit = { checkScope, combineRules, matchRequirement, groupForItem, run, dueSemesters };
   root.Audit = Audit;
   if (typeof module !== 'undefined') module.exports = Audit;
 })(typeof window !== 'undefined' ? window : globalThis);

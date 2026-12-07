@@ -1,0 +1,75 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "308",
+  "deptName": "風險管理與保險學系",
+  "deptShort": "風管",
+  "requiredCredits": 21,
+  "name": "風險管理與保險學系",
+  "short": "風管",
+  "requirements": [
+    {
+      "id": "minor_rmi_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 15,
+      "courses": [
+        {
+          "name": "風險管理",
+          "credits": 3
+        },
+        {
+          "name": "保險學",
+          "credits": 3
+        },
+        {
+          "name": "人壽保險",
+          "credits": 3,
+          "prereq": [
+            "保險學"
+          ]
+        },
+        {
+          "name": "財產保險",
+          "credits": 3,
+          "prereq": [
+            "保險學"
+          ]
+        },
+        {
+          "name": "保險契約法",
+          "credits": 3,
+          "prereq": [
+            "人壽保險",
+            "民法",
+            "民法概要"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_rmi_group",
+      "name": "輔系群修（三選二）",
+      "kind": "group",
+      "credits": 6,
+      "minCourses": 2,
+      "courses": [
+        {
+          "name": "再保險",
+          "credits": 3,
+          "prereq": [
+            "保險學"
+          ]
+        },
+        {
+          "name": "社會保險",
+          "credits": 3
+        },
+        {
+          "name": "精算數學",
+          "credits": 3
+        }
+      ]
+    }
+  ]
+}

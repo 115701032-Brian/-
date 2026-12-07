@@ -1,0 +1,149 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "303",
+  "deptName": "會計學系",
+  "deptShort": "會計",
+  "requiredCredits": 36,
+  "name": "會計學系",
+  "short": "會計",
+  "notes": "另含基礎科目（經濟學、管理學、初級會計學(一)(二)各3學分）共12學分，不計入36應修總學分數。",
+  "requirements": [
+    {
+      "id": "minor_acct_base",
+      "name": "基礎科目（12學分，不計入36總學分）",
+      "kind": "prerequisite",
+      "credits": 12,
+      "countsTowardTotal": false,
+      "courses": [
+        {
+          "name": "經濟學",
+          "credits": 3,
+          "alt": [
+            "個體經濟學"
+          ]
+        },
+        {
+          "name": "管理學",
+          "credits": 3
+        },
+        {
+          "name": "初級會計學(一)",
+          "credits": 3
+        },
+        {
+          "name": "初級會計學(二)",
+          "credits": 3,
+          "prereq": [
+            "初級會計學(一)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_acct_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 21,
+      "courses": [
+        {
+          "name": "中級會計學(一)",
+          "credits": 3,
+          "prereq": [
+            "初級會計學(二)"
+          ]
+        },
+        {
+          "name": "中級會計學(二)",
+          "credits": 3,
+          "prereq": [
+            "中級會計學(一)"
+          ]
+        },
+        {
+          "name": "成本管理會計(一)",
+          "credits": 3,
+          "prereq": [
+            "初級會計學(二)"
+          ]
+        },
+        {
+          "name": "成本管理會計(二)",
+          "credits": 3,
+          "prereq": [
+            "成本管理會計(一)"
+          ]
+        },
+        {
+          "name": "稅務法規",
+          "credits": 3
+        },
+        {
+          "name": "審計學(一)",
+          "credits": 3,
+          "prereq": [
+            "中級會計學(二)"
+          ]
+        },
+        {
+          "name": "審計學(二)",
+          "credits": 3,
+          "prereq": [
+            "審計學(一)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_acct_group",
+      "name": "輔系群修（五選一）",
+      "kind": "group",
+      "credits": 3,
+      "minCourses": 1,
+      "courses": [
+        {
+          "name": "高級會計學(一)",
+          "credits": 3,
+          "prereq": [
+            "中級會計學(二)"
+          ]
+        },
+        {
+          "name": "高級會計學(二)",
+          "credits": 3,
+          "prereq": [
+            "高級會計學(一)"
+          ]
+        },
+        {
+          "name": "會計資訊系統(一)",
+          "credits": 3,
+          "prereq": [
+            "初級會計學(二)"
+          ]
+        },
+        {
+          "name": "中級會計學(三)",
+          "credits": 3,
+          "prereq": [
+            "中級會計學(二)"
+          ]
+        },
+        {
+          "name": "財務報表分析",
+          "credits": 3,
+          "prereq": [
+            "中級會計學(二)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_acct_elec",
+      "name": "本系學士班及碩士班開設課程選修（任選4門以上）",
+      "kind": "elective",
+      "credits": 12,
+      "minCourses": 4
+    }
+  ]
+}

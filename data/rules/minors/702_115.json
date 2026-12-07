@@ -1,0 +1,105 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "702",
+  "deptName": "心理學系",
+  "deptShort": "心理",
+  "requiredCredits": 29,
+  "name": "心理學系",
+  "short": "心理",
+  "notes": "指定科目與群修任選科目的選課資格視同本系生，額滿可至系辦人工選課。",
+  "requirements": [
+    {
+      "id": "minor_psy_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 17,
+      "courses": [
+        {
+          "name": "普通心理學",
+          "credits": 6,
+          "note": "需為本所開設之必修普通心理學"
+        },
+        {
+          "name": "心理及教育統計學",
+          "credits": 6,
+          "prereq": [
+            "普通心理學"
+          ]
+        },
+        {
+          "name": "心理實驗法",
+          "credits": 2,
+          "prereq": [
+            "普通心理學"
+          ]
+        },
+        {
+          "name": "心理測驗",
+          "credits": 3,
+          "prereq": [
+            "普通心理學"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_psy_group",
+      "name": "輔系群修（任選4門以上至少12學分）",
+      "kind": "group",
+      "credits": 12,
+      "minCourses": 4,
+      "courses": [
+        {
+          "name": "人體生理學",
+          "credits": 3,
+          "prereq": [
+            "普通心理學"
+          ]
+        },
+        {
+          "name": "生理心理學",
+          "credits": 3,
+          "prereq": [
+            "普通心理學"
+          ]
+        },
+        {
+          "name": "性格心理學",
+          "credits": 3,
+          "prereq": [
+            "普通心理學"
+          ]
+        },
+        {
+          "name": "發展心理學",
+          "credits": 3,
+          "prereq": [
+            "普通心理學"
+          ]
+        },
+        {
+          "name": "人類學習與認知",
+          "credits": 3,
+          "prereq": [
+            "普通心理學"
+          ]
+        },
+        {
+          "name": "社會心理學",
+          "credits": 3,
+          "prereq": [
+            "普通心理學"
+          ]
+        },
+        {
+          "name": "知覺心理學",
+          "credits": 3,
+          "prereq": [
+            "普通心理學"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "209",
+  "deptName": "民族學系",
+  "deptShort": "民族",
+  "requiredCredits": 30,
+  "name": "民族學系",
+  "short": "民族",
+  "notes": "一學年課程需上、下學期皆修畢才承認為本系輔系學分。",
+  "requirements": [
+    {
+      "id": "minor_eth_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 6,
+      "courses": [
+        {
+          "name": "民族學",
+          "credits": 6,
+          "fullYear": true
+        }
+      ]
+    },
+    {
+      "id": "minor_eth_core",
+      "name": "民族核心課程（三類群跨類至少2類，8-9學分）",
+      "kind": "group",
+      "credits": 8,
+      "maxCredits": 9,
+      "minGroups": 2,
+      "groups": {
+        "民族學": [
+          {
+            "name": "民族政策",
+            "credits": 3
+          },
+          {
+            "name": "民族語言學概論",
+            "credits": 3
+          },
+          {
+            "name": "民族學研究方法與實作",
+            "credits": 6,
+            "fullYear": true
+          }
+        ],
+        "民族史": [
+          {
+            "name": "中國民族史(I)",
+            "credits": 3
+          },
+          {
+            "name": "中國民族史(II)",
+            "credits": 2
+          },
+          {
+            "name": "台灣民族史",
+            "credits": 3
+          }
+        ],
+        "民族誌": [
+          {
+            "name": "台灣民族誌",
+            "credits": 3
+          },
+          {
+            "name": "中國民族誌",
+            "credits": 3
+          },
+          {
+            "name": "世界民族誌",
+            "credits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "minor_eth_lang",
+      "name": "民族語言課程（至少1門上下學期完整修習）",
+      "kind": "group",
+      "credits": 4,
+      "minCourses": 1,
+      "courses": [
+        {
+          "name": "滿語",
+          "credits": 4,
+          "fullYear": true
+        },
+        {
+          "name": "蒙古語：傳統蒙文",
+          "credits": 4,
+          "fullYear": true
+        },
+        {
+          "name": "蒙古語：西里爾蒙文",
+          "credits": 4,
+          "fullYear": true
+        },
+        {
+          "name": "維吾爾語",
+          "credits": 4,
+          "fullYear": true
+        },
+        {
+          "name": "藏語",
+          "credits": 4,
+          "fullYear": true
+        },
+        {
+          "name": "台灣原住民語言-泰雅語",
+          "credits": 4,
+          "fullYear": true
+        },
+        {
+          "name": "台灣原住民語言-賽德克語",
+          "credits": 4,
+          "fullYear": true
+        }
+      ]
+    },
+    {
+      "id": "minor_eth_soc",
+      "name": "民族社會文化課程（三類群跨類至少2類，6學分）",
+      "kind": "group",
+      "credits": 6,
+      "minGroups": 2,
+      "groups": {
+        "人文與藝術": [
+          {
+            "name": "民族藝術",
+            "credits": 3
+          },
+          {
+            "name": "民族宗教",
+            "credits": 3
+          },
+          {
+            "name": "民族文學",
+            "credits": 3
+          },
+          {
+            "name": "民族教育",
+            "credits": 3
+          }
+        ],
+        "社會與公共治理": [
+          {
+            "name": "民族問題",
+            "credits": 3
+          },
+          {
+            "name": "公共人類學",
+            "credits": 3
+          },
+          {
+            "name": "民族經濟",
+            "credits": 3
+          }
+        ],
+        "環境與實作": [
+          {
+            "name": "民族地理",
+            "credits": 3
+          },
+          {
+            "name": "進階田野調查課程",
+            "credits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "minor_eth_elec",
+      "name": "本系開設必群選修課程",
+      "kind": "elective",
+      "credits": 5,
+      "maxCredits": 6
+    }
+  ]
+}

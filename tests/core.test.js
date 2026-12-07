@@ -29,6 +29,9 @@ const catalog = loadCatalog();
 const rule = read('rules/308_113-115.json');
 const mathRule = read('rules/701_113-115.json');
 const psychologyRule = read('rules/702_115.json');
+const minorIndex = JSON.parse(fs.readFileSync(path.join(DATA, 'rules/minors/index.json'), 'utf8'));
+const psychologyMinor = read('rules/minors/702_115.json');
+const koreanMinor = read('rules/minors/507_115.json');
 const records = loadRecords();
 const profile = { dept: '308', short: '風管', grade: 2 };
 const settings = { minCredits: 0, maxCredits: 25, nodeLimit: 30000 };
@@ -56,6 +59,42 @@ test('雙主修共用科目代碼只合併計算一次', () => {
   assert.strictEqual(combined.requirements.length, 1);
   assert.strictEqual(combined.requiredCredits, 3);
 });
+test('115 輔系索引涵蓋 37 個學士班且所有拆分檔均可讀取', () => {
+  assert.strictEqual(minorIndex.programs.length, 37);
+  assert.strictEqual(new Set(minorIndex.programs.map((program) => program.dept)).size, 37);
+  for (const program of minorIndex.programs) {
+    const minor = JSON.parse(fs.readFileSync(path.join(DATA, program.file), 'utf8'));
+    assert.strictEqual(minor.dept, program.dept);
+    assert.strictEqual(minor.programType, 'minor');
+    assert.deepStrictEqual(Object.keys(minor.tracks || {}), program.tracks);
+  }
+});
+test('雙輔系規則納入獨立必修與群修，且保留輔系來源', () => {
+  const combined = A.combineRules(mathRule, null, psychologyMinor, koreanMinor);
+  assert.ok(combined.requirements.some((req) => req.sourceType === 'minor1' && req.name === '普通心理學'));
+  assert.ok(combined.requirements.some((req) => req.sourceType === 'minor2' && req.name === '初級韓國語'));
+  const group = combined.requirements.find((req) => req.sourceType === 'minor1' && req.minorKind === 'group');
+  assert.ok(group);
+  assert.strictEqual(group.minCourses, 4);
+  assert.strictEqual(group.choices.length, 7);
+});
+test('輔系群修進度同時檢查學分、門數與跨組別門檻', () => {
+  const chineseMinor = read('rules/minors/101_115.json');
+  const combined = A.combineRules(null, null, chineseMinor);
+  const requirement = combined.requirements.find((req) => req.minorKind === 'group');
+  const categories = [...new Set(requirement.choices.map((choice) => choice.group))];
+  const selected = [
+    ...requirement.choices.filter((choice) => choice.group === categories[0]).slice(0, 3),
+    ...requirement.choices.filter((choice) => choice.group === categories[1]).slice(0, 3),
+  ];
+  const completed = selected.map((course, i) => ({ id: String(i), sem: `11${i + 1}1`, name: course.name,
+    credits: course.credits, unit: '101', status: U.STATUS.PASSED }));
+  const audit = A.run(combined, completed, [], { dept: '101', entry: 115, units: catalog.units });
+  const progress = audit.reqs.find((item) => item.req.id === requirement.id);
+  assert.strictEqual(progress.courseCount, 6);
+  assert.strictEqual(progress.groupCount, 2);
+  assert.strictEqual(progress.status, 'done');
+});
 test('雙主修必修會進入自動排課候選', () => {
   const section = { id: '702001001', sem: '1151', code: '702001', cls: '00', part: '1',
     name: '普通心理學', credits: 3, unit: '702', kind: '必修', target: '心理一',
@@ -70,6 +109,67 @@ test('雙主修必修會進入自動排課候選', () => {
   assert.ok(res.plan[1].some((e) => e.id === section.id));
   assert.strictEqual(S.eligibility(section, { dept: '701', short: '應數', additionalPrograms: [{ dept: '702', short: '心理' }],
     grade: 1 }, catalog.units).level, 'ok');
+});
+test('輔系群修自動排課達成群數門檻且不重複選課', () => {
+  const chineseMinor = read('rules/minors/101_115.json');
+  const combined = A.combineRules(null, null, chineseMinor);
+  const requirement = combined.requirements.find((req) => req.minorKind === 'group');
+  const groups = [...new Set(requirement.choices.map((choice) => choice.group))];
+  const choices = [
+    ...requirement.choices.filter((choice) => choice.group === groups[0]).slice(0, 3),
+    ...requirement.choices.filter((choice) => choice.group === groups[1]).slice(0, 3),
+  ];
+  const sections = choices.map((choice, i) => {
+    const code = `101${String(101 + i).padStart(3, '0')}`;
+    return { id: `${code}001`, sem: '1151', code, name: choice.name, credits: choice.credits,
+      unit: '101', cls: '00', part: '1', kind: '選修', target: '全校', level: '學士班',
+      time: `一${i + 1}`, slots: [`一${i + 1}`], note: '', facts: {} };
+  });
+  const testCatalog = { ...catalog, sems: { 1151: S.indexSemester('1151', sections), 1152: S.indexSemester('1152', [], true) } };
+  const res = S.autoSchedule({ ...ctxFor('115', { 1: [], 2: [] }), catalog: testCatalog, rule: combined, records: [],
+    profile: { dept: '308', short: '風管', grade: 2, entry: 115, extra: 'minor', additionalPrograms: [] },
+    semCodes: semCodes('115'), realSemCodes: semCodes('115'), activeTerms: [1],
+    settings: { ...settings, minCredits: 0, maxCredits: 25 } });
+  const chosen = res.plan[1].map((item) => testCatalog.sems['1151'].byId[item.id]).filter((item) => item && A.groupForItem(requirement, item));
+  assert.strictEqual(chosen.length, 6);
+  assert.strictEqual(new Set(chosen.map((item) => item.code)).size, chosen.length);
+  assert.ok(new Set(chosen.map((item) => A.groupForItem(requirement, item))).size >= 2);
+});
+test('排課優先順序為本系必修高於雙主修必修與輔系必修', () => {
+  const sourceRule = (dept, name, code) => ({ dept, deptName: dept, deptShort: dept, coverage: 'full',
+    source: { title: dept }, requirements: [{ id: dept, name, names: [name], codes: [code], credits: 3, semesters: 1, suggest: ['1-1'] }] });
+  const minor = { dept: '702', deptName: '心理學系', deptShort: '心理', programType: 'minor', requiredCredits: 3,
+    requirements: [{ id: 'm', name: '輔系必修', kind: 'required', credits: 3, courses: [{ name: '輔系課', credits: 3 }] }] };
+  const combined = A.combineRules(sourceRule('308', '本系課', '308001'),
+    sourceRule('double', '雙主修課', '702001'), minor);
+  const names = ['本系課', '雙主修課', '輔系課'];
+  const sections = names.map((name, i) => {
+    const code = ['308001', '702001', '702002'][i];
+    return { id: `${code}001`, sem: '1151', code, name, credits: 3, unit: '999', cls: '00',
+      part: '1', kind: '必修', target: '全校', level: '學士班', time: '一1', slots: ['一1'], note: '', facts: {} };
+  });
+  const testCatalog = { ...catalog, sems: { 1151: S.indexSemester('1151', sections), 1152: S.indexSemester('1152', [], true) } };
+  const res = S.autoSchedule({ ...ctxFor('115', { 1: [], 2: [] }), catalog: testCatalog, rule: combined, records: [],
+    profile: { dept: '308', short: '本系', grade: 1, entry: 115, additionalPrograms: [] },
+    semCodes: semCodes('115'), realSemCodes: semCodes('115'), activeTerms: [1],
+    settings: { ...settings, minCredits: 0, maxCredits: 25 } });
+  const chosen = res.plan[1].map((item) => testCatalog.sems['1151'].byId[item.id]).filter(Boolean);
+  assert.deepStrictEqual(chosen.map((item) => item.name), ['本系課']);
+});
+test('輔系規則指定下學期的必修不會提前排入上學期', () => {
+  const minor = { dept: '702', deptName: '心理學系', deptShort: '心理', programType: 'minor',
+    requiredCredits: 3, requirements: [{ id: 'm', name: '下學期必修', kind: 'required', credits: 3,
+      courses: [{ name: '下學期必修', credits: 3, term: 2 }] }] };
+  const combined = A.combineRules(null, null, minor);
+  const section = { id: '702099001', sem: '1151', code: '702099', name: '下學期必修', credits: 3,
+    unit: '702', cls: '00', part: '1', kind: '必修', target: '全校', level: '學士班',
+    time: '一1', slots: ['一1'], note: '', facts: {} };
+  const testCatalog = { ...catalog, sems: { 1151: S.indexSemester('1151', [section]), 1152: S.indexSemester('1152', [], true) } };
+  const res = S.autoSchedule({ ...ctxFor('115', { 1: [], 2: [] }), catalog: testCatalog, rule: combined, records: [],
+    profile: { dept: '308', short: '風管', grade: 1, entry: 115, additionalPrograms: [] },
+    semCodes: semCodes('115'), realSemCodes: semCodes('115'), activeTerms: [1, 2],
+    settings: { ...settings, minCredits: 0, maxCredits: 25 } });
+  assert.ok(!res.plan[1].some((item) => item.id === section.id));
 });
 test('已收錄課程的開課單位代碼都能對應 units.json', () => {
   for (const sd of Object.values(catalog.sems)) {

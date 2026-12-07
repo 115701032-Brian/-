@@ -1,0 +1,161 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "301",
+  "deptName": "國際經營與貿易學系",
+  "deptShort": "國貿",
+  "requiredCredits": 45,
+  "name": "國際經營與貿易學系",
+  "short": "國貿",
+  "notes": "群修課需於群A、群B、群C、群D中至少各修習一門課程，共計五門15學分，且限修讀國貿系開課。",
+  "requirements": [
+    {
+      "id": "minor_ib_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 30,
+      "courses": [
+        {
+          "name": "微積分",
+          "credits": 6,
+          "fullYear": true
+        },
+        {
+          "name": "經濟學",
+          "credits": 6
+        },
+        {
+          "name": "初級會計學(一)",
+          "credits": 3
+        },
+        {
+          "name": "初級會計學(二)",
+          "credits": 3,
+          "prereq": [
+            "初級會計學(一)"
+          ]
+        },
+        {
+          "name": "統計學(一)",
+          "credits": 3
+        },
+        {
+          "name": "統計學(二)",
+          "credits": 3,
+          "prereq": [
+            "統計學(一)"
+          ]
+        },
+        {
+          "name": "行銷管理",
+          "credits": 3,
+          "prereq": [
+            "管理學",
+            "經濟學"
+          ]
+        },
+        {
+          "name": "財務管理",
+          "credits": 3,
+          "prereq": [
+            "經濟學",
+            "初級會計學(一)",
+            "初級會計學(二)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_ib_group",
+      "name": "輔系群修（群A~D各至少1門，共5門15學分）",
+      "kind": "group",
+      "credits": 15,
+      "minCourses": 5,
+      "minGroups": 4,
+      "minPerGroup": 1,
+      "groups": {
+        "群A": [
+          {
+            "name": "國際買賣法",
+            "credits": 3
+          },
+          {
+            "name": "國際經貿法",
+            "credits": 3
+          },
+          {
+            "name": "國際經貿法專題",
+            "credits": 3
+          }
+        ],
+        "群B": [
+          {
+            "name": "國貿理論與政策",
+            "credits": 3,
+            "prereq": [
+              "經濟學"
+            ]
+          },
+          {
+            "name": "國際金融",
+            "credits": 3,
+            "prereq": [
+              "總體經濟學"
+            ]
+          },
+          {
+            "name": "國際金融專題",
+            "credits": 3,
+            "prereq": [
+              "總體經濟學"
+            ]
+          },
+          {
+            "name": "貿易與投資專題",
+            "credits": 3,
+            "prereq": [
+              "經濟學"
+            ]
+          }
+        ],
+        "群C": [
+          {
+            "name": "商業分析",
+            "credits": 3
+          },
+          {
+            "name": "國際企業管理",
+            "credits": 3,
+            "prereq": [
+              "管理學"
+            ]
+          },
+          {
+            "name": "國際行銷管理",
+            "credits": 3,
+            "prereq": [
+              "行銷管理"
+            ]
+          }
+        ],
+        "群D": [
+          {
+            "name": "用Python學財務計量",
+            "credits": 3
+          },
+          {
+            "name": "國際財務管理",
+            "credits": 3,
+            "prereq": [
+              "財務管理"
+            ]
+          },
+          {
+            "name": "數據化投資分析",
+            "credits": 3
+          }
+        ]
+      }
+    }
+  ]
+}

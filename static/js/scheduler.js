@@ -222,7 +222,7 @@
     const prog = {};
     if (!rule) return prog;
     for (const req of rule.requirements) {
-      prog[req.id] = { done: 0, ip: 0 };
+      prog[req.id] = { done: 0, ip: 0, courseKeys: new Set(), groups: new Set() };
       if (req.semesters > 1) for (let k = 1; k <= req.semesters; k++) prog[req.id + '#' + k] = { done: 0, ip: 0 };
     }
     for (const r of records) {
@@ -230,6 +230,11 @@
       const m = A.matchRequirement(rule, r);
       if (!m || !m.req) continue;
       const c = Number(r.credits) || 0;
+      if (m.req.minorKind === 'group') {
+        prog[m.req.id].courseKeys.add(N.code6(r.code) || normName(r.name));
+        const group = A.groupForItem(m.req, r);
+        if (group) prog[m.req.id].groups.add(group);
+      }
       const add = (p) => { if (r.status === STATUS.IN_PROGRESS) p.ip += c; else p.done += c; };
       if (m.req.semesters > 1) {
         // 整學年記成一筆（學分≥全學年）→ 每個學期都算；否則只算科目代碼第 9 碼那個學期
@@ -661,32 +666,57 @@
     const matchSecs = (t, pred) => (pub[t] ? sds[t].sections.filter(pred) : []);
     const filterStats = {};
 
-    if (rule && rule.coverage !== 'partial') {
+    if (rule) {
       for (const req of rule.requirements) {
+        const isMinor = req.sourceTypes ? req.sourceTypes.some((type) => type.startsWith('minor')) : String(req.sourceType || '').startsWith('minor');
+        if (rule.coverage === 'partial' && !isMinor) continue;
+        if (req.minorKind === 'elective') continue;
         const p = prog[req.id];
         const remaining = req.credits - p.done - p.ip - (lockedCredits[req.id] || 0);
-        if (remaining <= 1e-9) continue;
         const due = A.dueSemesters(req, profile.grade);
         if (!due) continue;
         const overdue = due.some((d) => d.overdue);
         const isMatch = (s) => { const m = A.matchRequirement(rule, s); return m && m.req === req; };
+        const priority = req.sourceTypes && req.sourceTypes.includes('main') ? 3 :
+          req.sourceTypes && req.sourceTypes.includes('double') ? 2 : isMinor ? 1 : 3;
+        // Keep one higher-priority requirement ahead of any practical number of lower-tier demands.
+        const gain = (priority === 3 ? 1000000000 : priority === 2 ? 1000000 : 1000) + (overdue ? 100 : 0);
+        if (req.minorKind === 'group') {
+          const knownCourses = p.courseKeys ? p.courseKeys.size : 0;
+          const knownGroups = p.groups ? p.groups.size : 0;
+          const credits = (req.choices || []).map((choice) => Number(choice.credits) || 0).filter((value) => value > 0);
+          const averageCourse = credits.length ? credits.reduce((sum, value) => sum + value, 0) / credits.length : 1;
+          const creditSlots = remaining > 1e-9 ? Math.ceil(remaining / averageCourse) : 0;
+          const courseSlots = Math.max(0, (req.minCourses || 0) - knownCourses,
+            (req.minGroups || 0) * (req.minPerGroup || 0) - knownCourses,
+            (req.minGroups || 0) - knownGroups);
+          const slots = Math.min(20, Math.max(creditSlots, courseSlots));
+          for (let slot = 1; slot <= slots; slot++) {
+            demands.push({ key: `${req.id}#g${slot}`, label: `${req.name}（第 ${knownCourses + slot} 門）`,
+              reqId: req.id, groupReqId: req.id, groupMinGroups: req.minGroups || 0,
+              gain, priority, kind: 'minor-group', terms: [1, 2], credits: 0, prereqKeys: [],
+              raw: { 1: matchSecs(1, isMatch), 2: matchSecs(2, isMatch) } });
+          }
+          continue;
+        }
+        if (remaining <= 1e-9) continue;
         if (req.semesters > 1) {
           const per = req.credits / req.semesters;
           for (let part = 1; part <= req.semesters; part++) {
             const pp = prog[`${req.id}#${part}`];
-            if (pp && pp.done + pp.ip >= per - 1e-9) continue; // 這個學期別已修過／修課中（依科目代碼第 9 碼）
+            if (pp && pp.done + pp.ip >= per - 1e-9) continue;
             if (plannedLocked(req.id, part)) continue;
             const term = part === 1 ? 1 : 2;
             demands.push({ key: `${req.id}#${part}`, label: `${req.name}（${part === 1 ? '上' : '下'}）`, reqId: req.id, part,
-              gain: 1000 + (overdue ? 200 : 0), kind: 'required', terms: [term], prefTerm: term, credits: per,
-              prereqKeys: [],
+              gain, priority, kind: 'required', terms: [term], prefTerm: term, credits: per,
+              prereqKeys: (req.prereq || []).slice(),
               raw: { [term]: matchSecs(term, (s) => isMatch(s) && (s.part === String(part) || s.smt !== '全學年科目')) } });
           }
         } else {
           const dueTerms = [...new Set(due.map((d) => d.term))];
           const prefTerm = due[0].term;
           const allowedTerms = dueTerms.length === 1 ? dueTerms : [1, 2];
-          demands.push({ key: req.id, label: req.name, reqId: req.id, gain: 1000 + (overdue ? 200 : 0), kind: 'required',
+          demands.push({ key: req.id, label: req.name, reqId: req.id, gain, priority, kind: 'required',
             terms: allowedTerms, prefTerm, credits: req.credits, prereqKeys: (req.prereq || []).slice(),
             raw: { 1: matchSecs(1, isMatch), 2: matchSecs(2, isMatch) } });
         }
@@ -772,7 +802,15 @@
           if (d.keepId === sec.id) pen -= 3;
           if (!eff.length) pen += 5;
           const cat = N.termCategory(sec);
-          const opt = { term: t, sec, eff, pen, nm: normName(sec.name), cat: N.ONE_PER_TERM.includes(cat) ? cat : '' };
+          const matched = d.reqId && rule && rule.requirements.find((req) => req.id === d.reqId);
+          const itemGroup = matched ? A.groupForItem(matched, sec) : '';
+          const choicePrereq = matched && (matched.choicePrereqs || []).find((choice) =>
+            choice.names.some((name) => normName(name) === normName(sec.name)) ||
+            (N.code6(sec.code) && choice.codes.some((code) => N.code6(code) === N.code6(sec.code))));
+          const opt = { term: t, sec, eff, pen, nm: normName(sec.name), cat: N.ONE_PER_TERM.includes(cat) ? cat : '',
+            groupReqId: d.groupReqId || '', groupCategory: itemGroup,
+            prereqKeys: choicePrereq ? choicePrereq.prereq : [],
+            prereqNames: choicePrereq ? choicePrereq.prereqNames : (matched && matched.prereqNames) || [] };
           // 上學期排入全學年課程 → 下學期同一班一起灌檔；排入（一）且（二）為分派 → 下學期同老師的（二）
           if (t === 1 && active.has(2) && pub[2]) {
             const p2 = transferOf(sec, sds[2]);
@@ -807,7 +845,7 @@
     const hasDependents = (d) => demands.some((x) => x.prereqKeys.includes(d.key));
     for (const d of demands) { d.depth = depth(d); d.chain = d.prereqKeys.length > 0 || hasDependents(d); }
     const searchable = demands.filter((d) => d.options.length);
-    searchable.sort((a, b) => (b.gain >= 1000) - (a.gain >= 1000) || a.depth - b.depth || b.chain - a.chain ||
+    searchable.sort((a, b) => (b.priority || 0) - (a.priority || 0) || a.depth - b.depth || b.chain - a.chain ||
       a.options.length - b.options.length || b.gain - a.gain);
 
     const occ = { 1: new Map(), 2: new Map() };
@@ -828,19 +866,41 @@
       for (const sl of effectiveSlots(s, sds[t])) occ[t].set(sl, s.id);
     }
     const assigned = {};
+    const groupUsed = {};
+    const groupSelected = {};
+    for (const req of (rule && rule.requirements) || []) {
+      if (req.minorKind !== 'group') continue;
+      const progress = prog[req.id] || {};
+      groupUsed[req.id] = new Set(progress.courseKeys || []);
+      groupSelected[req.id] = new Set(progress.groups || []);
+    }
+    for (const t of [1, 2]) for (const sec of [...locked[t], ...fixed[t]]) {
+      const m = A.matchRequirement(rule, sec);
+      if (!m || !m.req || m.req.minorKind !== 'group') continue;
+      groupUsed[m.req.id].add(N.code6(sec.code) || normName(sec.name));
+      const category = A.groupForItem(m.req, sec);
+      if (category) groupSelected[m.req.id].add(category);
+    }
     const needOf = (k) => {
       const req = rule && rule.requirements.find((r) => r.id === k.replace(/#\d$/, ''));
       if (!req) return 0;
       return k.includes('#') ? req.credits / req.semesters : req.credits;
     };
     /** 先修課必須：已通過／修課中，或排在更早的學期（鎖定或本次搜尋排入） */
-    const prereqOK = (d, term) => {
-      for (const k of d.prereqKeys) {
+    const prereqOK = (d, term, option) => {
+      for (const k of [...d.prereqKeys, ...((option && option.prereqKeys) || [])]) {
         const p = prog[k];
         if (p && p.done + p.ip >= needOf(k) - 1e-9) continue;
         if (lockedTerm[k] && lockedTerm[k] < term) continue;
         if (assigned[k] && assigned[k].term < term) continue;
         return false;
+      }
+      for (const name of (option && option.prereqNames) || []) {
+        const wanted = normName(name);
+        const inRecords = records.some((record) => record.status !== STATUS.FAILED &&
+          Number(record.sem) < Number(realCodes[term]) && normName(record.name) === wanted);
+        const inEarlierTerm = term === 2 && placed[1].some((section) => normName(section.name) === wanted);
+        if (!inRecords && !inEarlierTerm) return false;
       }
       return true;
     };
@@ -904,10 +964,17 @@
       }
       for (const o of d.options) {
         const t = o.term;
+        if (o.groupReqId) {
+          const used = groupUsed[o.groupReqId] || new Set();
+          const selected = groupSelected[o.groupReqId] || new Set();
+          const courseKey = N.code6(o.sec.code) || normName(o.sec.name);
+          if (used.has(courseKey)) continue;
+          if (selected.size < d.groupMinGroups && (!o.groupCategory || selected.has(o.groupCategory))) continue;
+        }
         if (codes[t].has(o.sec.code) || names[t].has(o.nm) || (o.cat && cats[t].has(o.cat))) continue;
         if (conds[t].max != null && cred[t] + o.sec.credits > conds[t].max) continue;
         if (o.eff.some((s) => occ[t].has(s))) continue;
-        if (!prereqOK(d, t)) continue;
+        if (!prereqOK(d, t, o)) continue;
         if (crossRep(t, o.sec)) continue;
         // 下學期會被帶入的班次若已經由別的需求排入（同一班），就不重複加
         const p2held = !!o.partner && placed[2].some((x) => x.id === o.partner.id);
@@ -918,6 +985,11 @@
         assigned[d.key] = p2held ? { ...o, partner: null } : o;
         codes[t].add(o.sec.code); names[t].add(o.nm); if (o.cat) cats[t].add(o.cat); cred[t] += o.sec.credits;
         for (const s of o.eff) occ[t].set(s, o.sec.id);
+        const addedGroupCategory = !!(o.groupReqId && o.groupCategory && !groupSelected[o.groupReqId].has(o.groupCategory));
+        if (o.groupReqId) {
+          groupUsed[o.groupReqId].add(N.code6(o.sec.code) || normName(o.sec.name));
+          if (o.groupCategory) groupSelected[o.groupReqId].add(o.groupCategory);
+        }
         placed[t].push(o.sec);
         if (p2) { codes[2].add(p2.code); names[2].add(p2nm); cred[2] += p2.credits; for (const s of o.partnerEff) occ[2].set(s, p2.id); placed[2].push(p2); held.push(p2); }
         let extra = 0;
@@ -929,6 +1001,10 @@
         placed[t].pop();
         for (const s of o.eff) occ[t].delete(s);
         codes[t].delete(o.sec.code); names[t].delete(o.nm); if (o.cat) cats[t].delete(o.cat); cred[t] -= o.sec.credits;
+        if (o.groupReqId) {
+          groupUsed[o.groupReqId].delete(N.code6(o.sec.code) || normName(o.sec.name));
+          if (addedGroupCategory) groupSelected[o.groupReqId].delete(o.groupCategory);
+        }
         delete assigned[d.key];
         if (truncated) return;
       }
@@ -1112,7 +1188,7 @@
           if (clash) why.add(`與「${clash.name}」衝堂`);
           const c = placed.reduce((a, s) => a + s.credits, 0);
           if (conds[t].max != null && c + o.sec.credits > conds[t].max) why.add(`超過學分上限 ${conds[t].max}`);
-          if (!prereqOK(d, t)) why.add('先修條件未滿足');
+          if (!prereqOK(d, t, o)) why.add('先修條件未滿足');
           const other = newPlan[3 - t].filter((e) => !e.pending && sds[3 - t]).map((e) => sds[3 - t].byId[e.id]).filter(Boolean);
           const twin = o.sec.credits > 0 && other.find((x) => x.credits > 0 && N.isRepeat(o.sec, { name: x.name, code: x.id }));
           if (twin) why.add(`另一學期已排同名課程「${twin.name}」，再修屬重複修習`);

@@ -1,0 +1,89 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "401",
+  "deptName": "新聞學系",
+  "deptShort": "新聞",
+  "requiredCredits": 30,
+  "name": "新聞學系",
+  "short": "新聞",
+  "notes": "除新聞媒體實驗(一)(二)由系辦灌檔外，其餘科目請輔系生自行安排選課；未修新聞媒體實驗(一)不得修(二)。",
+  "requirements": [
+    {
+      "id": "minor_jour_req",
+      "name": "傳播學院不分系必修",
+      "kind": "required",
+      "credits": 12,
+      "courses": [
+        {
+          "name": "傳播概論",
+          "credits": 3
+        },
+        {
+          "name": "傳播與社會",
+          "credits": 3
+        },
+        {
+          "name": "傳播與當代思潮",
+          "credits": 3
+        },
+        {
+          "name": "資料分析基礎與策略",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_jour_group",
+      "name": "新聞系群修（4選2）",
+      "kind": "group",
+      "credits": 6,
+      "minCourses": 2,
+      "courses": [
+        {
+          "name": "傳播學想像",
+          "credits": 3
+        },
+        {
+          "name": "傳播方法與實踐",
+          "credits": 3
+        },
+        {
+          "name": "新聞媒體實驗(一)",
+          "credits": 3
+        },
+        {
+          "name": "新聞媒體實驗(二)",
+          "credits": 3,
+          "prereq": [
+            "新聞媒體實驗(一)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_jour_elec",
+      "name": "不分系選修及新聞系群修課",
+      "kind": "elective",
+      "credits": 12,
+      "courses": [
+        {
+          "name": "紀實採寫",
+          "credits": 3
+        },
+        {
+          "name": "進階紀實採寫",
+          "credits": 3
+        },
+        {
+          "name": "網路數據分析",
+          "credits": 3
+        },
+        {
+          "name": "傳播統計",
+          "credits": 3
+        }
+      ]
+    }
+  ]
+}

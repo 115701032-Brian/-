@@ -1,0 +1,141 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "601",
+  "deptName": "法律學系",
+  "deptShort": "法律",
+  "requiredCredits": 40,
+  "name": "法律學系",
+  "short": "法律",
+  "notes": "修畢公行、政治等系所中華民國憲法者免修法律系憲法，修畢他系行政法4學分者得免修行政法(一)(二)，並依免修學分數降低應修總學分（最低不得低於20學分）；不採計日文、德文及法文。",
+  "requirements": [
+    {
+      "id": "minor_law_group",
+      "name": "表列基礎科目（需為法律系開課）",
+      "kind": "group",
+      "credits": 30,
+      "courses": [
+        {
+          "name": "刑法(一)",
+          "credits": 3
+        },
+        {
+          "name": "刑法(二)",
+          "credits": 3,
+          "prereq": [
+            "刑法(一)"
+          ]
+        },
+        {
+          "name": "刑事訴訟法(一)",
+          "credits": 3
+        },
+        {
+          "name": "民法總則",
+          "credits": 3
+        },
+        {
+          "name": "民法債編總論(一)",
+          "credits": 3,
+          "prereq": [
+            "民法總則"
+          ]
+        },
+        {
+          "name": "民法債編總論(二)",
+          "credits": 3,
+          "prereq": [
+            "民法總則"
+          ]
+        },
+        {
+          "name": "民法物權",
+          "credits": 3,
+          "prereq": [
+            "民法總則"
+          ]
+        },
+        {
+          "name": "身分法",
+          "credits": 3,
+          "prereq": [
+            "民法總則"
+          ]
+        },
+        {
+          "name": "民事訴訟法(一)",
+          "credits": 3
+        },
+        {
+          "name": "法學的歷史、社會與思想",
+          "credits": 3
+        },
+        {
+          "name": "票據法",
+          "credits": 2
+        },
+        {
+          "name": "保險法",
+          "credits": 3
+        },
+        {
+          "name": "商事法總論與公司法",
+          "credits": 3
+        },
+        {
+          "name": "證券交易法",
+          "credits": 3
+        },
+        {
+          "name": "憲法",
+          "credits": 3
+        },
+        {
+          "name": "行政法(一)",
+          "credits": 2
+        },
+        {
+          "name": "行政法(二)",
+          "credits": 2,
+          "prereq": [
+            "行政法(一)"
+          ]
+        },
+        {
+          "name": "國際公法",
+          "credits": 3
+        },
+        {
+          "name": "英美法導論",
+          "credits": 2
+        },
+        {
+          "name": "法律倫理",
+          "credits": 2
+        },
+        {
+          "name": "民事綜合研習",
+          "credits": 2
+        },
+        {
+          "name": "刑事法綜合研習",
+          "credits": 2
+        },
+        {
+          "name": "公法綜合研習",
+          "credits": 2
+        },
+        {
+          "name": "財經法綜合研習",
+          "credits": 2
+        }
+      ]
+    },
+    {
+      "id": "minor_law_elec",
+      "name": "本系其他法律科目",
+      "kind": "elective",
+      "credits": 10
+    }
+  ]
+}

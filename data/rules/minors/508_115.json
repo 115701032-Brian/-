@@ -1,0 +1,66 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "508",
+  "deptName": "土耳其語文學系",
+  "deptShort": "土文",
+  "requiredCredits": 18,
+  "name": "土耳其語文學系",
+  "short": "土文",
+  "notes": "若已修畢「大一土耳其語」及「大二土耳其語」者申請輔系，需加修大三以上開課科目至少4學分。",
+  "requirements": [
+    {
+      "id": "minor_tu_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 16,
+      "courses": [
+        {
+          "name": "大一土耳其語",
+          "credits": 6,
+          "alt": [
+            "初級土耳其語",
+            "大學外文(一):土耳其語",
+            "大學外文(二):土耳其語"
+          ]
+        },
+        {
+          "name": "大二土耳其語",
+          "credits": 6,
+          "prereq": [
+            "大一土耳其語",
+            "初級土耳其語"
+          ],
+          "alt": [
+            "大學外文(三):土耳其語",
+            "大學外文(四):土耳其語"
+          ]
+        },
+        {
+          "name": "土耳其通論",
+          "credits": 3
+        },
+        {
+          "name": "土耳其語視聽與會話(一)",
+          "credits": 6
+        },
+        {
+          "name": "土耳其文學概論",
+          "credits": 2,
+          "note": "至少選修1科"
+        },
+        {
+          "name": "土耳其文史專題",
+          "credits": 6
+        }
+      ]
+    },
+    {
+      "id": "minor_tu_elec",
+      "name": "二年級以上開課科目（必、選修皆可）",
+      "kind": "elective",
+      "credits": 2,
+      "note": "二年級以上開課科目中至少需修習2學分以上"
+    }
+  ]
+}

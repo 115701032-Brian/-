@@ -1,0 +1,52 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "306",
+  "deptName": "資訊管理學系",
+  "deptShort": "資管",
+  "requiredCredits": 21,
+  "name": "資訊管理學系",
+  "short": "資管",
+  "requirements": [
+    {
+      "id": "minor_mis_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 21,
+      "courses": [
+        {
+          "name": "計算機概論",
+          "credits": 2
+        },
+        {
+          "name": "程式設計一",
+          "credits": 2
+        },
+        {
+          "name": "程式設計二",
+          "credits": 2
+        },
+        {
+          "name": "資訊管理",
+          "credits": 3
+        },
+        {
+          "name": "資料庫管理",
+          "credits": 3
+        },
+        {
+          "name": "系統分析與設計",
+          "credits": 3
+        },
+        {
+          "name": "資料結構",
+          "credits": 3
+        },
+        {
+          "name": "企業資料通訊",
+          "credits": 3
+        }
+      ]
+    }
+  ]
+}

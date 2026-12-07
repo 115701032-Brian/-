@@ -1,0 +1,269 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "207",
+  "deptName": "地政學系",
+  "deptShort": "地政",
+  "requiredCredits": 31,
+  "name": "地政學系",
+  "short": "地政",
+  "notes": "群修科目為相對必修，應全學年修習完畢始能採認為輔系科目。",
+  "tracks": {
+    "土地管理組": {
+      "requiredCredits": 31,
+      "requirements": [
+        {
+          "id": "minor_le_lm_req",
+          "name": "土管組必修",
+          "kind": "required",
+          "credits": 12,
+          "courses": [
+            {
+              "name": "測量學及實習",
+              "credits": 3
+            },
+            {
+              "name": "土地法(一)",
+              "credits": 3
+            },
+            {
+              "name": "土地政策",
+              "credits": 3
+            },
+            {
+              "name": "民法(一)",
+              "credits": 3
+            }
+          ]
+        },
+        {
+          "id": "minor_le_lm_group",
+          "name": "土管組群修",
+          "kind": "group",
+          "credits": 19,
+          "courses": [
+            {
+              "name": "都市計畫",
+              "credits": 3
+            },
+            {
+              "name": "不動產概論",
+              "credits": 3
+            },
+            {
+              "name": "民法(二)",
+              "credits": 3
+            },
+            {
+              "name": "土地經濟學",
+              "credits": 3
+            },
+            {
+              "name": "土地法(二)",
+              "credits": 3
+            },
+            {
+              "name": "不動產經營管理",
+              "credits": 3
+            },
+            {
+              "name": "不動產估價理論",
+              "credits": 3
+            },
+            {
+              "name": "土地登記",
+              "credits": 3,
+              "prereq": [
+                "民法(一)",
+                "土地法(一)"
+              ]
+            },
+            {
+              "name": "土地使用管制",
+              "credits": 3
+            },
+            {
+              "name": "土地行政",
+              "credits": 3,
+              "prereq": [
+                "土地法(一)",
+                "土地法(二)"
+              ]
+            },
+            {
+              "name": "不動產投資與市場分析",
+              "credits": 3
+            }
+          ]
+        }
+      ]
+    },
+    "土地資源規劃組": {
+      "requiredCredits": 31,
+      "requirements": [
+        {
+          "id": "minor_le_lr_req",
+          "name": "土資組必修",
+          "kind": "required",
+          "credits": 12,
+          "courses": [
+            {
+              "name": "測量學及實習",
+              "credits": 3
+            },
+            {
+              "name": "土地法(一)",
+              "credits": 3
+            },
+            {
+              "name": "土地政策",
+              "credits": 3
+            },
+            {
+              "name": "民法(一)",
+              "credits": 3
+            }
+          ]
+        },
+        {
+          "id": "minor_le_lr_group",
+          "name": "土資組群修",
+          "kind": "group",
+          "credits": 19,
+          "courses": [
+            {
+              "name": "都市計畫",
+              "credits": 3
+            },
+            {
+              "name": "土地經濟學",
+              "credits": 3
+            },
+            {
+              "name": "土地法(二)",
+              "credits": 3
+            },
+            {
+              "name": "電腦繪圖與地理資訊系統",
+              "credits": 2
+            },
+            {
+              "name": "規劃實務(一)",
+              "credits": 8,
+              "prereq": [
+                "都市計畫"
+              ]
+            },
+            {
+              "name": "規劃實務(二)",
+              "credits": 8,
+              "prereq": [
+                "規劃實務(一)"
+              ]
+            },
+            {
+              "name": "都市土地使用計畫",
+              "credits": 2
+            },
+            {
+              "name": "都市交通運輸計畫",
+              "credits": 2
+            },
+            {
+              "name": "公共設施計畫",
+              "credits": 2
+            },
+            {
+              "name": "都市計畫法規",
+              "credits": 2
+            }
+          ]
+        }
+      ]
+    },
+    "土地測量與資訊組": {
+      "requiredCredits": 31,
+      "requirements": [
+        {
+          "id": "minor_le_ls_req",
+          "name": "土測組必修",
+          "kind": "required",
+          "credits": 13,
+          "courses": [
+            {
+              "name": "測量學及實習",
+              "credits": 4
+            },
+            {
+              "name": "土地法(一)",
+              "credits": 3
+            },
+            {
+              "name": "土地政策",
+              "credits": 3
+            },
+            {
+              "name": "民法(一)",
+              "credits": 3
+            }
+          ]
+        },
+        {
+          "id": "minor_le_ls_group",
+          "name": "土測組群修",
+          "kind": "group",
+          "credits": 18,
+          "courses": [
+            {
+              "name": "測量平差法(一)",
+              "credits": 3
+            },
+            {
+              "name": "地理資訊科學",
+              "credits": 3
+            },
+            {
+              "name": "計算機程式設計",
+              "credits": 3
+            },
+            {
+              "name": "大地測量學",
+              "credits": 3
+            },
+            {
+              "name": "測量平差法(二)",
+              "credits": 2
+            },
+            {
+              "name": "地圖學",
+              "credits": 3
+            },
+            {
+              "name": "衛星定位測量",
+              "credits": 3
+            },
+            {
+              "name": "空間資料模型",
+              "credits": 3
+            },
+            {
+              "name": "航空攝影測量學",
+              "credits": 3
+            },
+            {
+              "name": "地籍測量及實習",
+              "credits": 3,
+              "prereq": [
+                "測量學及實習"
+              ]
+            },
+            {
+              "name": "遙感探測",
+              "credits": 3
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

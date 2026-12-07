@@ -1,0 +1,79 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "205",
+  "deptName": "財政學系",
+  "deptShort": "財政",
+  "requiredCredits": 21,
+  "name": "財政學系",
+  "short": "財政",
+  "requirements": [
+    {
+      "id": "minor_pf_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 18,
+      "courses": [
+        {
+          "name": "財政學",
+          "credits": 6,
+          "prereq": [
+            "經濟學"
+          ]
+        },
+        {
+          "name": "財產稅理論與制度",
+          "credits": 3,
+          "prereq": [
+            "財政學"
+          ]
+        },
+        {
+          "name": "所得稅理論與制度",
+          "credits": 3,
+          "prereq": [
+            "財政學"
+          ]
+        },
+        {
+          "name": "消費稅理論與制度",
+          "credits": 3,
+          "prereq": [
+            "財政學"
+          ]
+        },
+        {
+          "name": "租稅法(一)",
+          "credits": 3,
+          "prereq": [
+            "財政學"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_pf_group",
+      "name": "輔系群修（三選一）",
+      "kind": "group",
+      "credits": 3,
+      "minCourses": 1,
+      "courses": [
+        {
+          "name": "所得稅問題",
+          "credits": 3
+        },
+        {
+          "name": "稅務會計",
+          "credits": 3
+        },
+        {
+          "name": "現代財政理論",
+          "credits": 3,
+          "prereq": [
+            "財政學"
+          ]
+        }
+      ]
+    }
+  ]
+}

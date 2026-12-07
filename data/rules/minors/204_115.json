@@ -1,0 +1,112 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "204",
+  "deptName": "社會學系",
+  "deptShort": "社會",
+  "requiredCredits": 23,
+  "name": "社會學系",
+  "short": "社會",
+  "requirements": [
+    {
+      "id": "minor_soc_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 3,
+      "courses": [
+        {
+          "name": "社會學",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_soc_group",
+      "name": "輔系群修（五選二）",
+      "kind": "group",
+      "credits": 8,
+      "minCourses": 2,
+      "courses": [
+        {
+          "name": "社會統計(一)",
+          "credits": 4,
+          "alt": [
+            "社會統計"
+          ]
+        },
+        {
+          "name": "社會學理論(上學期)",
+          "credits": 4
+        },
+        {
+          "name": "社會學理論(下學期)",
+          "credits": 4,
+          "prereq": [
+            "社會學理論(上學期)"
+          ]
+        },
+        {
+          "name": "社會研究方法(一)",
+          "credits": 4,
+          "alt": [
+            "社會研究方法"
+          ]
+        },
+        {
+          "name": "社會研究方法(二)",
+          "credits": 4,
+          "alt": [
+            "社會研究方法"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_soc_elec",
+      "name": "輔系選修",
+      "kind": "elective",
+      "credits": 12,
+      "courses": [
+        {
+          "name": "社會統計(二)",
+          "credits": 4,
+          "prereq": [
+            "社會統計(一)"
+          ]
+        },
+        {
+          "name": "大數據社會分析",
+          "credits": 3
+        },
+        {
+          "name": "人口、家庭與空間研究",
+          "credits": 3
+        },
+        {
+          "name": "質性研究設計",
+          "credits": 3
+        },
+        {
+          "name": "進階質性研究專題",
+          "credits": 3
+        },
+        {
+          "name": "進階質性研究方法",
+          "credits": 3
+        },
+        {
+          "name": "社會組織",
+          "credits": 3
+        },
+        {
+          "name": "新社會思想史",
+          "credits": 3
+        },
+        {
+          "name": "區域研究",
+          "credits": 3
+        }
+      ]
+    }
+  ]
+}

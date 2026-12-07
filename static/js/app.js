@@ -25,12 +25,15 @@
   const STATUS_LABEL = { done: ['已完成', 'ok'], inProgress: ['修課中', 'warn'], planned: ['已規劃', 'info'],
     pending: ['規劃（待公告）', 'pending'], partial: ['部分完成', 'warn'], missing: ['仍缺', 'bad'] };
 
-  const D = { index: null, units: {}, deptOptions: [], catalog: { sems: {}, units: {} }, rulesIndex: { rules: [] }, ruleCache: {}, shortNames: {} };
+  const D = { index: null, units: {}, deptOptions: [], catalog: { sems: {}, units: {} }, rulesIndex: { rules: [] },
+    minorsIndex: { programs: [] }, ruleCache: {}, shortNames: {} };
   let state = defaultState();
   let rule = null;
   let mainRule = null;
   let doubleMajorRule = null;
   let doubleMajorRuleMissing = false;
+  let minorRules = { minor1: null, minor2: null };
+  let minorRuleMissing = { minor1: false, minor2: false };
   let analysis = null;
   let audit = null;
   let aiBusy = false;
@@ -44,7 +47,7 @@
   function defaultState() {
     return {
       profile: { dept: '308', entry: 113, grade: 2, year: '114', terms: 'both', extra: 'none', track: '',
-        doubleMajor: '', minor1: '', minor2: '' },
+        doubleMajor: '', minor1: '', minor2: '', minor1Track: '', minor2Track: '' },
       termHintDismissed: '',
       declinedEnroll: [], // 使用者從課表移除的必修灌檔（「實際學期:科目代號」，例如 1142:308010），重排時不再放回
       records: [], nextId: 1, sampleLoaded: false,
@@ -79,6 +82,8 @@
         state.profile.doubleMajor = String(state.profile.doubleMajor || '');
         state.profile.minor1 = String(state.profile.minor1 || '');
         state.profile.minor2 = String(state.profile.minor2 || '');
+        state.profile.minor1Track = String(state.profile.minor1Track || '');
+        state.profile.minor2Track = String(state.profile.minor2Track || '');
         state.profile.extra = state.profile.doubleMajor ? 'double' : (state.profile.minor1 || state.profile.minor2 ? 'minor' : 'none');
         state.declinedEnroll = migrateDeclined(state.declinedEnroll, state.profile.year);
         $('#save-status').textContent = '已從瀏覽器草稿接續編輯';
@@ -108,6 +113,7 @@
     D.index = await getJSON('/data/courses/index.json');
     D.units = (await getJSON('/data/units.json')).units;
     D.rulesIndex = await getJSON('/data/rules/index.json');
+    D.minorsIndex = await getJSON('/data/rules/minors/index.json');
     const sems = Object.values(D.index.semesters);
     await Promise.all(sems.map(async (info) => {
       if (info.published) {
@@ -144,6 +150,19 @@
     if (!D.ruleCache[selected.file]) D.ruleCache[selected.file] = await getJSON('/data/' + selected.file);
     return D.ruleCache[selected.file];
   }
+  async function loadMinorRuleFor(dept, entry, field) {
+    if (!dept) return null;
+    const program = D.minorsIndex.programs.find((p) => p.dept === dept && p.entryYears.includes(Number(entry)));
+    if (!program) return null;
+    if (!D.ruleCache[program.file]) D.ruleCache[program.file] = await getJSON('/data/' + program.file);
+    const raw = D.ruleCache[program.file];
+    if (!program.tracks.length) return raw;
+    const trackKey = `${field}Track`;
+    const selectedTrack = program.tracks.includes(state.profile[trackKey]) ? state.profile[trackKey] : program.tracks[0];
+    state.profile[trackKey] = selectedTrack;
+    const track = raw.tracks && raw.tracks[selectedTrack];
+    return track ? { ...raw, ...track, trackName: selectedTrack, requirements: track.requirements || [] } : null;
+  }
   /** 有分組的系所才顯示「組別」選單 */
   function renderTrackSelect() {
     const label = $('#p-track-label');
@@ -157,12 +176,19 @@
   }
   async function loadRule() {
     const p = state.profile;
-    [mainRule, doubleMajorRule] = await Promise.all([
+    const [main, double, minor1, minor2] = await Promise.all([
       loadRuleFor(p.dept, p.entry, p.track),
       p.doubleMajor ? loadRuleFor(p.doubleMajor, p.entry, '') : null,
+      loadMinorRuleFor(p.minor1, p.entry, 'minor1'),
+      loadMinorRuleFor(p.minor2, p.entry, 'minor2'),
     ]);
+    mainRule = main;
+    doubleMajorRule = double;
+    minorRules = { minor1, minor2 };
     doubleMajorRuleMissing = !!p.doubleMajor && !doubleMajorRule;
-    rule = A.combineRules(mainRule, doubleMajorRule);
+    minorRuleMissing = { minor1: !!p.minor1 && !minor1, minor2: !!p.minor2 && !minor2 };
+    rule = A.combineRules(mainRule, doubleMajorRule, minor1, minor2);
+    syncMinorTrackSelects();
   }
 
   function semCodes() {
@@ -213,8 +239,9 @@
   function profileCtx() {
     const p = state.profile;
     const doubleShort = doubleMajorRule ? doubleMajorRule.deptShort : D.shortNames[p.doubleMajor];
+    const minorShorts = Object.values(minorRules).filter(Boolean).map((minor) => minor.deptShort).filter(Boolean);
     return { dept: p.dept, short: (mainRule && mainRule.deptShort) || D.shortNames[p.dept] || '', grade: Number(p.grade),
-      entry: Number(p.entry), extra: p.extra || 'none', priorityShorts: doubleShort ? [doubleShort] : [],
+      entry: Number(p.entry), extra: p.extra || 'none', priorityShorts: [...(doubleShort ? [doubleShort] : []), ...minorShorts],
       additionalPrograms: p.doubleMajor ? [{ dept: p.doubleMajor, short: doubleShort || '' }] : [] };
   }
   function ctx() {
@@ -321,6 +348,11 @@
       if (excludedDepts.has(b)) continue;
       if (!opts.some((o) => o.code === b)) opts.push({ code: b, name: String(r.deptName || b).replace(/[（(].*$/, '') });
     }
+    for (const r of D.minorsIndex.programs) {
+      const b = baseDept(r.dept);
+      if (excludedDepts.has(b)) continue;
+      if (!opts.some((o) => o.code === b)) opts.push({ code: b, name: r.deptName || b });
+    }
     opts.sort((a, b) => a.code.localeCompare(b.code));
     D.deptOptions = opts;
     $('#p-dept').innerHTML = opts.map((o) => `<option value="${o.code}">${o.code} ${h(o.name)}</option>`).join('');
@@ -380,6 +412,24 @@
       $(`#${field.id}`).innerHTML = `<option value="">請選擇</option>${options.map((o) =>
         `<option value="${h(o.code)}">${h(o.name)}</option>`).join('')}`;
       $(`#${field.id}`).value = p[field.key];
+    }
+    syncMinorTrackSelects();
+  }
+  function syncMinorTrackSelects() {
+    for (const field of [{ key: 'minor1', trackKey: 'minor1Track' }, { key: 'minor2', trackKey: 'minor2Track' }]) {
+      const wrapper = $(`#p-${field.key}-track-wrap`);
+      const select = $(`#p-${field.key}-track`);
+      const program = D.minorsIndex.programs.find((item) => item.dept === state.profile[field.key] &&
+        item.entryYears.includes(Number(state.profile.entry)));
+      const tracks = program ? program.tracks || [] : [];
+      wrapper.hidden = tracks.length < 2;
+      if (tracks.length < 2) {
+        state.profile[field.trackKey] = '';
+        continue;
+      }
+      if (!tracks.includes(state.profile[field.trackKey])) state.profile[field.trackKey] = tracks[0];
+      select.innerHTML = tracks.map((track) => `<option value="${h(track)}">${h(track)}</option>`).join('');
+      select.value = state.profile[field.trackKey];
     }
   }
   /** 年級或輔系／雙主修改變時：學分上下限若仍是舊的學則預設值，就跟著換成新的學則值 */
@@ -441,19 +491,25 @@
     const p = state.profile;
     const missingDoubleMajor = doubleMajorRuleMissing
       ? `<div class="notice warn"><b>尚未建立該雙主修學系規則資料：</b>${h(unitName(p.doubleMajor))} ${p.entry} 學年度入學目前無可用規則；已選本系規則仍可正常審核與排課。</div>` : '';
+    const missingMinors = ['minor1', 'minor2'].filter((key) => minorRuleMissing[key]).map((key) =>
+      `<div class="notice warn"><b>${key === 'minor1' ? '輔系 1' : '輔系 2'}：</b>該學系 115 學年度未開放輔系或尚未建置規則（${h(unitName(p[key]))}）；不影響本系及其他已載入規則的審核與排課。</div>`).join('');
     if (!rule) {
       el.className = 'notice warn';
       el.innerHTML = `<b>${h(deptName())} ${p.entry} 學年度入學：尚無可核對的畢業規則。</b><br>
         仍可使用全校查課、手動排課、衝堂檢查與匯出；畢業進度只加總學分，不判斷是否符合畢業條件。
-        目前完整驗證的案例：風險管理與保險學系 113–115 學年度入學（112 學年度為部分規則）。${missingDoubleMajor}`;
+        目前完整驗證的案例：風險管理與保險學系 113–115 學年度入學（112 學年度為部分規則）。${missingDoubleMajor}${missingMinors}`;
       return;
     }
     el.className = 'notice' + (rule.coverage === 'partial' ? ' warn' : '');
-    const sources = (rule.sources || [rule]).map((source) => h(source.source.title)).join('、');
-    el.innerHTML = `<b>已套用畢業規則：</b>${sources}
+    const sourceLabels = (rule.sources || [rule]).map((source) => h(
+      source.source && source.source.title || `${source.deptName || source.dept}${source.trackName ? `（${source.trackName}）` : ''}`)).join('、');
+    const sourceLinks = (rule.sources || [rule]).map((source) => {
+      const url = source.source && (source.source.url || source.source.registry);
+      return url ? `<a href="${h(url)}" target="_blank" rel="noopener">${h(url)}</a>` : '';
+    }).filter(Boolean).join('、');
+    el.innerHTML = `<b>已套用畢業規則：</b>${sourceLabels}
       <span class="chip ${rule.coverage === 'full' ? 'ok' : 'warn'}">${rule.coverage === 'full' ? '已核對' : '部分規則'}</span><br>
-      ${h(rule.coverageNote)}<br>來源：${(rule.sources || [rule]).map((source) =>
-        `<a href="${h(source.source.url || source.source.registry)}" target="_blank" rel="noopener">${h(source.source.url || '教務處必修科目表查詢頁')}</a>（擷取 ${h(source.source.retrieved)}）`).join('、')}${missingDoubleMajor}`;
+      ${h(rule.coverageNote || '')}${sourceLinks ? `<br>來源：${sourceLinks}` : ''}${missingDoubleMajor}${missingMinors}`;
   }
   // ---------- 2 修課紀錄 ----------
   function parseUnit(v) {
@@ -551,8 +607,20 @@
       $('#progress-reqs').innerHTML = '';
       return;
     }
-    const mainReqs = audit.reqs.filter((x) => x.req.sourceType !== 'double');
-    const doubleReqs = audit.reqs.filter((x) => x.req.sourceType === 'double');
+    const sourceTypes = (item) => item.req.sourceTypes || [item.req.sourceType || 'main'];
+    const mainReqs = audit.reqs.filter((x) => sourceTypes(x).includes('main'));
+    const doubleReqs = audit.reqs.filter((x) => sourceTypes(x).includes('double'));
+    const minorReqs = {
+      minor1: audit.reqs.filter((x) => sourceTypes(x).includes('minor1')),
+      minor2: audit.reqs.filter((x) => sourceTypes(x).includes('minor2')),
+    };
+    const minorLabel = (key) => {
+      const minor = minorRules[key];
+      return `${key === 'minor1' ? '輔系 1' : '輔系 2'}（${unitName(state.profile[key])}${minor && minor.trackName ? `／${minor.trackName}` : ''}）`;
+    };
+    const kindReqs = (items, kind) => items.filter((x) => x.req.minorKind === kind);
+    const minorCoreReqs = (items) => items.filter((x) => x.req.minorKind === 'required' || x.req.minorKind === 'prerequisite' ||
+      x.req.minorKind === 'group');
     const reqTotals = (items) => items.reduce((sum, x) => ({
       done: sum.done + x.done,
       inProgress: sum.inProgress + x.inProgress,
@@ -586,10 +654,17 @@
       ${mainRule ? reqProgress('本系必修進度', mainReqs) : ''}
       ${doubleMajorRule ? reqProgress(`雙主修（${unitName(state.profile.doubleMajor)}）必修進度`, doubleReqs) : ''}
       ${doubleMajorRuleMissing ? `<div class="notice warn">尚未建立該雙主修學系規則資料：${h(unitName(state.profile.doubleMajor))} ${state.profile.entry} 學年度入學。</div>` : ''}
+      ${['minor1', 'minor2'].map((key) => minorRules[key]
+        ? reqProgress(`${minorLabel(key)}必修、群修與選修進度`, minorReqs[key])
+        : minorRuleMissing[key]
+          ? `<div class="notice warn">${key === 'minor1' ? '輔系 1' : '輔系 2'}：該學系 115 學年度未開放輔系或尚未建置規則。</div>` : '').join('')}
       ${legend}
       ${genedHtml()}
       ${lackGroup('本系未修必修清單', mainReqs)}
       ${doubleMajorRule ? lackGroup(`雙主修（${unitName(state.profile.doubleMajor)}）未修必修清單`, doubleReqs) : ''}
+      ${['minor1', 'minor2'].map((key) => minorRules[key]
+        ? lackGroup(`${minorLabel(key)}未修必修／群修清單`, minorCoreReqs(minorReqs[key]))
+        : '').join('')}
       <div class="lack"><b>目前仍缺</b> <span class="hint">未完成、也不在修課中，共 ${lackNow.length} 科 ${fmtCredits(sumRemain(lackNow))} 學分</span>
         <div class="chips">${lackNow.map((x) => `<span class="chip bad">${h(x.req.name)} ${fmtCredits(x.req.credits - x.done - x.inProgress)}</span>`).join('') || '<span class="chip ok">無</span>'}</div></div>
       ${c.planned > 0 ? `<div class="lack"><b>依本學年規劃修畢後仍缺</b> <span class="hint">共 ${lackAfter.length} 科 ${fmtCredits(sumRemain(lackAfter))} 學分</span>
@@ -597,6 +672,15 @@
         : '<p class="hint">排課後，這裡會顯示「依本學年規劃修畢後仍缺」的項目。</p>'}`;
     $('#progress-reqs').innerHTML = reqList('本系必修', mainReqs) +
       (doubleMajorRule ? reqList(`雙主修（${unitName(state.profile.doubleMajor)}）必修`, doubleReqs) : '') +
+      ['minor1', 'minor2'].map((key) => {
+        if (!minorRules[key]) return '';
+        const label = minorLabel(key);
+        return reqList(`${label}必修`, minorReqs[key].filter((x) => x.req.minorKind === 'required' || x.req.minorKind === 'prerequisite')) +
+          reqList(`${label}群修`, kindReqs(minorReqs[key], 'group')) +
+          reqList(`${label}選修`, kindReqs(minorReqs[key], 'elective'));
+      }).join('') +
+      ['minor1', 'minor2'].filter((key) => minorRuleMissing[key])
+        .map((key) => `<div class="notice warn">${key === 'minor1' ? '輔系 1' : '輔系 2'}：該學系 115 學年度未開放輔系或尚未建置規則。</div>`).join('') +
       (doubleMajorRuleMissing ? `<div class="notice warn">尚未建立該雙主修學系規則資料。</div>` : '') +
       (rule.specialRules.length ? `<details><summary>修課特殊規定</summary><ol>${rule.specialRules.map((s) => `<li>${h(s)}</li>`).join('')}</ol></details>` : '');
   }
@@ -1870,8 +1954,14 @@
     });
     $('#p-entry').addEventListener('change', async (e) => { state.profile.entry = Number(e.target.value); renderTrackSelect(); await loadRule(); renderAll(); });
     document.body.addEventListener('change', async (e) => {
-      if (e.target.id !== 'p-track') return;
-      state.profile.track = e.target.value; await loadRule(); renderAll();
+      if (e.target.id === 'p-track') {
+        state.profile.track = e.target.value; await loadRule(); renderAll();
+        return;
+      }
+      const minorTrack = e.target.id === 'p-minor1-track' ? 'minor1Track' :
+        e.target.id === 'p-minor2-track' ? 'minor2Track' : '';
+      if (!minorTrack) return;
+      state.profile[minorTrack] = e.target.value; await loadRule(); renderAll();
     });
     $('#p-grade').addEventListener('change', (e) => {
       const before = officialLimits();
@@ -1882,7 +1972,7 @@
         const before = officialLimits();
         state.profile[field.key] = e.target.value;
         sanitizeExtraDepts(state.profile);
-        if (field.key === 'doubleMajor') await loadRule();
+        await loadRule();
         updateLimitDefaults(before);
         renderAll();
       });

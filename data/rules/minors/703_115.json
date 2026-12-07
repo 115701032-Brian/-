@@ -1,0 +1,118 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "703",
+  "deptName": "資訊科學學系",
+  "deptShort": "資科",
+  "requiredCredits": 21,
+  "name": "資訊科學學系",
+  "short": "資科",
+  "notes": "共七門課，限修習本校資科系（科目代號前三碼703）所開課程。",
+  "requirements": [
+    {
+      "id": "minor_cs_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 9,
+      "courses": [
+        {
+          "name": "計算機程式設計(一)",
+          "credits": 3
+        },
+        {
+          "name": "資料結構",
+          "credits": 3
+        },
+        {
+          "name": "演算法",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_cs_elec",
+      "name": "輔系選修（4門12學分）",
+      "kind": "elective",
+      "credits": 12,
+      "minCourses": 4,
+      "courses": [
+        {
+          "name": "物件導向程式設計",
+          "credits": 3
+        },
+        {
+          "name": "作業系統",
+          "credits": 3
+        },
+        {
+          "name": "程式語言",
+          "credits": 3
+        },
+        {
+          "name": "數位系統導論",
+          "credits": 3
+        },
+        {
+          "name": "計算機結構與組織",
+          "credits": 3
+        },
+        {
+          "name": "資料庫系統",
+          "credits": 3
+        },
+        {
+          "name": "人機互動",
+          "credits": 3
+        },
+        {
+          "name": "人工智慧概論",
+          "credits": 3
+        },
+        {
+          "name": "軟體工程概論",
+          "credits": 3
+        },
+        {
+          "name": "計算機網路",
+          "credits": 3
+        },
+        {
+          "name": "資訊安全",
+          "credits": 3
+        },
+        {
+          "name": "自然語言處理",
+          "credits": 3
+        },
+        {
+          "name": "深度學習:基礎及應用",
+          "credits": 3
+        },
+        {
+          "name": "資料科學",
+          "credits": 3
+        },
+        {
+          "name": "等候理論",
+          "credits": 3
+        },
+        {
+          "name": "分散式系統",
+          "credits": 3
+        },
+        {
+          "name": "電腦圖學",
+          "credits": 3
+        },
+        {
+          "name": "電腦視覺",
+          "credits": 3
+        },
+        {
+          "name": "網路搜索與探勘",
+          "credits": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "ZU1",
+  "deptName": "創新國際學院學士班",
+  "deptShort": "創國",
+  "requiredCredits": 33,
+  "name": "創新國際學院學士班",
+  "short": "創國",
+  "requirements": [
+    {
+      "id": "minor_ici_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 18,
+      "courses": [
+        {
+          "name": "經濟學",
+          "credits": 6
+        },
+        {
+          "name": "統計學(一)",
+          "credits": 3
+        },
+        {
+          "name": "統計學(二)",
+          "credits": 3
+        },
+        {
+          "name": "全球研究導論",
+          "credits": 3
+        },
+        {
+          "name": "程式設計",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_ici_groupA",
+      "name": "輔系群修A",
+      "kind": "group",
+      "credits": 9,
+      "courses": [
+        {
+          "name": "人類學",
+          "credits": 3
+        },
+        {
+          "name": "社會學",
+          "credits": 3
+        },
+        {
+          "name": "國際公法",
+          "credits": 3
+        },
+        {
+          "name": "政治學",
+          "credits": 3
+        },
+        {
+          "name": "AI 導論",
+          "credits": 3
+        },
+        {
+          "name": "科技與當代社會",
+          "credits": 3
+        },
+        {
+          "name": "人文地理",
+          "credits": 3
+        },
+        {
+          "name": "資料科學",
+          "credits": 3
+        },
+        {
+          "name": "行政學",
+          "credits": 3
+        },
+        {
+          "name": "設計思維",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_ici_groupB",
+      "name": "輔系群修B（三軌課程）",
+      "kind": "group",
+      "credits": 6,
+      "names": [
+        "三軌課程"
+      ]
+    }
+  ]
+}

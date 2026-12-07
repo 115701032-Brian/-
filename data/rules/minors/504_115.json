@@ -1,0 +1,110 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "504",
+  "deptName": "斯拉夫語文學系",
+  "deptShort": "斯語",
+  "requiredCredits": 24,
+  "name": "斯拉夫語文學系",
+  "short": "斯語",
+  "notes": "俄語(二)有擋修規定。",
+  "requirements": [
+    {
+      "id": "minor_slav_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 15,
+      "courses": [
+        {
+          "name": "俄語(一)",
+          "credits": 6,
+          "alt": [
+            "大學外文(一):俄語",
+            "大學外文(二):俄語",
+            "初級俄語"
+          ]
+        },
+        {
+          "name": "俄語(二)",
+          "credits": 6,
+          "prereq": [
+            "俄語(一)"
+          ],
+          "alt": [
+            "中級俄語"
+          ]
+        },
+        {
+          "name": "俄國史",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_slav_elec",
+      "name": "輔系選修",
+      "kind": "elective",
+      "credits": 9,
+      "courses": [
+        {
+          "name": "俄國文學史",
+          "credits": 3
+        },
+        {
+          "name": "初級俄語閱讀訓練(一)",
+          "credits": 2
+        },
+        {
+          "name": "初級俄語閱讀訓練(二)",
+          "credits": 2
+        },
+        {
+          "name": "中級俄語閱讀訓練(一)",
+          "credits": 2
+        },
+        {
+          "name": "中級俄語閱讀訓練(二)",
+          "credits": 2
+        },
+        {
+          "name": "初級俄語視聽訓練(一)",
+          "credits": 2
+        },
+        {
+          "name": "初級俄語視聽訓練(二)",
+          "credits": 2
+        },
+        {
+          "name": "中級俄語視聽訓練(一)",
+          "credits": 2
+        },
+        {
+          "name": "中級俄語視聽訓練(二)",
+          "credits": 2
+        },
+        {
+          "name": "初級俄語口說訓練(一)",
+          "credits": 2,
+          "alt": [
+            "初級俄語會話"
+          ]
+        },
+        {
+          "name": "初級俄語口說訓練(二)",
+          "credits": 2
+        },
+        {
+          "name": "中級俄語口說訓練(一)",
+          "credits": 2,
+          "alt": [
+            "中級俄語會話"
+          ]
+        },
+        {
+          "name": "中級俄語口說訓練(二)",
+          "credits": 2
+        }
+      ]
+    }
+  ]
+}

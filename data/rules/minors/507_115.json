@@ -1,0 +1,81 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "507",
+  "deptName": "韓國語文學系",
+  "deptShort": "韓文",
+  "requiredCredits": 26,
+  "name": "韓國語文學系",
+  "short": "韓文",
+  "notes": "階梯式課程受擋修之限制；全學年科目未選修上學期不得跳修下學期；應修習專為擴大輔系生另行開課之必、選修課程。",
+  "requirements": [
+    {
+      "id": "minor_kor_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 16,
+      "courses": [
+        {
+          "name": "初級韓國語",
+          "credits": 6,
+          "fullYear": true
+        },
+        {
+          "name": "中級韓國語",
+          "credits": 6,
+          "fullYear": true,
+          "prereq": [
+            "初級韓國語"
+          ]
+        },
+        {
+          "name": "韓語語法(1)",
+          "credits": 2,
+          "prereq": [
+            "初級韓國語"
+          ]
+        },
+        {
+          "name": "韓語語法(2)",
+          "credits": 2,
+          "prereq": [
+            "韓語語法(1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_kor_elec",
+      "name": "輔系選修（上列選修或韓文系所開選修共10學分）",
+      "kind": "elective",
+      "credits": 10,
+      "courses": [
+        {
+          "name": "高級韓國語",
+          "credits": 6,
+          "prereq": [
+            "初級韓國語",
+            "中級韓國語"
+          ]
+        },
+        {
+          "name": "韓語口說訓練(一)",
+          "credits": 6,
+          "prereq": [
+            "初級韓國語"
+          ]
+        },
+        {
+          "name": "韓國文化理解(一)",
+          "credits": 2,
+          "term": 1
+        },
+        {
+          "name": "韓國文化理解(二)",
+          "credits": 2,
+          "term": 2
+        }
+      ]
+    }
+  ]
+}

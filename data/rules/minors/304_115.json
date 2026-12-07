@@ -1,0 +1,68 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "304",
+  "deptName": "統計學系",
+  "deptShort": "統計",
+  "requiredCredits": 27,
+  "name": "統計學系",
+  "short": "統計",
+  "notes": "機率論、數理統計學(一)、數理統計學(二)均應先修微積分（不設及格擋修），且應先修習本系所開之機率論。",
+  "requirements": [
+    {
+      "id": "minor_stat_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 27,
+      "courses": [
+        {
+          "name": "統計學(一)",
+          "credits": 3
+        },
+        {
+          "name": "統計學(二)",
+          "credits": 3
+        },
+        {
+          "name": "微積分甲",
+          "credits": 6,
+          "alt": [
+            "微積分"
+          ]
+        },
+        {
+          "name": "線性代數",
+          "credits": 3
+        },
+        {
+          "name": "機率論",
+          "credits": 3,
+          "prereq": [
+            "微積分甲",
+            "微積分"
+          ]
+        },
+        {
+          "name": "數理統計學(一)",
+          "credits": 3,
+          "prereq": [
+            "機率論",
+            "微積分甲"
+          ]
+        },
+        {
+          "name": "數理統計學(二)",
+          "credits": 3,
+          "prereq": [
+            "機率論",
+            "微積分甲"
+          ]
+        },
+        {
+          "name": "迴歸分析(一)",
+          "credits": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "101",
+  "deptName": "中國文學系",
+  "deptShort": "中文",
+  "requiredCredits": 36,
+  "name": "中國文學系",
+  "short": "中文",
+  "notes": "群修課程共分三類，學生應修習至少兩類，每類至少修習一科。",
+  "requirements": [
+    {
+      "id": "minor_chi_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 18,
+      "courses": [
+        {
+          "name": "詩選",
+          "credits": 3,
+          "alt": [
+            "詩選及習作"
+          ]
+        },
+        {
+          "name": "中國文學史",
+          "credits": 6
+        },
+        {
+          "name": "中國思想史",
+          "credits": 6,
+          "alt": [
+            "中國哲學史"
+          ]
+        },
+        {
+          "name": "文字學",
+          "credits": 3,
+          "alt": [
+            "聲韻學"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_chi_group",
+      "name": "輔系群修（三類至少選兩類、每類至少一科）",
+      "kind": "group",
+      "credits": 18,
+      "minGroups": 2,
+      "minPerGroup": 1,
+      "groups": {
+        "現代文學類": [
+          {
+            "name": "中國現代文學史",
+            "credits": 3
+          },
+          {
+            "name": "中國現代詩選讀",
+            "credits": 3
+          },
+          {
+            "name": "中國現代散文選讀",
+            "credits": 3,
+            "alt": [
+              "臺灣文學選讀"
+            ]
+          },
+          {
+            "name": "中國現代小說選讀",
+            "credits": 3,
+            "alt": [
+              "大陸當代小說選讀"
+            ]
+          },
+          {
+            "name": "中國現代戲劇選讀",
+            "credits": 3,
+            "alt": [
+              "戲劇與製作"
+            ]
+          },
+          {
+            "name": "修辭學",
+            "credits": 3,
+            "alt": [
+              "文法學"
+            ]
+          },
+          {
+            "name": "語言學概論",
+            "credits": 3
+          }
+        ],
+        "古典文學類": [
+          {
+            "name": "文學概論",
+            "credits": 3
+          },
+          {
+            "name": "古典戲曲選讀",
+            "credits": 3,
+            "alt": [
+              "中國戲曲發展史"
+            ]
+          },
+          {
+            "name": "古典小說選讀",
+            "credits": 3,
+            "alt": [
+              "紅樓夢",
+              "話本小說選讀"
+            ]
+          },
+          {
+            "name": "詩經",
+            "credits": 3,
+            "alt": [
+              "左傳",
+              "楚辭"
+            ]
+          },
+          {
+            "name": "歷代文選及習作",
+            "credits": 3,
+            "alt": [
+              "唐宋文選及習作"
+            ]
+          }
+        ],
+        "思想義理類": [
+          {
+            "name": "論語",
+            "credits": 3
+          },
+          {
+            "name": "孟子",
+            "credits": 3
+          },
+          {
+            "name": "易經(周易)",
+            "credits": 3,
+            "alt": [
+              "禮記",
+              "學庸"
+            ]
+          },
+          {
+            "name": "老子",
+            "credits": 3
+          },
+          {
+            "name": "莊子",
+            "credits": 3
+          },
+          {
+            "name": "國學導讀",
+            "credits": 3
+          }
+        ]
+      }
+    }
+  ]
+}

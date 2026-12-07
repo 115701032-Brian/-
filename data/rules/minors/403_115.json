@@ -1,0 +1,70 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "403",
+  "deptName": "廣播電視學系",
+  "deptShort": "廣電",
+  "requiredCredits": 24,
+  "name": "廣播電視學系",
+  "short": "廣電",
+  "notes": "輔系生不適用灌檔。",
+  "requirements": [
+    {
+      "id": "minor_rtv_req",
+      "name": "傳播學院不分系必修（不適用灌檔）",
+      "kind": "required",
+      "credits": 6,
+      "noPriority": true,
+      "courses": [
+        {
+          "name": "傳播概論",
+          "credits": 3
+        },
+        {
+          "name": "基礎影音製作",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_rtv_group",
+      "name": "不分系群修（6選2）",
+      "kind": "group",
+      "credits": 6,
+      "minCourses": 2,
+      "courses": [
+        {
+          "name": "新傳播科技",
+          "credits": 3
+        },
+        {
+          "name": "傳播法規與倫理",
+          "credits": 3
+        },
+        {
+          "name": "影像概論",
+          "credits": 3
+        },
+        {
+          "name": "跨媒體識讀",
+          "credits": 3
+        },
+        {
+          "name": "媒體集團跨國比較",
+          "credits": 3
+        },
+        {
+          "name": "基礎創意寫作",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_rtv_elec",
+      "name": "廣電系三、四年級專業必、群、選修課（選4科，排除通識）",
+      "kind": "elective",
+      "credits": 12,
+      "minCourses": 4
+    }
+  ]
+}

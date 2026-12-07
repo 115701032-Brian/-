@@ -1,0 +1,137 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "208",
+  "deptName": "經濟學系",
+  "deptShort": "經濟",
+  "requiredCredits": 36,
+  "name": "經濟學系",
+  "short": "經濟",
+  "notes": "全學年群修課程僅修畢上學期或下學期及格即採計為本系群修學分。",
+  "requirements": [
+    {
+      "id": "minor_econ_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 30,
+      "courses": [
+        {
+          "name": "經濟學",
+          "credits": 6
+        },
+        {
+          "name": "微積分",
+          "credits": 6
+        },
+        {
+          "name": "個體經濟學",
+          "credits": 6,
+          "prereq": [
+            "經濟學"
+          ]
+        },
+        {
+          "name": "統計學(一)",
+          "credits": 3
+        },
+        {
+          "name": "統計學(二)",
+          "credits": 3
+        },
+        {
+          "name": "總體經濟學",
+          "credits": 6,
+          "prereq": [
+            "經濟學"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_econ_group",
+      "name": "輔系群修（至少修習6學分以上）",
+      "kind": "group",
+      "credits": 6,
+      "courses": [
+        {
+          "name": "貨幣銀行學",
+          "credits": 6,
+          "prereq": [
+            "經濟學"
+          ]
+        },
+        {
+          "name": "經濟數學(一)",
+          "credits": 3,
+          "prereq": [
+            "微積分"
+          ]
+        },
+        {
+          "name": "經濟思想史",
+          "credits": 3,
+          "prereq": [
+            "經濟學"
+          ]
+        },
+        {
+          "name": "計量經濟學(一)",
+          "credits": 3,
+          "prereq": [
+            "統計學(一)",
+            "統計學(二)"
+          ]
+        },
+        {
+          "name": "計量經濟學(二)",
+          "credits": 3,
+          "prereq": [
+            "計量經濟學(一)"
+          ]
+        },
+        {
+          "name": "國際貿易",
+          "credits": 3,
+          "prereq": [
+            "經濟學"
+          ]
+        },
+        {
+          "name": "國際金融",
+          "credits": 3,
+          "prereq": [
+            "經濟學"
+          ]
+        },
+        {
+          "name": "產業經濟學(一)",
+          "credits": 3,
+          "prereq": [
+            "經濟學"
+          ]
+        },
+        {
+          "name": "產業經濟學(二)",
+          "credits": 3,
+          "prereq": [
+            "經濟學"
+          ]
+        },
+        {
+          "name": "勞動經濟學",
+          "credits": 3,
+          "prereq": [
+            "經濟學"
+          ]
+        },
+        {
+          "name": "環境經濟學",
+          "credits": 3,
+          "prereq": [
+            "經濟學"
+          ]
+        }
+      ]
+    }
+  ]
+}

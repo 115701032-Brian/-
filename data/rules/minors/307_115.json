@@ -1,0 +1,131 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "307",
+  "deptName": "財務管理學系",
+  "deptShort": "財管",
+  "requiredCredits": 21,
+  "name": "財務管理學系",
+  "short": "財管",
+  "notes": "群修課程需修讀財管系開課，不得至外系修讀。",
+  "requirements": [
+    {
+      "id": "minor_fm_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 6,
+      "courses": [
+        {
+          "name": "財務管理",
+          "credits": 3,
+          "prereq": [
+            "經濟學",
+            "初級會計學(一)",
+            "初級會計學(二)"
+          ]
+        },
+        {
+          "name": "投資學",
+          "credits": 3,
+          "prereq": [
+            "經濟學",
+            "初級會計學(一)",
+            "初級會計學(二)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor_fm_group",
+      "name": "輔系群修（12選5）",
+      "kind": "group",
+      "credits": 15,
+      "minCourses": 5,
+      "courses": [
+        {
+          "name": "進階財務管理",
+          "credits": 3,
+          "prereq": [
+            "財務管理",
+            "投資學"
+          ]
+        },
+        {
+          "name": "衍生性金融商品",
+          "credits": 3,
+          "prereq": [
+            "統計學(一)",
+            "統計學(二)"
+          ]
+        },
+        {
+          "name": "國際財務管理",
+          "credits": 3,
+          "prereq": [
+            "財務管理"
+          ]
+        },
+        {
+          "name": "債券市場",
+          "credits": 3,
+          "prereq": [
+            "微積分",
+            "經濟學"
+          ]
+        },
+        {
+          "name": "企業評價",
+          "credits": 3,
+          "prereq": [
+            "財務管理"
+          ]
+        },
+        {
+          "name": "證券分析",
+          "credits": 3,
+          "prereq": [
+            "投資學"
+          ]
+        },
+        {
+          "name": "投資組合管理",
+          "credits": 3,
+          "prereq": [
+            "投資學"
+          ]
+        },
+        {
+          "name": "財務管理個案",
+          "credits": 3,
+          "prereq": [
+            "進階財務管理"
+          ]
+        },
+        {
+          "name": "不動產投資",
+          "credits": 3
+        },
+        {
+          "name": "財務報表分析",
+          "credits": 3,
+          "prereq": [
+            "中級會計學(一)",
+            "中級會計學(二)"
+          ]
+        },
+        {
+          "name": "不動產財務",
+          "credits": 3
+        },
+        {
+          "name": "資產配置",
+          "credits": 3,
+          "prereq": [
+            "財務管理",
+            "投資學"
+          ]
+        }
+      ]
+    }
+  ]
+}

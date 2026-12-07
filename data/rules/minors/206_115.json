@@ -1,0 +1,106 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "206",
+  "deptName": "公共行政學系",
+  "deptShort": "公行",
+  "requiredCredits": 20,
+  "name": "公共行政學系",
+  "short": "公行",
+  "notes": "行政學為基礎科目，請列為最優先修習。",
+  "requirements": [
+    {
+      "id": "minor_pa_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 10,
+      "courses": [
+        {
+          "name": "行政學",
+          "credits": 4,
+          "priority": true
+        },
+        {
+          "name": "公共政策",
+          "credits": 2
+        },
+        {
+          "name": "行政法",
+          "credits": 4
+        }
+      ]
+    },
+    {
+      "id": "minor_pa_elec",
+      "name": "輔系選修",
+      "kind": "elective",
+      "credits": 10,
+      "courses": [
+        {
+          "name": "公共政策新興議題",
+          "credits": 1
+        },
+        {
+          "name": "行政統計學",
+          "credits": 3
+        },
+        {
+          "name": "公共行政新興議題",
+          "credits": 1
+        },
+        {
+          "name": "科技與政府",
+          "credits": 3
+        },
+        {
+          "name": "中華民國憲法",
+          "credits": 2
+        },
+        {
+          "name": "比較行政",
+          "credits": 2
+        },
+        {
+          "name": "研究設計與方法",
+          "credits": 3
+        },
+        {
+          "name": "政府預算與財政",
+          "credits": 3
+        },
+        {
+          "name": "政策分析",
+          "credits": 2
+        },
+        {
+          "name": "公共人力資源管理",
+          "credits": 3
+        },
+        {
+          "name": "全球公共事務治理",
+          "credits": 3
+        },
+        {
+          "name": "公共價值與公務倫理",
+          "credits": 2
+        },
+        {
+          "name": "公民社會組織與創新",
+          "credits": 3
+        },
+        {
+          "name": "地方治理",
+          "credits": 2
+        },
+        {
+          "name": "組織理論與管理",
+          "credits": 3
+        },
+        {
+          "name": "人工智慧與公共治理",
+          "credits": 2
+        }
+      ]
+    }
+  ]
+}

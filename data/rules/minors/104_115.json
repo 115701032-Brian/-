@@ -1,0 +1,35 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "104",
+  "deptName": "哲學系",
+  "deptShort": "哲學",
+  "requiredCredits": 24,
+  "name": "哲學系",
+  "short": "哲學",
+  "notes": "整合開課科目及通識課程不予列入輔系學分計算；全學年課程必須修滿始採計學分。",
+  "requirements": [
+    {
+      "id": "minor_phil_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 6,
+      "courses": [
+        {
+          "name": "哲學概論",
+          "credits": 3
+        },
+        {
+          "name": "邏輯",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "minor_phil_elec",
+      "name": "本系所開之專業課程自由選修",
+      "kind": "elective",
+      "credits": 18
+    }
+  ]
+}

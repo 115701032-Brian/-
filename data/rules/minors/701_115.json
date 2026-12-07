@@ -1,0 +1,81 @@
+{
+  "entry": 115,
+  "programType": "minor",
+  "dept": "701",
+  "deptName": "應用數學系",
+  "deptShort": "應數",
+  "requiredCredits": 28,
+  "name": "應用數學系",
+  "short": "應數",
+  "notes": "必修科目與選修科目至少需修滿28學分，其中至少16學分需在應數系修習。",
+  "requirements": [
+    {
+      "id": "minor_math_req",
+      "name": "輔系必修",
+      "kind": "required",
+      "credits": 14,
+      "courses": [
+        {
+          "name": "微積分",
+          "credits": 8
+        },
+        {
+          "name": "線性代數",
+          "credits": 6
+        }
+      ]
+    },
+    {
+      "id": "minor_math_elec",
+      "name": "輔系選修",
+      "kind": "elective",
+      "credits": 14,
+      "courses": [
+        {
+          "name": "離散數學",
+          "credits": 3
+        },
+        {
+          "name": "計算機程式",
+          "credits": 3
+        },
+        {
+          "name": "數學導論",
+          "credits": 2
+        },
+        {
+          "name": "高等微積分",
+          "credits": 8
+        },
+        {
+          "name": "機率論",
+          "credits": 3
+        },
+        {
+          "name": "統計學",
+          "credits": 3
+        },
+        {
+          "name": "微分方程",
+          "credits": 3
+        },
+        {
+          "name": "代數學",
+          "credits": 3
+        },
+        {
+          "name": "數值分析",
+          "credits": 3
+        },
+        {
+          "name": "作業研究",
+          "credits": 3
+        },
+        {
+          "name": "複變函數論",
+          "credits": 3
+        }
+      ]
+    }
+  ]
+}

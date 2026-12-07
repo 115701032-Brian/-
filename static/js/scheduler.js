@@ -6,6 +6,16 @@
   const { STATUS, normName, slotsOf } = U;
   const GRADE_CH = '一二三四五六';
 
+  function matchesSearchFilters(sec, filters = {}) {
+    const { language = '', day = '', period = '' } = filters;
+    if (language && sec.lang !== language) return false;
+    const slots = sec.slots || [];
+    if (day && period) return slots.includes(day + period);
+    if (day && !slots.some((slot) => slot.startsWith(day))) return false;
+    if (period && !slots.some((slot) => slot.slice(1) === period)) return false;
+    return true;
+  }
+
   // ---------- 資料目錄 ----------
 
   function noteTaFacts(note) {
@@ -1172,7 +1182,7 @@
     return sec ? { sem: refSem, id: sec.id, time: sec.time, unit: sec.unit, target: sec.target, teacher: sec.teacher } : { sem: refSem, none: true };
   }
 
-  const Scheduler = { indexSemester, deriveShortNames, effectiveSlots, companionOf, eligibility, termConditions,
+  const Scheduler = { indexSemester, deriveShortNames, effectiveSlots, matchesSearchFilters, companionOf, eligibility, termConditions,
     recordProgress, prereqCheck, analyze, autoSchedule, isDeptUnit, isFullYearPart1, partnerOf, sequelOf, transferOf, transferReason,
     recordSection, notePrereqIssues, autoScheduleOptions, planSignature, planStats };
   root.Scheduler = Scheduler;

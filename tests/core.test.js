@@ -40,6 +40,18 @@ const ctxFor = (y, plan, conditions = {}, extra = {}) => ({ catalog, plan, semCo
   rule, records, conditions, settings: { ...settings, ...extra } });
 
 test('簡稱推導：308 → 風管', () => assert.strictEqual(catalog.shortNames['308'], '風管'));
+test('課程查詢篩選：語言、星期與節次採 AND，且不限條件不影響結果', () => {
+  const section = { lang: '英文', slots: ['一D', '一5', '二3'] };
+  assert.ok(S.matchesSearchFilters(section, {}));
+  assert.ok(S.matchesSearchFilters(section, { language: '英文' }));
+  assert.ok(S.matchesSearchFilters(section, { day: '一' }));
+  assert.ok(S.matchesSearchFilters(section, { period: '3' }));
+  assert.ok(S.matchesSearchFilters(section, { language: '英文', day: '一', period: '5' }));
+  assert.ok(!S.matchesSearchFilters(section, { language: '中文' }));
+  assert.ok(!S.matchesSearchFilters(section, { day: '三' }));
+  assert.ok(!S.matchesSearchFilters(section, { day: '二', period: '5' }));
+  assert.ok(!S.matchesSearchFilters(section, { day: '一', period: '3' }));
+});
 test('應用數學系 113–115 入學規則包含基礎必修且不設擋修', () => {
   assert.deepStrictEqual(mathRule.entryYears, [113, 114, 115]);
   const indexEntry = read('rules/index.json').rules.find((r) => r.dept === '701' && r.entryYears.includes(113));

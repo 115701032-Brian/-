@@ -1337,6 +1337,18 @@
     $('#q-unit').innerHTML = '<option value="">全部開課單位</option>' + [...used].sort().map((c) => `<option value="${c}">${c} ${h(unitName(c))}</option>`).join('');
   }
 
+  function fillSearchFilters() {
+    const sections = Object.values(D.catalog.sems).flatMap((sd) => sd.sections);
+    const languages = [...new Set(sections.map((s) => s.lang).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+    const periods = new Set(sections.flatMap((s) => s.slots || []).map((slot) => slot.slice(1)));
+    $('#q-language').innerHTML = '<option value="">全部授課語言</option>' +
+      languages.map((language) => `<option value="${h(language)}">${h(language)}</option>`).join('');
+    $('#q-day').innerHTML = '<option value="">不限星期</option>' +
+      DAYS.map((day) => `<option value="${day}">星期${day}</option>`).join('');
+    $('#q-period').innerHTML = '<option value="">不限節次</option>' +
+      PERIODS.filter((period) => periods.has(period)).map((period) => `<option value="${period}">${period}</option>`).join('');
+  }
+
   function doSearch() {
     const [mode, termStr, sem] = $('#q-sem').value.split(':');
     const term = Number(termStr);
@@ -1345,11 +1357,17 @@
     const q = $('#q-text').value.trim().toLowerCase();
     const unit = $('#q-unit').value;
     const kind = $('#q-kind').value;
+    const searchFilters = {
+      language: $('#q-language').value,
+      day: $('#q-day').value,
+      period: $('#q-period').value,
+    };
     const onlyOk = $('#q-eligible').checked;
     const prof = profileCtx();
     let rows = sd.sections.filter((s) => {
       if (q && !(s.name.toLowerCase().includes(q) || s.id.includes(q) || s.teacher.includes(q))) return false;
       if (unit && s.unit !== unit && !(s.alsoUnits || []).includes(unit)) return false;
+      if (!S.matchesSearchFilters(s, searchFilters)) return false;
       if (kind === '通識' && !s.unit.startsWith('2S')) return false;
       if (kind === '體育' && !s.unit.startsWith('6S')) return false;
       if (['必修', '選修', '群修'].includes(kind) && s.kind !== kind) return false;
@@ -1784,6 +1802,7 @@
     }
     fillProfileSelects();
     fillUnits();
+    fillSearchFilters();
     renderSchoolRules();
     bindEvents();
     bindQuickstart();

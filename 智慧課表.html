@@ -170,10 +170,27 @@
       <input id="q-text" placeholder="課名、課號、教師">
       <select id="q-sem"></select>
       <details class="search-time-filters">
-        <summary>時間篩選（可複選）</summary>
-        <div class="search-time-options">
-          <fieldset><legend>星期</legend><div id="q-days"></div></fieldset>
-          <fieldset><legend>節次</legend><div id="q-periods"></div></fieldset>
+        <summary>時間篩選 <span id="q-time-summary" class="search-time-summary">不限</span></summary>
+        <div class="search-time-picker">
+          <div class="search-time-toolbar">
+            <div class="search-time-switches">
+              <label class="search-time-switch">
+                <input id="q-show-weekends" type="checkbox">
+                <span class="search-time-switch-track" aria-hidden="true"></span>
+                <span>顯示週末</span>
+              </label>
+              <label class="search-time-switch">
+                <input id="q-show-extended" type="checkbox">
+                <span class="search-time-switch-track" aria-hidden="true"></span>
+                <span>顯示更多時間</span>
+              </label>
+            </div>
+            <button id="q-clear-times" class="btn small" type="button">清除時間選取</button>
+          </div>
+          <p id="q-time-hint" class="hint search-time-hint" aria-live="polite">未選取時段，不限制上課時間。</p>
+          <div class="search-time-grid-wrap">
+            <table id="q-time-grid" class="search-time-grid" aria-label="課程時間篩選網格"></table>
+          </div>
         </div>
       </details>
       <select id="q-kind">

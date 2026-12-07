@@ -66,6 +66,14 @@ test('課程查詢篩選：多選星期與節次以任一符合時段命中', ()
   assert.ok(S.matchesSearchFilters(section, { days: ['五'], periods: ['7'] }, ['五7', '五8']));
   assert.ok(!S.matchesSearchFilters(section, { days: ['五'], periods: ['7'] }));
 });
+test('課程查詢網格：精確比對多個不連續時段，且納入實習有效節次', () => {
+  const section = { slots: ['一2', '二4', '三5'] };
+  assert.ok(S.matchesSearchFilters(section, { slots: ['一2', '二4'] }));
+  assert.ok(!S.matchesSearchFilters(section, { slots: ['一4'] }));
+  assert.ok(S.matchesSearchFilters(section, { slots: [] }));
+  assert.ok(S.matchesSearchFilters(section, { slots: ['五7'] }, ['一1', '五7', '五8']));
+  assert.ok(!S.matchesSearchFilters(section, { slots: ['五7'] }, ['一1', '五8']));
+});
 test('通識開課單位名稱歸入課程類型，非通識單位維持原類型', () => {
   const section = { unit: '2S5', kind: '選修' };
   assert.strictEqual(N.genedUnitCategory(section, catalog.units), '自然科學類通識');

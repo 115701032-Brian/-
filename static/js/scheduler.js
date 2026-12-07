@@ -7,6 +7,8 @@
   const GRADE_CH = '一二三四五六';
 
   function matchesSearchFilters(sec, filters = {}, effective = sec.slots || []) {
+    const slots = Array.isArray(filters.slots) ? filters.slots : [];
+    if (slots.length) return effective.some((slot) => slots.includes(slot));
     const days = Array.isArray(filters.days) ? filters.days : filters.day ? [filters.day] : [];
     const periods = Array.isArray(filters.periods) ? filters.periods : filters.period ? [filters.period] : [];
     if (days.length && periods.length) {

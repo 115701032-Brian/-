@@ -7,6 +7,9 @@
   const SAMPLE_CSV = '/data/samples/風管113入學_大一修課紀錄_模擬.csv';
   const PAGE_SIZE = 30;
   const TERM_NAME = { 1: '上學期', 2: '下學期' };
+  const SEARCH_WEEKDAYS = DAYS.slice(0, 5);
+  const SEARCH_WEEKENDS = DAYS.slice(5);
+  const SEARCH_EXTENDED_PERIODS = new Set(['A', 'B', 'E', 'F', 'G']);
   const STATUS_LABEL = { done: ['已完成', 'ok'], inProgress: ['修課中', 'warn'], planned: ['已規劃', 'info'],
     pending: ['規劃（待公告）', 'pending'], partial: ['部分完成', 'warn'], missing: ['仍缺', 'bad'] };
 
@@ -17,6 +20,8 @@
   let audit = null;
   let aiBusy = false;
   let searchPage = 1;
+  const searchTimeSlots = new Set();
+  let searchTimeDrag = null;
 
   function defaultState() {
     return {
@@ -1354,16 +1359,111 @@
   }
   function fillSearchFilters() {
     const sections = Object.values(D.catalog.sems).flatMap((sd) => sd.sections);
-    $('#q-days').innerHTML = DAYS.map((day) =>
-      `<label><input type="checkbox" name="q-day" value="${day}">${day}</label>`).join('');
-    $('#q-periods').innerHTML = PERIODS.map((period) =>
-      `<label><input type="checkbox" name="q-period" value="${period}">${period}</label>`).join('');
+    renderSearchTimeGrid();
     const kindSelect = $('#q-kind');
     const existingKinds = new Set([...kindSelect.options].map((option) => option.value));
     const genedKinds = [...new Set(sections.map((s) => N.genedUnitCategory(s, D.units)).filter(Boolean))]
       .filter((kind) => !existingKinds.has(kind))
       .sort((a, b) => a.localeCompare(b, 'zh-Hant'));
     kindSelect.insertAdjacentHTML('beforeend', genedKinds.map((kind) => `<option value="${h(kind)}">${h(kind)}</option>`).join(''));
+  }
+
+  function searchVisibleDays() {
+    return $('#q-show-weekends').checked ? SEARCH_WEEKDAYS.concat(SEARCH_WEEKENDS) : SEARCH_WEEKDAYS;
+  }
+  function searchVisiblePeriods() {
+    return PERIODS.filter((period) => $('#q-show-extended').checked || !SEARCH_EXTENDED_PERIODS.has(period));
+  }
+  function renderSearchTimeGrid() {
+    const grid = $('#q-time-grid');
+    const days = searchVisibleDays();
+    const periods = searchVisiblePeriods();
+    const dayLabels = { 一: 'Mon', 二: 'Tue', 三: 'Wed', 四: 'Thu', 五: 'Fri', 六: 'Sat', 日: 'Sun' };
+    grid.innerHTML = `<thead><tr><th scope="col" class="search-time-axis">節次</th>${days.map((day) =>
+      `<th scope="col"><span>${dayLabels[day]}</span><small>週${day}</small></th>`).join('')}</tr></thead><tbody>` +
+      periods.map((period) => `<tr><th scope="row" class="search-time-axis">${period}</th>${days.map((day) => {
+        const selected = searchTimeSlots.has(day + period);
+        return `<td><button type="button" class="search-time-cell${selected ? ' selected' : ''}" data-day="${day}" data-period="${period}"
+          aria-label="星期${day}第 ${period} 節" aria-pressed="${selected}"></button></td>`;
+      }).join('')}</tr>`).join('') + '</tbody>';
+    updateSearchTimeSummary();
+  }
+  function updateSearchTimeSummary() {
+    const selected = [...searchTimeSlots];
+    $('#q-time-summary').textContent = selected.length ? `已選 ${selected.length} 格` : '不限';
+    const visibleDays = new Set(searchVisibleDays());
+    const visiblePeriods = new Set(searchVisiblePeriods());
+    const hidden = selected.filter((slot) => !visibleDays.has(slot[0]) || !visiblePeriods.has(slot.slice(1)));
+    $('#q-time-hint').textContent = !selected.length
+      ? '未選取時段，不限制上課時間。'
+      : `${selected.length} 格已選取；符合任一格即納入結果。${hidden.length ? `另有 ${hidden.length} 格目前隱藏，仍會納入篩選。` : ''}`;
+  }
+  function searchTimeCell(target, grid) {
+    if (!(target instanceof Element)) return null;
+    const cell = target.closest('.search-time-cell');
+    return cell && grid.contains(cell) ? cell : null;
+  }
+  function applySearchTimeDrag(endCell) {
+    const days = searchVisibleDays();
+    const periods = searchVisiblePeriods();
+    const endDay = days.indexOf(endCell.dataset.day);
+    const endPeriod = periods.indexOf(endCell.dataset.period);
+    const dayStart = days.indexOf(searchTimeDrag.day);
+    const periodStart = periods.indexOf(searchTimeDrag.period);
+    if (endDay < 0 || endPeriod < 0 || dayStart < 0 || periodStart < 0) return;
+    searchTimeSlots.clear();
+    for (const slot of searchTimeDrag.originalSlots) searchTimeSlots.add(slot);
+    for (let d = Math.min(dayStart, endDay); d <= Math.max(dayStart, endDay); d++) {
+      for (let p = Math.min(periodStart, endPeriod); p <= Math.max(periodStart, endPeriod); p++) {
+        const slot = days[d] + periods[p];
+        if (searchTimeDrag.selected) searchTimeSlots.add(slot);
+        else searchTimeSlots.delete(slot);
+      }
+    }
+    for (const cell of $('#q-time-grid').querySelectorAll('.search-time-cell')) {
+      const selected = searchTimeSlots.has(cell.dataset.day + cell.dataset.period);
+      cell.classList.toggle('selected', selected);
+      cell.setAttribute('aria-pressed', String(selected));
+    }
+    updateSearchTimeSummary();
+  }
+  function bindSearchTimeGrid() {
+    const grid = $('#q-time-grid');
+    grid.addEventListener('pointerdown', (event) => {
+      const cell = searchTimeCell(event.target, grid);
+      if (!cell || !event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      const slot = cell.dataset.day + cell.dataset.period;
+      searchTimeDrag = {
+        pointerId: event.pointerId,
+        day: cell.dataset.day,
+        period: cell.dataset.period,
+        selected: !searchTimeSlots.has(slot),
+        originalSlots: new Set(searchTimeSlots),
+      };
+      applySearchTimeDrag(cell);
+    });
+    grid.addEventListener('pointermove', (event) => {
+      if (!searchTimeDrag || searchTimeDrag.pointerId !== event.pointerId) return;
+      const cell = searchTimeCell(event.target, grid);
+      if (cell) applySearchTimeDrag(cell);
+    });
+    const finishDrag = (event) => {
+      if (searchTimeDrag && searchTimeDrag.pointerId === event.pointerId) searchTimeDrag = null;
+    };
+    document.addEventListener('pointerup', finishDrag);
+    document.addEventListener('pointercancel', finishDrag);
+    grid.addEventListener('click', (event) => {
+      if (event.detail !== 0) return;
+      const cell = searchTimeCell(event.target, grid);
+      if (!cell) return;
+      const slot = cell.dataset.day + cell.dataset.period;
+      if (searchTimeSlots.has(slot)) searchTimeSlots.delete(slot);
+      else searchTimeSlots.add(slot);
+      const selected = searchTimeSlots.has(slot);
+      cell.classList.toggle('selected', selected);
+      cell.setAttribute('aria-pressed', String(selected));
+      updateSearchTimeSummary();
+    });
   }
 
   function searchAddButtons(sec) {
@@ -1399,10 +1499,7 @@
     if (resetPage) searchPage = 1;
     const q = $('#q-text').value.trim().toLowerCase();
     const kind = $('#q-kind').value;
-    const searchFilters = {
-      days: [...document.querySelectorAll('input[name="q-day"]:checked')].map((input) => input.value),
-      periods: [...document.querySelectorAll('input[name="q-period"]:checked')].map((input) => input.value),
-    };
+    const searchFilters = { slots: [...searchTimeSlots] };
     const rows = sd.sections.filter((s) => {
       if (q && !(s.name.toLowerCase().includes(q) || s.id.includes(q) || s.teacher.includes(q))) return false;
       if (!S.matchesSearchFilters(s, searchFilters, S.effectiveSlots(s, sd))) return false;
@@ -1680,6 +1777,13 @@
       pushUndo(); state.plan = { 1: [], 2: [] }; state.lastRun = null; renderAll();
     });
     $('#search-form').addEventListener('submit', (e) => { e.preventDefault(); doSearch(); });
+    $('#q-show-weekends').addEventListener('change', renderSearchTimeGrid);
+    $('#q-show-extended').addEventListener('change', renderSearchTimeGrid);
+    $('#q-clear-times').addEventListener('click', () => {
+      searchTimeSlots.clear();
+      renderSearchTimeGrid();
+    });
+    bindSearchTimeGrid();
 
     // 匯出
     $('#btn-png-1').addEventListener('click', () => { recompute(); window.Exporter.png(exportModel(), 1); });

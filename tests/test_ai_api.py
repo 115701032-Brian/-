@@ -387,6 +387,7 @@ class AIApiTest(unittest.TestCase):
 
     def test_pages_served(self):
         self.assertEqual(self.client.get("/").status_code, 200)
+        self.assertEqual(self.client.get("/智慧課表.html").status_code, 200)
         self.assertEqual(self.client.get("/static/js/scheduler.js").status_code, 200)
         self.assertEqual(self.client.get("/data/courses/index.json").status_code, 200)
         self.assertEqual(self.client.get("/.env").status_code, 404)

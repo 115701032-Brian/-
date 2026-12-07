@@ -20,6 +20,7 @@ INDEX = "智慧課表.html"
 
 
 @app.get("/")
+@app.get("/智慧課表.html")
 def index():
     return send_from_directory(ROOT, INDEX)
 

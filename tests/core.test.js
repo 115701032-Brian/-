@@ -5,6 +5,7 @@ const assert = require('assert');
 const U = require('../static/js/util.js');
 const A = require('../static/js/audit.js');
 const S = require('../static/js/scheduler.js');
+const N = require('../static/js/nccu.js');
 
 const DATA = path.join(__dirname, '..', 'data');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(DATA, p), 'utf8'));
@@ -26,6 +27,7 @@ function loadRecords() {
 
 const catalog = loadCatalog();
 const rule = read('rules/308_113-115.json');
+const mathRule = read('rules/701_113-115.json');
 const records = loadRecords();
 const profile = { dept: '308', short: '風管', grade: 2 };
 const settings = { minCredits: 0, maxCredits: 25, nodeLimit: 30000 };
@@ -38,6 +40,15 @@ const ctxFor = (y, plan, conditions = {}, extra = {}) => ({ catalog, plan, semCo
   rule, records, conditions, settings: { ...settings, ...extra } });
 
 test('簡稱推導：308 → 風管', () => assert.strictEqual(catalog.shortNames['308'], '風管'));
+test('應用數學系 113–115 入學規則包含基礎必修且不設擋修', () => {
+  assert.deepStrictEqual(mathRule.entryYears, [113, 114, 115]);
+  const indexEntry = read('rules/index.json').rules.find((r) => r.dept === '701' && r.entryYears.includes(113));
+  assert.ok(indexEntry && indexEntry.file === 'rules/701_113-115.json', '規則索引應能找到新檔');
+  for (const name of ['微積分', '線性代數', '高等微積分', '代數學', '機率論']) {
+    assert.ok(mathRule.requirements.some((req) => req.name === name), `缺少必修：${name}`);
+  }
+  assert.ok(mathRule.requirements.every((req) => !req.prereq || req.prereq.length === 0));
+});
 
 test('情境1：仍缺的必修與學分', () => {
   const r = A.run(rule, records, []);
@@ -229,7 +240,6 @@ test('灌檔：自動排入的全學年必修（上），下學期同一班一�
 });
 
 // ---- 政大全校選課規定（選課須知 114.07、選課 Q&A、通識架構表） ----
-const N = require('../static/js/nccu.js');
 const g1 = { ...profile, grade: 1 };
 const sd1141 = catalog.sems['1141'];
 
@@ -303,11 +313,40 @@ test('自動排課：同類別（中文通識）每學期只排 1 門', () => {
   assert.ok(n <= 1, `中文通識排了 ${n} 門`);
 });
 
-test('全學年課程：上學期沒修，下學期會被擋修', () => {
+test('一鍵排課會依通識領域缺額，在空堂排入通識課', () => {
+  const res = S.autoSchedule({ ...ctxFor('114', { 1: [], 2: [] }), records: [],
+    profile: { ...profile, entry: 113 } });
+  assert.ok(res.ok);
+  const autoGened = [1, 2].flatMap((t) => res.plan[t].filter((e) => e.origin === 'auto-gened')
+    .map((e) => ({ term: t, sec: catalog.sems['114' + t].byId[e.id] })));
+  assert.ok(autoGened.length > 0, '應排入至少一門符合領域需求的通識');
+  for (const { sec } of autoGened) assert.ok(N.genedDomain(sec), `${sec.name} 不是可辨識的通識`);
+  const an = S.analyze({ ...ctxFor('114', res.plan), records: [] });
+  assert.strictEqual(an[1].conflicts.length + an[2].conflicts.length, 0);
+});
+
+test('全學年課程：上學期未修時仍可排下學期並提示確認', () => {
   const an = S.analyze({ ...ctxFor('114', { 1: [], 2: [{ id: '000211012' }] }), records: [] });
-  assert.ok((an[2].prereq['000211012'] || []).some((p) => p.level === 'error' && /擋修/.test(p.text)));
+  assert.ok((an[2].prereq['000211012'] || []).some((p) => p.level === 'warn' && /仍允許排入/.test(p.text)));
   const an2 = S.analyze({ ...ctxFor('114', { 1: [{ id: '000211011' }], 2: [{ id: '000211012' }] }), records: [] });
-  assert.ok(!(an2[2].prereq['000211012'] || []).some((p) => p.level === 'error'), '上學期有排就只是前提');
+  assert.ok(!(an2[2].prereq['000211012'] || []).some((p) => p.level === 'error'), '上學期有排不應有擋修錯誤');
+  const conds = { prefs: [{ type: 'prefer_keyword', keyword: '政治學', semester: '2', weight: 5 }] };
+  const base = ctxFor('114', { 1: [], 2: [] }, conds);
+  const scheduled = S.autoSchedule({ ...base, rule: null, records: [], activeTerms: [2] });
+  assert.ok(scheduled.plan[2].some((e) => e.id === '000211012'), '上學期未修仍能自動排入下學期班次');
+
+  const section = (part) => ({ id: `70100100${part}`, sem: `114${part}`, code: '701001', cls: '00', part,
+    name: '微積分', credits: 3, unit: '701', kind: '必修', smt: '全學年科目', target: '應數一',
+    level: '學士班', time: '', slots: [], note: '', facts: {} });
+  const oneYearRule = { coverage: 'full', requirements: [
+    { id: 'calc', name: '微積分', credits: 6, semesters: 2, suggest: ['1-1', '1-2'], scope: 'dept', names: ['微積分'] }
+  ], scopes: { dept: { units: ['701'] } } };
+  const syntheticCatalog = { ...catalog, sems: { ...catalog.sems,
+    1141: S.indexSemester('1141', [section('1')]), 1142: S.indexSemester('1142', [section('2')]) } };
+  const partTwo = S.autoSchedule({ ...base, catalog: syntheticCatalog, rule: oneYearRule, records: [],
+    profile: { dept: '701', short: '應數', grade: 1, entry: 113 }, activeTerms: [2] });
+  assert.ok(partTwo.plan[2].some((e) => e.id === '701001002'),
+    '全學年必修的下學期不應依賴本次也排入上學期');
 });
 
 test('學則學分上下限與研究所科目限制', () => {

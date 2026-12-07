@@ -137,8 +137,7 @@
 
   /**
    * 依修課紀錄算出各必修條件的完成程度。
-   * 全學年課程另外分開記上、下學期（reqId#1、reqId#2，依科目代碼第 9 碼）：
-   * 下學期及格不能代替上學期（上學期不及格時，下學期仍會被擋修）。
+   * 全學年課程另外分開記上、下學期（reqId#1、reqId#2，依科目代碼第 9 碼）。
    */
   function recordProgress(rule, records) {
     const prog = {};
@@ -201,8 +200,6 @@
       }
     };
     for (const pid of req.prereq || []) if (byId[pid]) checkOne(pid, byId[pid].name);
-    // 全學年課程下學期：需先修上學期
-    if (req.semesters > 1 && sec.part === '2') checkOne(req.id + '#1', req.name + '（上）', req.credits / req.semesters);
     return out;
   }
 
@@ -322,12 +319,11 @@
         if (fs.length) r.forbidden.push({ id: sec.id, slots: fs, text: cond.forbid.get(fs[0]) });
         r.elig[sec.id] = eligibility(sec, profile, units);
         const pq = prereqCheck(rule, sec, term, prog, plannedReq);
-        // 全學年課程下學期：上學期沒修或不及格會被擋修（畢業規則以外的課也檢查）
-        const m = rule && rule.coverage !== 'partial' ? A.matchRequirement(rule, sec) : null;
-        if (sec.smt === '全學年科目' && N.secPart(sec) === '2' && !(m && m.req && m.req.semesters > 1)) {
+        // 上學期未修時仍允許排全學年課程下學期，但提醒學生確認選課限制。
+        if (sec.smt === '全學年科目' && N.secPart(sec) === '2') {
           const st = N.fullYearPart1Status(sec, records, term === 2 ? term1Secs : []);
-          if (st === 'failed') pq.push({ level: 'error', text: '全學年課程：上學期不及格，下學期會被擋修（需申請允許顛倒修習）' });
-          else if (st === 'none') pq.push({ level: 'error', text: '全學年課程：上學期沒修，下學期會被擋修（需申請允許顛倒修習）' });
+          if (st === 'failed') pq.push({ level: 'error', text: '全學年課程上學期不及格，下學期可能受限；請確認選課限制' });
+          else if (st === 'none') pq.push({ level: 'warn', text: '全學年課程上學期未修；本系統仍允許排入下學期，請自行確認選課限制' });
           else if (st === 'planned') pq.push({ level: 'assume', text: `以上學期「${sec.name}（上）」通過為前提` });
           else if (st === 'inProgress') pq.push({ level: 'assume', text: `以修課中的「${sec.name}（上）」通過為前提` });
         }
@@ -381,7 +377,7 @@
     const nodeLimit = settings.nodeLimit || 30000;
     const diversify = settings.diversify || {}; // 班次 id → 前面方案用過幾次
     const divWeight = settings.diversifyWeight || 14;
-    // 排課範圍：不在範圍內的學期（例如正在上的當學期）完全不動，它的課只用來判斷先修、灌檔與重複
+    // 排課範圍外的學期不動，課程只用來判斷先修、灌檔與重複
     const active = new Set((ctx.activeTerms || [1, 2]).map(Number));
     const terms = [1, 2].filter((t) => active.has(t));
     const TERM_TEXT = { 1: '上學期', 2: '下學期' };
@@ -598,7 +594,7 @@
             const term = part === 1 ? 1 : 2;
             demands.push({ key: `${req.id}#${part}`, label: `${req.name}（${part === 1 ? '上' : '下'}）`, reqId: req.id, part,
               gain: 1000 + (overdue ? 200 : 0), kind: 'required', terms: [term], prefTerm: term, credits: per,
-              prereqKeys: part === 2 ? [`${req.id}#1`] : [],
+              prereqKeys: [],
               raw: { [term]: matchSecs(term, (s) => isMatch(s) && (s.part === String(part) || s.smt !== '全學年科目')) } });
           }
         } else {
@@ -656,9 +652,10 @@
         for (const sec of d.raw[t] || []) {
           st.total++;
           if (repeatOf(sec)) { st.taken++; continue; }
-          if (d.kind !== 'required' && sec.smt === '全學年科目' && N.secPart(sec) === '2') {
-            const p1 = N.fullYearPart1Status(sec, records, [...locked[1], ...fixed[1]]);
-            if (p1 === 'none' || p1 === 'failed') { st.blocked.push('全學年課程下學期：上學期沒修或不及格，會被擋修'); continue; }
+          if (d.kind !== 'required' && sec.smt === '全學年科目' && N.secPart(sec) === '2' &&
+            N.fullYearPart1Status(sec, records, [...locked[1], ...fixed[1]]) === 'failed') {
+            st.blocked.push('全學年課程下學期：上學期不及格，可能受限');
+            continue;
           }
           if (lockedNames.has(normName(sec.name)) || lockedCats.has(N.termCategory(sec))) { st.locked++; continue; }
           const el = eligibility(sec, profile, units);
@@ -841,6 +838,90 @@
         reason: transferReason(o.sec, o.partner) + (est[2] ? '（依去年同學期資料推估，公告後請確認）' : '') });
       if (o.partnerRepeat) enrollMissing.push(`上學期排了「${o.sec.name}」，下學期學校會自動放入 ${o.partnerRepeat.id}，` +
         '但你已修過同名、同學期別的課程，屬重複修習；這裡不排入下學期，開學後記得退選');
+    }
+    // 必修排定後，依通識各領域尚缺學分，把不衝堂且符合資格的通識補入空堂。
+    if (Number(profile.entry) >= 109) {
+      const genedCredits = {};
+      let genedTotal = 0;
+      const addGenedCredits = (item) => {
+        const domain = N.genedDomain(item);
+        const credits = Number(item.credits) || 0;
+        if (!domain || credits <= 0) return;
+        genedCredits[domain.key] = (genedCredits[domain.key] || 0) + credits;
+        genedTotal += credits;
+      };
+      for (const r of records || []) if (r.status !== STATUS.FAILED) addGenedCredits(r);
+      const sectionsFor = (t) => {
+        const entries = active.has(t) ? newPlan[t] : (plan[t] || []);
+        return entries.filter((e) => !e.pending).map((e) => sds[t] && sds[t].byId[e.id]).filter(Boolean);
+      };
+      for (const t of [1, 2]) for (const sec of sectionsFor(t)) {
+        if (!inRecords(t, sec)) addGenedCredits(sec);
+      }
+
+      const selectedCredits = (t) => sectionsFor(t).reduce((sum, sec) => sum + sec.credits, 0);
+      const selectedForTerm = (t) => sectionsFor(t);
+      const allSelected = () => [1, 2].flatMap(selectedForTerm);
+      for (const domain of N.genedLimits(profile.dept)) {
+        let attempts = 0;
+        while ((genedCredits[domain.key] || 0) < domain.min && attempts++ < domain.max) {
+          const candidates = [];
+          for (const t of terms) {
+            if (!pub[t]) continue;
+            const existing = selectedForTerm(t);
+            const categoryCounts = {};
+            for (const sec of existing) {
+              const category = N.termCategory(sec);
+              if (category) categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+            }
+            const genCount = (categoryCounts['一般通識'] || 0) + (categoryCounts['書院通識'] || 0);
+            const currentCredits = selectedCredits(t);
+            const officialMax = N.creditLimits(profile.grade, profile.extra).max;
+            const maxCredits = conds[t].max == null ? officialMax : Math.min(officialMax, conds[t].max);
+            const occupied = new Set(existing.flatMap((sec) => effectiveSlots(sec, sds[t])));
+            const earlierSecs = [...fixed[1], ...selectedForTerm(1)];
+            for (const sec of sds[t].sections) {
+              const gd = N.genedDomain(sec);
+              if (!gd || gd.key !== domain.key || sec.credits <= 0) continue;
+              if (sec.smt === '全學年科目' && N.secPart(sec) === '2' &&
+                N.fullYearPart1Status(sec, records, [...locked[1], ...fixed[1]]) === 'failed') continue;
+              if ((genedCredits[domain.key] || 0) + sec.credits > domain.max ||
+                genedTotal + sec.credits > N.GENED_TOTAL || currentCredits + sec.credits > maxCredits) continue;
+              if (existing.some((x) => x.code === sec.code || normName(x.name) === normName(sec.name))) continue;
+              if (N.ONE_PER_TERM.includes(N.termCategory(sec)) &&
+                categoryCounts[N.termCategory(sec)]) continue;
+              if (['一般通識', '書院通識'].includes(N.termCategory(sec)) && genCount >= 3) continue;
+              if (repeatOf(sec) || allSelected().some((x) => N.isRepeat(sec, { name: x.name, code: x.id }))) continue;
+              const eligibilityResult = eligibility(sec, profile, units);
+              if (eligibilityResult.level === 'blocked') continue;
+              if (condBlock(t, sec)) continue;
+              const eff = effectiveSlots(sec, sds[t]);
+              if (eff.some((slot) => occupied.has(slot))) continue;
+              const otherTerm = 3 - t;
+              if (sectionsFor(otherTerm).some((x) => N.isRepeat(sec, { name: x.name, code: x.id }))) continue;
+              const earlier = t === 2 ? earlierSecs : [];
+              const noteIssues = notePrereqIssues(sec, catalog, records, realCodes[t], earlier);
+              if (noteIssues.some((x) => x.hard && x.level === 'error')) continue;
+              let pen = eligibilityResult.level === 'warn' ? 15 : 0;
+              if (!eff.length) pen += 5;
+              for (const slot of eff) pen += (conds[t].avoid.get(slot) || 0) * 4;
+              for (const { kw, weight } of conds[t].preferKw) if (sec.name.includes(kw)) pen -= weight * 5;
+              if (sec.core === '是') pen -= 5;
+              if (diversify[sec.code + '@' + sec.time]) pen += diversify[sec.code + '@' + sec.time] * divWeight;
+              candidates.push({ term: t, sec, pen });
+            }
+          }
+          candidates.sort((a, b) => a.pen - b.pen || selectedCredits(a.term) - selectedCredits(b.term) ||
+            a.sec.id.localeCompare(b.sec.id));
+          const selected = candidates[0];
+          if (!selected) break;
+          const { term, sec } = selected;
+          newPlan[term].push({ id: sec.id, locked: false, origin: 'auto-gened',
+            reason: `自動排入通識（${domain.label}領域需求）` });
+          genedCredits[domain.key] = (genedCredits[domain.key] || 0) + sec.credits;
+          genedTotal += sec.credits;
+        }
+      }
     }
     // 保留原本就在待公告學期的手動項目
     for (const t of terms) if (!pub[t]) for (const e of plan[t] || []) if (e.pending && e.origin === 'manual') newPlan[t].push(e);

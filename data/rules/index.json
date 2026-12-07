@@ -438,9 +438,11 @@
       "deptName": "應用數學系",
       "deptShort": "應數",
       "entryYears": [
+        113,
+        114,
         115
       ],
-      "file": "rules/701_115.json",
+      "file": "rules/701_113-115.json",
       "coverage": "full"
     },
     {

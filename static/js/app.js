@@ -129,13 +129,10 @@
     return m === 1 ? `${roc - 1}1` : `${roc - 1}2`;
   }
   function isCurrentTerm(t) { return semCodes()[t] === currentSem(); }
-  /**
-   * 這次要排的學期。正在上的當學期一律不重排（課表維持你輸入的樣子）；
-   * 另外可用「排課範圍」只排其中一學期。
-   */
+  /** 這次要排的學期；依「排課範圍」選取，可包含當學期。 */
   function activeTerms() {
     const t = state.profile.terms;
-    return (t === '1' ? [1] : t === '2' ? [2] : [1, 2]).filter((x) => !isCurrentTerm(x));
+    return t === '1' ? [1] : t === '2' ? [2] : [1, 2];
   }
   function isActive(t) { return activeTerms().includes(t); }
   /** 去年同學期的學期代碼（1152 → 1142） */
@@ -165,14 +162,16 @@
   }
   function profileCtx() {
     const p = state.profile;
-    return { dept: p.dept, short: (rule && rule.deptShort) || D.shortNames[p.dept] || '', grade: Number(p.grade), extra: p.extra || 'none' };
+    return { dept: p.dept, short: (rule && rule.deptShort) || D.shortNames[p.dept] || '', grade: Number(p.grade),
+      entry: Number(p.entry), extra: p.extra || 'none' };
   }
   function ctx() {
     return { catalog: D.catalog, plan: state.plan, semCodes: { 1: termInfo(1).dataCode, 2: termInfo(2).dataCode }, realSemCodes: semCodes(),
       activeTerms: activeTerms(), termLabels: { 1: termLabel(1), 2: termLabel(2) },
       estimated: { 1: termInfo(1).estimated, 2: termInfo(2).estimated }, declinedEnroll: state.declinedEnroll || [],
       profile: profileCtx(), units: D.units, rule,
-      records: allRecords(), conditions: state.conditions, settings: state.settings };
+      records: N.enrichRecords(state.records, Object.values(D.catalog.sems), D.units),
+      conditions: state.conditions, settings: state.settings };
   }
   /** 學則的每學期學分上下限（依年級與輔系／雙主修） */
   function officialLimits() { return N.creditLimits(state.profile.grade, state.profile.extra); }
@@ -188,10 +187,10 @@
     const codes = semCodes();
     for (const t of [1, 2]) {
       for (const e of state.plan[t]) {
-        // 當學期／不在範圍的學期：已輸入修課紀錄的課不重複計算
-        if (!isActive(t) && !e.pending) {
+        // 已輸入修課紀錄的課不重複計算；未重排的當學期課視為修課中。
+        if (!e.pending) {
           const s = semData(t).byId[e.id];
-          if (s && (isCurrentTerm(t) || recordOf(t, s))) continue; // 當學期的課已轉成「修課中」紀錄
+          if (s && (recordOf(t, s) || (!isActive(t) && isCurrentTerm(t)))) continue;
         }
         if (e.pending) {
           out.push({ key: `p:${t}:${e.key}`, id: e.key, name: e.name, credits: e.credits, unit: e.unit, target: e.target,
@@ -211,11 +210,11 @@
     return state.records.find((r) => String(r.sem) === code && r.status !== STATUS.FAILED &&
       ((r.code && String(r.code).slice(0, 6) === sec.code) || U.normName(r.name) === U.normName(sec.name)));
   }
-  /** 當學期課表上的課 = 正在修的課：沒輸入修課紀錄的，視為「修課中」 */
+  /** 未納入重排的當學期課 = 正在修的課：沒輸入修課紀錄的，視為「修課中」 */
   function currentTermRecords() {
     const out = [];
     for (const t of [1, 2]) {
-      if (!isCurrentTerm(t)) continue;
+      if (!isCurrentTerm(t) || isActive(t)) continue;
       const sd = semData(t);
       for (const e of state.plan[t]) {
         const s = !e.pending && sd.byId[e.id];
@@ -280,7 +279,7 @@
     $('#p-dept').value = p.dept; $('#p-entry').value = String(p.entry); renderTrackSelect();
     $('#p-grade').value = String(p.grade); $('#p-year').value = p.year;
     $('#p-terms').value = p.terms || 'both';
-    $('#terms-note').textContent = `今天是 ${semLabel(currentSem())}：正在上的當學期一律不重排；全學年課程上學期選了，下學期自動灌檔。`;
+    $('#terms-note').textContent = `今天是 ${semLabel(currentSem())}：一鍵排課會依排課範圍安排課程；全學年課程上學期選了，下學期自動灌檔。`;
     $('#p-extra').value = p.extra || 'none';
     $('#s-min').value = state.settings.minCredits; $('#s-max').value = state.settings.maxCredits;
     $('#s-nodes').value = state.settings.nodeLimit;
@@ -309,7 +308,7 @@
     const y = Number(last.slice(0, -1));
     const sug = last.slice(-1) === '1' ? { year: String(y), terms: '2' } : { year: String(y + 1), terms: 'both' };
     if (![...$('#p-year').options].some((o) => o.value === sug.year)) return null;
-    // 已經是建議的狀態（含「當學期自動不重排」的情況）就不提示
+    // 已經是建議的規劃學年與排課範圍就不提示
     if (sug.year === String(state.profile.year) && activeTerms().join() === (sug.terms === '2' ? '2' : '1,2')) return null;
     return { ...sug, last, key: `${last}>${sug.year}-${sug.terms}` };
   }
@@ -571,7 +570,7 @@
   /** 給 AI 的排課摘要：系級、進度、課表、未排入原因（不含學號、姓名、成績） */
   function aiContext() {
     const semStatus = (t) => {
-      if (isCurrentTerm(t)) return '當學期（正在修，課表不重排）';
+      if (isCurrentTerm(t)) return '當學期（可依排課範圍重新安排）';
       if (!isActive(t)) return '不在這次排課範圍';
       const i = termInfo(t);
       return i.sd.published && !i.estimated ? '已公告' : i.estimated ? `未公告，暫用 ${i.dataCode} 去年同學期資料預估` : '待公告';
@@ -817,9 +816,7 @@
 
   function runAuto() {
   if (!activeTerms().length) {
-    alert(
-      `這學年沒有可以排的學期：${semLabel(currentSem())}是當學期，不會重排。要規劃下一個學期，請把「規劃學年」或「排課範圍」改一下。`
-    );
+    alert('請選擇要排課的學期。');
     return;
   }
 
@@ -950,7 +947,7 @@
       out[TERM_NAME[t]] = (opt.plan[t] || []).map((e) => {
         if (e.pending) return `${e.label || e.name}（待公告）`;
         const s = sd.byId[e.id];
-        return s ? `${s.name} ${s.time || '時間未定'}${e.origin === 'auto-enroll' ? '（灌檔）' : ''}` : '';
+        return s ? `${s.name} ${s.time || '時間未定'}${e.origin === 'auto-enroll' ? '（灌檔）' : e.origin === 'auto-gened' ? '（自動通識）' : ''}` : '';
       }).filter(Boolean);
     }
     return out;
@@ -1134,8 +1131,8 @@
       !inPlan.some((s) => (r.code && String(r.code).slice(0, 6) === s.code) || U.normName(r.name) === U.normName(s.name)));
     const others = activeTerms().map((t) => TERM_NAME[t]).join('、') || '其他學期';
     const banner = isCurrentTerm(term)
-      ? `<div class="notice frozen"><span class="chip info">📌 當學期</span> 這是你現在正在上的學期，<b>一鍵排課不會重排</b>，課表維持你輸入的樣子（仍可手動新增、刪除）。
-          這學期的課視為「修課中」，排${others}時用來判斷先修、灌檔與畢業進度。</div>`
+      ? `<div class="notice frozen"><span class="chip info">📌 當學期</span> 這學期未包含在目前排課範圍，因此課表維持原樣；加入排課範圍即可重新安排。
+          已輸入的修課紀錄仍用來判斷先修與畢業進度。</div>`
       : `<div class="notice frozen"><span class="chip">不在排課範圍</span> 一鍵排課不會更動這學期。
           <button class="btn small" data-act="terms-both">改成上下學期一起排</button></div>`;
     const recList = recs.length ? `<p class="hint" style="margin:8px 0 4px">修課紀錄中這學期的課：</p><ul class="entry-list">${recs.map((r) =>
@@ -1210,8 +1207,10 @@
       const sec = sd.byId[e.id];
       if (!sec) return `<li class="entry has-error">找不到班次 ${h(e.id)} <button class="btn small" data-act="entry-del" data-term="${term}" data-i="${i}">刪除</button></li>`;
       const enrolled = e.origin === 'auto-enroll';
+      const autoGened = e.origin === 'auto-gened';
       const msgs = entryMessages(term, sec).filter((m) => !(enrolled && e.guan && m[1].startsWith('選課方式「必修灌檔」')));
       if (enrolled) msgs.unshift(['info', e.reason || '全學年課程：上學期選了，下學期由學校自動灌檔']);
+      else if (autoGened) msgs.unshift(['info', e.reason || '依通識領域需求自動排入']);
       const hasErr = msgs.some((m) => m[0] === 'error');
       const a = assignOf(term, sec.id);
       const alts = enrolled ? [] : (sd.byCode[sec.code] || []).filter((x) => x.id !== sec.id && x.part === sec.part);
@@ -1219,11 +1218,11 @@
       return `<li class="entry ${hasErr ? 'has-error' : ''}" data-id="${sec.id}" style="--c:${colorOf(sec.code)}"><div class="entry-top">
           <i class="cdot"></i><button class="link name" data-act="sec-detail" data-term="${term}" data-id="${sec.id}">${h(sec.name)}</button>
           <span class="hint">${idText}｜${h(sec.time || '時間未定')}｜${fmtCredits(sec.credits)} 學分｜${h(teacherText(sec, e))}</span>
-          ${enrolled ? `<span class="chip info">${e.guan ? '必修灌檔' : '自動灌檔'}</span>` : e.locked ? '<span class="chip info">🔒 已鎖定</span>' : ''}${hasErr ? '<span class="chip bad">有衝突</span>' : ''}
+          ${enrolled ? `<span class="chip info">${e.guan ? '必修灌檔' : '自動灌檔'}</span>` : autoGened ? '<span class="chip info">自動通識</span>' : e.locked ? '<span class="chip info">🔒 已鎖定</span>' : ''}${hasErr ? '<span class="chip bad">有衝突</span>' : ''}
           ${a.reqId ? `<span class="chip ok">${h(a.reqName)}</span>` : a.repeat ? '<span class="chip bad">重複修習</span>' : ''}</div>
         <div class="entry-actions">
           ${enrolled ? `<span class="hint">${e.guan ? '學校會自動加入；不想修可以刪除（開學後要自己退選）' : '灌檔班次跟著上學期的班別，不能單獨換班'}</span>`
-            : `<button class="btn small" data-act="lock" data-term="${term}" data-i="${i}">${e.locked ? '解除鎖定' : '鎖定班次'}</button>`}
+            : `${autoGened ? `<span class="hint">${h(e.reason || '自動填補通識領域需求')}</span>` : ''}<button class="btn small" data-act="lock" data-term="${term}" data-i="${i}">${e.locked ? '解除鎖定' : '鎖定班次'}</button>`}
           ${enrolled ? '' : alts.length ? `<select data-act="swap" data-term="${term}" data-i="${i}"><option value="">換同科目其他班次（${alts.length}）…</option>${alts.map((x) => {
             const el = S.eligibility(x, profileCtx(), D.units);
             return `<option value="${x.id}">${x.id} ${h(x.time || '未定')} ${h(teacherText(x))}${el.level !== 'ok' ? '（資格待確認）' : ''}</option>`;
@@ -1260,7 +1259,7 @@
    * 全學年課程轉檔同一班；（一）→（二）為「分派」的課分到同一位老師的班（例如統計學）
    */
   function syncAutoEnroll(term, oldSec, newSec) {
-    if (term !== 1 || isCurrentTerm(2)) return;
+    if (term !== 1) return;
     const sd2 = semData(2);
     if (oldSec) {
       const p = S.transferOf(oldSec, sd2);
@@ -1455,11 +1454,12 @@
         if (!sec) continue;
         entries.push({ sec, locked: !!e.locked, eff: S.effectiveSlots(sec, sd), extra: sec._extra || {},
           teacher: teacherText(sec, e), idText: e.classUnknown ? `${sec.code}（班次由學校分配）` : sec.id,
-          enrolled: e.origin === 'auto-enroll', reason: e.origin === 'auto-enroll' ? (e.reason || '全學年課程，下學期自動灌檔') : '',
+          enrolled: e.origin === 'auto-enroll', reason: e.origin === 'auto-enroll' ? (e.reason || '全學年課程，下學期自動灌檔') :
+            e.origin === 'auto-gened' ? e.reason : '',
           msgs: entryMessages(t, sec),
           assign: assignOf(t, sec.id) });
       }
-      return { term: t, name: TERM_NAME[t], label: semLabel(info.code) + (isCurrentTerm(t) ? '（當學期，未重排）' : !isActive(t) ? '（不在排課範圍）' : ''),
+      return { term: t, name: TERM_NAME[t], label: semLabel(info.code) + (isCurrentTerm(t) ? '（當學期）' : !isActive(t) ? '（不在排課範圍）' : ''),
         published: sd.published, entries, pending,
         estimated: info.estimated, estimateNote: info.estimated ? estimateNote(t) : '',
         credits: an.credits, pendingCredits: an.pendingCredits, conflicts: an.conflicts.length, issues: an.issues,

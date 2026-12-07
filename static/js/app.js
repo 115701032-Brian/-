@@ -1459,16 +1459,19 @@
     const msgs = term ? entryMessages(term, sec) : [];
     const typeLabels = N.courseTypeLabels(sec, D.units);
     const genedCondition = genedCreditCondition(sec);
+    const genedDisplay = N.genedDetailDisplay(sec, D.units);
     const unitCode = String(sec.unit || '');
     const unitLabel = unitName(unitCode);
-    const unitDisplay = unitLabel && unitLabel !== unitCode ? `${unitCode} ${unitLabel}` : unitLabel || '未提供';
+    const unitDisplay = genedDisplay ? genedDisplay.unit
+      : unitLabel && unitLabel !== unitCode ? `${unitCode} ${unitLabel}` : unitLabel || '未提供';
+    const audienceDisplay = genedDisplay ? genedDisplay.audience : sec.target || '未提供';
     return `<h3>${h(sec.name)}　<span class="hint">${sec.id}</span></h3><dl>
       <dt>學期</dt><dd>${semLabel(sec.sem)}${term && termInfo(term).estimated ? `<br><span class="chip warn">預估</span> <span class="hint">用來預估 ${semLabel(termInfo(term).code)}，實際以公告為準</span>` : ''}</dd>
     <dt>學分／類型</dt><dd>${fmtCredits(sec.credits)} 學分，${h(typeLabels.join('、') || '未分類')}，${h(sec.smt)}</dd>
       <dt>時間／教室</dt><dd>${h(sec.time || '未定')}　${h(sec.room)}</dd>
       <dt>有效節次</dt><dd>${S.effectiveSlots(sec, sd).join('、') || '無（不畫入課表）'}</dd>
       <dt>開課單位</dt><dd>${h(unitDisplay)}${sec.alsoUnits ? `（亦列於 ${sec.alsoUnits.join('、')}）` : ''}</dd>
-      <dt>開課對象</dt><dd>${h(sec.target || '未提供')}</dd>
+      <dt>開課對象</dt><dd>${h(audienceDisplay)}</dd>
       <dt>教師</dt><dd>${h(teacherText(sec, term ? state.plan[term].find((e) => e.id === sec.id) : null))}</dd>
       <dt>選課資格</dt><dd>${el.level === 'ok' ? '符合' : el.level === 'warn' ? '待確認' : '不符'}${el.reasons.length ? '：' + h(el.reasons.join('；')) : ''}</dd>
       <dt>計入條件</dt><dd>${a ? `${h(a.reqName || '')}<br><span class="hint">${h(a.basis || '')}</span>` : m && m.req ? `可計入專業必修：${h(m.req.name)}<br><span class="hint">${h(m.basis)}</span>` : m && m.reason ? h(m.reason) : genedCondition ? `可計入${h(genedCondition)}` : rule ? '選修／其他（計入畢業總學分）' : '無可核對的畢業規則'}</dd>

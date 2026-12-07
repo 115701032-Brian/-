@@ -64,9 +64,17 @@ test('通識詳情分開顯示單位與原始對象，資格判定仍採一般�
   assert.notStrictEqual(gened.target, catalog.units[gened.unit].name);
   assert.strictEqual(N.genedUnitCategory(gened, catalog.units), catalog.units[gened.unit].name);
   assert.strictEqual(gened.target, '應物所');
+  assert.deepStrictEqual(N.genedDetailDisplay(gened, catalog.units), { unit: '應用物理研究所', audience: '不限' });
   const regular = { unit: 'dept', target: '財管三', facts: {}, note: '', level: '學士班' };
+  assert.strictEqual(N.genedDetailDisplay(regular, {}), null);
   const eligibility = S.eligibility(regular, { grade: 2, short: '風管', dept: '308' }, { dept: { group: '學院' } });
   assert.ok(eligibility.reasons.some((reason) => reason.includes('開課對象為「財管三」')));
+});
+test('大學英文（一）通識詳情補全外文中心名稱並顯示不限', () => {
+  const section = catalog.sems['1151'].sections.find((s) => s.name === '大學英文（一）' && s.unit === '2S2');
+  assert.ok(section);
+  assert.strictEqual(section.target, '外文中');
+  assert.deepStrictEqual(N.genedDetailDisplay(section, catalog.units), { unit: '外文中心', audience: '不限' });
 });
 test('通識單位名稱能對應領域，並以領域計入通識學分', () => {
   const section = catalog.sems['1151'].sections.find((s) => s.unit === '2S5');

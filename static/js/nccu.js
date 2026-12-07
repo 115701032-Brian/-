@@ -88,6 +88,17 @@
     const label = source.replace(/^[A-Z0-9]{2,4}\s*/i, '').trim();
     return label.includes('通識') ? label : '';
   }
+  function genedDetailDisplay(item, units) {
+    const unit = String(item.unit || '');
+    const isGened = /^2S/i.test(unit) || genedUnitCategory(item, units) || genedDomain(item, units);
+    if (!isGened) return null;
+    const target = String(item.target || '').trim();
+    const aliases = { '應物所': '應用物理研究所' };
+    const names = [...new Set(Object.values(units || {}).map((u) => String(u.name || '').trim()).filter(Boolean))];
+    const matches = names.filter((name) => name.startsWith(target));
+    const openingUnit = aliases[target] || (names.includes(target) ? target : matches.length === 1 ? matches[0] : target);
+    return { unit: openingUnit || '未提供', audience: '不限' };
+  }
   function courseTypeLabels(item, units) {
     return [...new Set([item.kind, genedUnitCategory(item, units)].map((s) => String(s || '').trim()).filter(Boolean))];
   }
@@ -472,7 +483,7 @@
   }
 
   const Nccu = { SOURCES, RULES, ONE_PER_TERM, GENED, GENED_TOTAL, INFO_EXEMPT_DEPTS,
-    cleanCode, code6, code9th, secPart, recPart, isRepeat, termCategory, genedUnitCategory, courseTypeLabels, genedDomain, genedLimits,
+    cleanCode, code6, code9th, secPart, recPart, isRepeat, termCategory, genedUnitCategory, genedDetailDisplay, courseTypeLabels, genedDomain, genedLimits,
     creditLimits, fullYearPart1Status, targetsMine, guanDangFor, enrichRecords, collegeKey, englishGuanDang, isGraduateOnly, teacherRandom, notePrereqs, checkNotePrereqs,
     sameCourse, checkSysPrereqs, settingLimits };
   root.Nccu = Nccu;

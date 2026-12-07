@@ -353,9 +353,8 @@
     el.className = 'notice' + (rule.coverage === 'partial' ? ' warn' : '');
     el.innerHTML = `<b>已套用畢業規則：</b>${h(rule.source.title)}
       <span class="chip ${rule.coverage === 'full' ? 'ok' : 'warn'}">${rule.coverage === 'full' ? '已核對' : '部分規則'}</span><br>
-      ${h(rule.coverageNote)}<br>來源：<a href="${h(rule.source.url)}" target="_blank" rel="noopener">${h(rule.source.url)}</a>（擷取 ${h(rule.source.retrieved)}）`;
+      ${h(rule.coverageNote)}<br>來源：<a href="${h(rule.source.url || rule.source.registry)}" target="_blank" rel="noopener">${h(rule.source.url || '教務處必修科目表查詢頁')}</a>（擷取 ${h(rule.source.retrieved)}）`;
   }
-
   // ---------- 2 修課紀錄 ----------
   function parseUnit(v) {
     v = String(v || '').trim();
@@ -1360,7 +1359,7 @@
       ${req.prereqNote ? `<dt>先修</dt><dd>${h(req.prereqNote)}</dd>` : ''}
       ${req.note ? `<dt>備註</dt><dd>${h(req.note)}</dd>` : ''}
       <dt>已計入的課</dt><dd>${x.items.length ? x.items.map((i) => `${h(i.sem)} ${h(i.name)}（${h(i.label)}）`).join('<br>') : '無'}</dd>
-      <dt>依據</dt><dd><a href="${h(rule.source.url)}" target="_blank" rel="noopener">${h(rule.source.title)}</a></dd></dl>`);
+      <dt>依據</dt><dd><a href="${h(rule.source.url || rule.source.registry)}" target="_blank" rel="noopener">${h(rule.source.title)}</a></dd></dl>`);
   }
 
   // ---------- 7 匯出 ----------

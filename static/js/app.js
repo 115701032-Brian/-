@@ -7,6 +7,18 @@
   const SAMPLE_CSV = '/data/samples/風管113入學_大一修課紀錄_模擬.csv';
   const PAGE_SIZE = 30;
   const TERM_NAME = { 1: '上學期', 2: '下學期' };
+  const SEARCH_TYPE_CATEGORIES = [
+    { key: 'all', label: '全部類型' },
+    { key: 'open', label: '整開', type: '整開' },
+    { key: 'gened', label: '通識', gened: true },
+    { key: 'core', label: '核心通識', type: '核心通識' },
+    { key: 'required', label: '必修', type: '必修' },
+    { key: 'group', label: '群修', type: '群修' },
+    { key: 'elective', label: '選修', type: '選修' },
+    { key: 'pe', label: '體育', type: '體育' },
+    { key: 'military', label: '國防', type: '國防' },
+    { key: 'requirement', label: '畢業規則中的必修', type: '需求' },
+  ];
   const SEARCH_WEEKDAYS = DAYS.slice(0, 5);
   const SEARCH_WEEKENDS = DAYS.slice(5);
   const SEARCH_EXTENDED_PERIODS = new Set(['A', 'B', 'E', 'F', 'G']);
@@ -21,6 +33,9 @@
   let aiBusy = false;
   let searchPage = 1;
   const searchTimeSlots = new Set();
+  const searchSelectedTypes = new Set();
+  let searchGenedTypes = [];
+  let activeSearchTypeCategory = 'gened';
   let searchTimeDrag = null;
 
   function defaultState() {
@@ -1359,13 +1374,50 @@
   }
   function fillSearchFilters() {
     const sections = Object.values(D.catalog.sems).flatMap((sd) => sd.sections);
-    renderSearchTimeGrid();
-    const kindSelect = $('#q-kind');
-    const existingKinds = new Set([...kindSelect.options].map((option) => option.value));
-    const genedKinds = [...new Set(sections.map((s) => N.genedUnitCategory(s, D.units)).filter(Boolean))]
-      .filter((kind) => !existingKinds.has(kind))
+    const unitGenedTypes = Object.keys(D.units).map((unit) => N.genedUnitCategory({ unit }, D.units));
+    searchGenedTypes = [...new Set(sections.map((s) => N.genedUnitCategory(s, D.units)).concat(unitGenedTypes).filter(Boolean))]
       .sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-    kindSelect.insertAdjacentHTML('beforeend', genedKinds.map((kind) => `<option value="${h(kind)}">${h(kind)}</option>`).join(''));
+    renderSearchTypePanel();
+    renderSearchTimeGrid();
+  }
+
+  function searchTypeBadgeCount(category) {
+    if (category.key === 'all') return searchSelectedTypes.size;
+    if (category.gened) return [...searchSelectedTypes].filter((type) => type === '通識' || searchGenedTypes.includes(type)).length;
+    return searchSelectedTypes.has(category.type) ? 1 : 0;
+  }
+  function searchTypeOption(type, label) {
+    const selected = searchSelectedTypes.has(type);
+    return `<button type="button" class="search-type-option${selected ? ' selected' : ''}" data-type-option="${h(type)}"
+      aria-pressed="${selected}"><span class="search-type-check" aria-hidden="true">${selected ? '✓' : ''}</span><span>${h(label)}</span></button>`;
+  }
+  function renderSearchTypePanel() {
+    $('#q-type-categories').innerHTML = SEARCH_TYPE_CATEGORIES.map((category) => {
+      const active = activeSearchTypeCategory === category.key;
+      const count = searchTypeBadgeCount(category);
+      const actionLabel = category.key === 'all' ? '清除並顯示全部類型'
+        : category.gened ? '顯示通識領域細項' : `${searchSelectedTypes.has(category.type) ? '取消' : '勾選'}${category.label}`;
+      return `<button type="button" class="search-type-category${active ? ' active' : ''}" data-type-category="${category.key}"
+        aria-label="${h(actionLabel)}" aria-current="${active ? 'true' : 'false'}" aria-pressed="${category.type ? searchSelectedTypes.has(category.type) : activeSearchTypeCategory === 'all'}">
+        <span>${h(category.label)}</span>${count ? `<span class="search-type-badge" aria-label="已選 ${count} 項">${count}</span>` : ''}</button>`;
+    }).join('');
+
+    const category = SEARCH_TYPE_CATEGORIES.find((item) => item.key === activeSearchTypeCategory);
+    let heading = category ? category.label : '全部類型';
+    let options = '';
+    if (category && category.gened) {
+      options = searchTypeOption('通識', '所有通識領域') +
+        searchGenedTypes.map((type) => searchTypeOption(type, type)).join('');
+    } else if (category && category.type) {
+      const label = category.type === '需求' ? '畢業規則中的必修'
+        : category.type === '整開' ? '整開（全校開課）'
+          : category.type === '體育' ? '體育課程' : category.label;
+      options = searchTypeOption(category.type, label);
+    } else {
+      heading = '未限制類型';
+      options = '<p class="search-type-empty">目前顯示全部課程。選擇左側分類即可加入篩選。</p>';
+    }
+    $('#q-type-options').innerHTML = `<h4>${h(heading)}</h4><div class="search-type-option-list">${options}</div>`;
   }
 
   function searchVisibleDays() {
@@ -1498,17 +1550,12 @@
     if (!sd) return;
     if (resetPage) searchPage = 1;
     const q = $('#q-text').value.trim().toLowerCase();
-    const kind = $('#q-kind').value;
-    const searchFilters = { slots: [...searchTimeSlots] };
+    const searchFilters = { slots: [...searchTimeSlots], types: [...searchSelectedTypes] };
     const rows = sd.sections.filter((s) => {
       if (q && !(s.name.toLowerCase().includes(q) || s.id.includes(q) || s.teacher.includes(q))) return false;
-      if (!S.matchesSearchFilters(s, searchFilters, S.effectiveSlots(s, sd))) return false;
-      if (kind === '需求') { const m = A.matchRequirement(rule, s); if (!m || !m.req) return false; }
-      else if (kind === '通識') {
-        if (!N.genedUnitCategory(s, D.units) && !String(s.unit || '').startsWith('2S') && s.kind !== '通識') return false;
-      } else if (kind === '體育') {
-        if (!String(s.unit || '').startsWith('6S')) return false;
-      } else if (kind && !N.courseTypeLabels(s, D.units).includes(kind)) return false;
+      const requirement = searchSelectedTypes.has('需求') ? A.matchRequirement(rule, s) : null;
+      const filters = { ...searchFilters, required: Boolean(requirement && requirement.req) };
+      if (!S.matchesSearchFilters(s, filters, S.effectiveSlots(s, sd), D.units)) return false;
       return true;
     });
     const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
@@ -1777,6 +1824,32 @@
       pushUndo(); state.plan = { 1: [], 2: [] }; state.lastRun = null; renderAll();
     });
     $('#search-form').addEventListener('submit', (e) => { e.preventDefault(); doSearch(); });
+    $('#q-type-categories').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-type-category]');
+      if (!button) return;
+      const category = SEARCH_TYPE_CATEGORIES.find((item) => item.key === button.dataset.typeCategory);
+      if (!category) return;
+      activeSearchTypeCategory = category.key;
+      if (category.key === 'all') searchSelectedTypes.clear();
+      else if (!category.gened) {
+        if (searchSelectedTypes.has(category.type)) searchSelectedTypes.delete(category.type);
+        else searchSelectedTypes.add(category.type);
+      }
+      renderSearchTypePanel();
+    });
+    $('#q-type-options').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-type-option]');
+      if (!button) return;
+      const type = button.dataset.typeOption;
+      if (searchSelectedTypes.has(type)) searchSelectedTypes.delete(type);
+      else searchSelectedTypes.add(type);
+      renderSearchTypePanel();
+    });
+    $('#q-clear-types').addEventListener('click', () => {
+      searchSelectedTypes.clear();
+      activeSearchTypeCategory = 'all';
+      renderSearchTypePanel();
+    });
     $('#q-show-weekends').addEventListener('change', renderSearchTimeGrid);
     $('#q-show-extended').addEventListener('change', renderSearchTimeGrid);
     $('#q-clear-times').addEventListener('click', () => {

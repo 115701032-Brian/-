@@ -6,7 +6,24 @@
   const { STATUS, normName, slotsOf } = U;
   const GRADE_CH = '一二三四五六';
 
-  function matchesSearchFilters(sec, filters = {}, effective = sec.slots || []) {
+  function matchesSearchFilters(sec, filters = {}, effective = sec.slots || [], units = {}) {
+    const types = Array.isArray(filters.types) ? filters.types : [];
+    if (types.length) {
+      const unit = String(sec.unit || '');
+      const unitInfo = units && units[unit];
+      const group = String((unitInfo && unitInfo.group) || '');
+      const labels = N.courseTypeLabels(sec, units);
+      const gened = /^2S/i.test(unit) || Boolean(N.genedUnitCategory(sec, units) || N.genedDomain(sec, units) || sec.kind === '通識');
+      const matchesType = (type) => {
+        if (type === '整開') return group === '整開';
+        if (type === '通識') return gened;
+        if (type === '體育') return unit.startsWith('6S') || group === '體育' || N.termCategory(sec) === '體育必修';
+        if (type === '國防') return group.includes('國防') || group.includes('軍訓') || /國防|軍訓/.test(String(sec.name || ''));
+        if (type === '需求') return filters.required === true;
+        return labels.includes(type);
+      };
+      if (!types.some(matchesType)) return false;
+    }
     const slots = Array.isArray(filters.slots) ? filters.slots : [];
     if (slots.length) return effective.some((slot) => slots.includes(slot));
     const days = Array.isArray(filters.days) ? filters.days : filters.day ? [filters.day] : [];

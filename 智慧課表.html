@@ -167,12 +167,19 @@
   <section class="card wide" id="search-card">
     <h2><span class="step">6</span>全校課程查詢與加課</h2>
     <form id="search-form" class="search-form">
-      <input id="q-text" placeholder="課名、課號、教師">
-      <select id="q-sem"></select>
-      <details class="search-time-filters">
-        <summary>時間篩選 <span id="q-time-summary" class="search-time-summary">不限</span></summary>
-        <div class="search-time-picker">
-          <div class="search-time-toolbar">
+      <div class="search-filter-topline">
+        <input id="q-text" placeholder="課名、課號、教師">
+        <select id="q-sem"></select>
+        <button class="btn primary" type="submit">搜尋</button>
+      </div>
+      <div class="search-filters-layout">
+        <section class="search-filter-panel search-type-panel" aria-labelledby="search-type-heading">
+          <h3 id="search-type-heading">課程類型（可複選）</h3>
+          <div class="search-type-browser">
+            <nav id="q-type-categories" class="search-type-categories" aria-label="課程主分類"></nav>
+            <div id="q-type-options" class="search-type-options" aria-label="課程類型細項"></div>
+          </div>
+          <div class="search-type-footer">
             <div class="search-time-switches">
               <label class="search-time-switch">
                 <input id="q-show-weekends" type="checkbox">
@@ -185,24 +192,21 @@
                 <span>顯示更多時間</span>
               </label>
             </div>
+            <button id="q-clear-types" class="btn small" type="button">清除所有類型</button>
+          </div>
+        </section>
+        <section class="search-filter-panel search-time-panel" aria-labelledby="search-time-heading">
+          <div class="search-time-panel-heading">
+            <h3 id="search-time-heading">時間篩選</h3>
+            <span id="q-time-summary" class="search-time-summary">不限</span>
             <button id="q-clear-times" class="btn small" type="button">清除時間選取</button>
           </div>
           <p id="q-time-hint" class="hint search-time-hint" aria-live="polite">未選取時段，不限制上課時間。</p>
           <div class="search-time-grid-wrap">
             <table id="q-time-grid" class="search-time-grid" aria-label="課程時間篩選網格"></table>
           </div>
-        </div>
-      </details>
-      <select id="q-kind">
-        <option value="">全部類型</option>
-        <option value="必修">必修</option>
-        <option value="選修">選修</option>
-        <option value="群修">群修</option>
-        <option value="通識">通識</option>
-        <option value="體育">體育</option>
-        <option value="需求">畢業規則中的必修</option>
-      </select>
-      <button class="btn primary" type="submit">搜尋</button>
+        </section>
+      </div>
     </form>
     <p id="search-msg" class="hint"></p>
     <div class="table-wrap tall"><table class="data" id="search-table"></table></div>

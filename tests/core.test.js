@@ -74,6 +74,16 @@ test('課程查詢網格：精確比對多個不連續時段，且納入實習�
   assert.ok(S.matchesSearchFilters(section, { slots: ['五7'] }, ['一1', '五7', '五8']));
   assert.ok(!S.matchesSearchFilters(section, { slots: ['五7'] }, ['一1', '五8']));
 });
+test('課程類型篩選採多選聯集，並與時段條件交集', () => {
+  const units = { '2S5': { name: '自然科學類通識', group: '整開' } };
+  const section = { unit: '2S5', kind: '選修', slots: ['一2'], core: '否', name: '自然科學課程' };
+  assert.ok(S.matchesSearchFilters(section, { types: ['必修', '自然科學類通識'] }, section.slots, units));
+  assert.ok(S.matchesSearchFilters(section, { types: ['通識'] }, section.slots, units));
+  assert.ok(S.matchesSearchFilters(section, { types: ['整開'] }, section.slots, units));
+  assert.ok(!S.matchesSearchFilters(section, { types: ['必修', '核心通識'] }, section.slots, units));
+  assert.ok(!S.matchesSearchFilters(section, { types: ['自然科學類通識'], slots: ['二4'] }, section.slots, units));
+  assert.strictEqual(N.genedUnitCategory({ unit: '2S6' }, catalog.units), '跨領域類通識');
+});
 test('通識開課單位名稱歸入課程類型，非通識單位維持原類型', () => {
   const section = { unit: '2S5', kind: '選修' };
   assert.strictEqual(N.genedUnitCategory(section, catalog.units), '自然科學類通識');

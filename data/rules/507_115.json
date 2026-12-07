@@ -1,0 +1,226 @@
+{
+  "id": "507-115",
+  "dept": "507",
+  "deptName": "韓國語文學系",
+  "deptShort": "韓文",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 51 學分（9 科），規定必修（含群修）51 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大韓國語文學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "507"
+      ]
+    },
+    "college": {
+      "label": "需為本院（外國語文學院）開課",
+      "unitPrefixes": [
+        "5"
+      ],
+      "targetIncludes": [
+        "英文",
+        "阿文",
+        "斯語",
+        "日文",
+        "韓文",
+        "土文",
+        "歐文",
+        "東南",
+        "外語",
+        "外文",
+        "外語學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "cap",
+      "units": [
+        "7S1"
+      ],
+      "max": 2,
+      "label": "全民國防教育軍事訓練採計 2 學分為畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 2,
+      "label": "體育選修課採計 2 學分為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "1.階梯式課程受擋修之限制。2.全民國防教育軍事訓練與體育選修課各採計兩學分為畢業學分。3.歷年國內校際選課學分總數，不得超過最低應修畢業學分數1/4。4.其餘規定依本系選課、學分承認注意事項及學校規定辦理。"
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "初級韓國語",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "初級韓國語"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_2",
+      "name": "韓語口說訓練（一）",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "韓語口說訓練（一）"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_3",
+      "name": "韓國學概論",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "韓國學概論"
+      ]
+    },
+    {
+      "id": "req_4",
+      "name": "中級韓國語",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "中級韓國語"
+      ],
+      "note": "全學年課程；初級韓國語",
+      "prereq": [
+        "req_1"
+      ],
+      "prereqNote": "初級韓國語"
+    },
+    {
+      "id": "req_5",
+      "name": "韓語口說訓練（二）",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "韓語口說訓練（二）"
+      ],
+      "note": "全學年課程；韓語口說訓練（一）",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "韓語口說訓練（一）"
+    },
+    {
+      "id": "req_6",
+      "name": "韓語語法與應用",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "韓語語法與應用"
+      ],
+      "note": "全學年課程；初級韓國語",
+      "prereq": [
+        "req_1"
+      ],
+      "prereqNote": "初級韓國語"
+    },
+    {
+      "id": "req_7",
+      "name": "高級韓國語",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "高級韓國語"
+      ],
+      "note": "全學年課程；中級韓國語",
+      "prereq": [
+        "req_4"
+      ],
+      "prereqNote": "中級韓國語"
+    },
+    {
+      "id": "req_8",
+      "name": "韓文寫作",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "韓文寫作"
+      ],
+      "note": "全學年課程；韓語語法與應用",
+      "prereq": [
+        "req_6"
+      ],
+      "prereqNote": "韓語語法與應用"
+    },
+    {
+      "id": "req_9",
+      "name": "韓語口說訓練（三）",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "韓語口說訓練（三）"
+      ],
+      "note": "全學年課程；韓語口說訓練（二）",
+      "prereq": [
+        "req_5"
+      ],
+      "prereqNote": "韓語口說訓練（二）"
+    }
+  ]
+}

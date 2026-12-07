@@ -1,0 +1,357 @@
+{
+  "id": "206-115",
+  "dept": "206",
+  "deptName": "公共行政學系",
+  "deptShort": "公行",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 57 學分（22 科），規定必修（含群修）57 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大公共行政學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 57,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "206"
+      ]
+    },
+    "college": {
+      "label": "需為本院（社會科學學院）開課",
+      "unitPrefixes": [
+        "2"
+      ],
+      "targetIncludes": [
+        "政治",
+        "外交",
+        "社會",
+        "財政",
+        "公行",
+        "地政",
+        "經濟",
+        "民族",
+        "社科院",
+        "社會科學學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "最低畢業學分128學分，包含以下三項：1.校共同必修32學分：含通識28學分，體育必修課4學分。依本校規定修習，請注意各類通識必須修畢學分數之上下限。超修通識不採計為畢業學分。2.公行系專業必修57學分：如以上公行系專業必修科目表，須於本系修習，未經系辦核准，不得以外系相同名稱課程替代。單學期必修科目，學生如修習外系相同名稱課程全學年上學期學分數逾規定上限時，依本表所訂科目學分數採計學分，修習該科目下學期課程亦得計入本系選修學分計算。3.選修學分39學分：包含公行系專業選修(科目代號前三碼為206)、外系(校)選修、學程、輔系及雙主修。外校選修課程應經學系同意後始得採計為畢業學分。選修全民國防教育軍事訓練、體育選修課不採計為畢業學分。"
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "行政學",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "行政學"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_2",
+      "name": "公共政策新興議題",
+      "credits": 1,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "公共政策新興議題"
+      ]
+    },
+    {
+      "id": "req_3",
+      "name": "行政統計學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "行政統計學"
+      ]
+    },
+    {
+      "id": "req_4",
+      "name": "政治學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "政治學"
+      ]
+    },
+    {
+      "id": "req_5",
+      "name": "經濟學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "經濟學"
+      ]
+    },
+    {
+      "id": "req_6",
+      "name": "中華民國憲法",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "中華民國憲法"
+      ]
+    },
+    {
+      "id": "req_7",
+      "name": "公共行政新興議題",
+      "credits": 1,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "公共行政新興議題"
+      ]
+    },
+    {
+      "id": "req_8",
+      "name": "社會學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "names": [
+        "社會學"
+      ]
+    },
+    {
+      "id": "req_9",
+      "name": "科技與政府",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "科技與政府"
+      ]
+    },
+    {
+      "id": "req_10",
+      "name": "公共政策",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "公共政策"
+      ]
+    },
+    {
+      "id": "req_11",
+      "name": "比較行政",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "比較行政"
+      ]
+    },
+    {
+      "id": "req_12",
+      "name": "政府預算與財政",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "政府預算與財政"
+      ]
+    },
+    {
+      "id": "req_13",
+      "name": "研究設計與方法",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "研究設計與方法"
+      ]
+    },
+    {
+      "id": "req_14",
+      "name": "公共人力資源管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "公共人力資源管理"
+      ]
+    },
+    {
+      "id": "req_15",
+      "name": "全球公共事務治理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "全球公共事務治理"
+      ]
+    },
+    {
+      "id": "req_16",
+      "name": "政策分析",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "政策分析"
+      ]
+    },
+    {
+      "id": "req_17",
+      "name": "行政法",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "行政法"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_18",
+      "name": "公民社會組織與創新",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "公民社會組織與創新"
+      ]
+    },
+    {
+      "id": "req_19",
+      "name": "公共價值與公務倫理",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "公共價值與公務倫理"
+      ]
+    },
+    {
+      "id": "req_20",
+      "name": "地方治理",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "地方治理"
+      ]
+    },
+    {
+      "id": "req_21",
+      "name": "人工智慧與公共治理",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "人工智慧與公共治理"
+      ]
+    },
+    {
+      "id": "req_22",
+      "name": "組織理論與管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "組織理論與管理"
+      ]
+    }
+  ]
+}

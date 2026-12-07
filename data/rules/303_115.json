@@ -1,0 +1,407 @@
+{
+  "id": "303-115",
+  "dept": "303",
+  "deptName": "會計學系",
+  "deptShort": "會計",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 54 學分（20 科）、群A：七選一，規定必修（含群修）57 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大會計學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 57,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "303"
+      ]
+    },
+    "college": {
+      "label": "需為本院（商學院）開課",
+      "unitPrefixes": [
+        "3"
+      ],
+      "targetIncludes": [
+        "國貿",
+        "金融",
+        "會計",
+        "統計",
+        "企管",
+        "資管",
+        "財管",
+        "風管",
+        "商院",
+        "商學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "1、本系專業必修課程非經系主任核可，不得至外系修習。2、必(群)修科目單學期課程，修習全學年上學期科目學分數逾規定上限時，依本表所訂該科目學分數採計學分，修習該科目下學期課程亦計入本系選修學分計算。3、「全民國防教育軍事訓練」課程及體育選修課不計入畢業學分。4.「商業分析」課程包含不同領域，每學期開課將依師資專長給予不同的副標題，該科目在群修課程(7選1)中至多僅採計(3學分)，其餘修課學分將計入學生的選修學分。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "群A（七選一）",
+      "minCredits": 3,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "college",
+      "courses": [
+        "風險管理",
+        "管理學",
+        "行銷管理",
+        "財務管理",
+        "人力資源管理",
+        "商業分析",
+        "營運與供應鏈管理"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "民法概要",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "民法概要"
+      ]
+    },
+    {
+      "id": "req_2",
+      "name": "初級會計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "初級會計學（一）"
+      ]
+    },
+    {
+      "id": "req_3",
+      "name": "經濟學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "college",
+      "names": [
+        "經濟學"
+      ]
+    },
+    {
+      "id": "req_4",
+      "name": "初級會計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "初級會計學（二）"
+      ],
+      "note": "初級會計學（一）",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "初級會計學（一）"
+    },
+    {
+      "id": "req_5",
+      "name": "微積分",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "names": [
+        "微積分"
+      ]
+    },
+    {
+      "id": "req_6",
+      "name": "統計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "college",
+      "names": [
+        "統計學（一）"
+      ]
+    },
+    {
+      "id": "req_7",
+      "name": "統計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "college",
+      "names": [
+        "統計學（二）"
+      ]
+    },
+    {
+      "id": "req_8",
+      "name": "中級會計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "college",
+      "names": [
+        "中級會計學（一）"
+      ],
+      "note": "初級會計學（二）",
+      "prereq": [
+        "req_4"
+      ],
+      "prereqNote": "初級會計學（二）"
+    },
+    {
+      "id": "req_9",
+      "name": "成本管理會計（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "college",
+      "names": [
+        "成本管理會計（一）"
+      ],
+      "note": "初級會計學（二）",
+      "prereq": [
+        "req_4"
+      ],
+      "prereqNote": "初級會計學（二）"
+    },
+    {
+      "id": "req_10",
+      "name": "商事法",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "names": [
+        "商事法"
+      ]
+    },
+    {
+      "id": "req_11",
+      "name": "中級會計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "college",
+      "names": [
+        "中級會計學（二）"
+      ],
+      "note": "中級會計學（一）",
+      "prereq": [
+        "req_8"
+      ],
+      "prereqNote": "中級會計學（一）"
+    },
+    {
+      "id": "req_12",
+      "name": "成本管理會計（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "college",
+      "names": [
+        "成本管理會計（二）"
+      ],
+      "note": "成本管理會計（一）",
+      "prereq": [
+        "req_9"
+      ],
+      "prereqNote": "成本管理會計（一）"
+    },
+    {
+      "id": "req_13",
+      "name": "中級會計學（三）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "中級會計學（三）"
+      ],
+      "note": "中級會計學（二）",
+      "prereq": [
+        "req_11"
+      ],
+      "prereqNote": "中級會計學（二）"
+    },
+    {
+      "id": "req_14",
+      "name": "高級會計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "高級會計學（一）"
+      ],
+      "note": "中級會計學（二）",
+      "prereq": [
+        "req_11"
+      ],
+      "prereqNote": "中級會計學（二）"
+    },
+    {
+      "id": "req_15",
+      "name": "會計資訊系統（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "會計資訊系統（一）"
+      ],
+      "note": "初級會計學（二）",
+      "prereq": [
+        "req_4"
+      ],
+      "prereqNote": "初級會計學（二）"
+    },
+    {
+      "id": "req_16",
+      "name": "企業倫理與社會責任",
+      "credits": 1,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "scope": "college",
+      "names": [
+        "企業倫理與社會責任"
+      ]
+    },
+    {
+      "id": "req_17",
+      "name": "高級會計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "高級會計學（二）"
+      ],
+      "note": "高級會計學（一）",
+      "prereq": [
+        "req_14"
+      ],
+      "prereqNote": "高級會計學（一）"
+    },
+    {
+      "id": "req_18",
+      "name": "審計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "審計學（一）"
+      ],
+      "note": "中級會計學（二）",
+      "prereq": [
+        "req_11"
+      ],
+      "prereqNote": "中級會計學（二）"
+    },
+    {
+      "id": "req_19",
+      "name": "審計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "4-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "審計學（二）"
+      ],
+      "note": "審計學（一）",
+      "prereq": [
+        "req_18"
+      ],
+      "prereqNote": "審計學（一）"
+    },
+    {
+      "id": "req_20",
+      "name": "電腦審計",
+      "credits": 1,
+      "semesters": 1,
+      "suggest": [
+        "4-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "電腦審計"
+      ],
+      "note": "審計學（一）",
+      "prereq": [
+        "req_18"
+      ],
+      "prereqNote": "審計學（一）"
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "id": "207-lsi-115",
+  "dept": "207-lsi",
+  "deptName": "地政學系（土地測量與資訊組）",
+  "deptShort": "地政土測",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 51 學分（17 科），規定必修（含群修）51 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大地政學系【學士班】【土地測量與資訊組】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "207"
+      ]
+    },
+    "college": {
+      "label": "需為本院（社會科學學院）開課",
+      "unitPrefixes": [
+        "2"
+      ],
+      "targetIncludes": [
+        "政治",
+        "外交",
+        "社會",
+        "財政",
+        "公行",
+        "地政",
+        "經濟",
+        "民族",
+        "社科院",
+        "社會科學學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "1.學生應依本表科目修習及採計學分數，超修學分數不計入畢業學分。2.微積分甲修習全學年上學科目學分數逾規定上限時，依本表所訂該科目學分數採計學分，修習該科目下學期課程亦計入本系選修學分計算。3.全民國防教育軍事訓練（軍訓）選修與體育選修課不計入畢業學分。"
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "民法（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "民法（一）"
+      ]
+    },
+    {
+      "id": "req_2",
+      "name": "統計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "統計學（一）"
+      ]
+    },
+    {
+      "id": "req_3",
+      "name": "測量學及實習",
+      "credits": 4,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "測量學及實習"
+      ],
+      "note": "本科目為4學分課程，但每週上課6小時。"
+    },
+    {
+      "id": "req_4",
+      "name": "微積分甲",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "微積分甲"
+      ]
+    },
+    {
+      "id": "req_5",
+      "name": "計算機程式設計",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "names": [
+        "計算機程式設計"
+      ]
+    },
+    {
+      "id": "req_6",
+      "name": "測量平差法（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "names": [
+        "測量平差法（一）"
+      ]
+    },
+    {
+      "id": "req_7",
+      "name": "地理資訊科學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "names": [
+        "地理資訊科學"
+      ]
+    },
+    {
+      "id": "req_8",
+      "name": "土地法（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "names": [
+        "土地法（一）"
+      ],
+      "note": "建議先修「民法（一）（二）」"
+    },
+    {
+      "id": "req_9",
+      "name": "大地測量學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "names": [
+        "大地測量學"
+      ]
+    },
+    {
+      "id": "req_10",
+      "name": "測量平差法（二）",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "names": [
+        "測量平差法（二）"
+      ]
+    },
+    {
+      "id": "req_11",
+      "name": "空間資料模型",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "names": [
+        "空間資料模型"
+      ],
+      "note": "建議先修「地理資訊科學」"
+    },
+    {
+      "id": "req_12",
+      "name": "衛星定位測量",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "names": [
+        "衛星定位測量"
+      ]
+    },
+    {
+      "id": "req_13",
+      "name": "地籍測量及實習",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "names": [
+        "地籍測量及實習"
+      ],
+      "note": "1.先修科目為「測量學及實習」。 2.本科目為3學分課程，但每週上課5小時。",
+      "prereq": [
+        "req_3"
+      ],
+      "prereqNote": "1.先修科目為「測量學及實習」。 2.本科目為3學分課程，但每週上課5小時。"
+    },
+    {
+      "id": "req_14",
+      "name": "地圖學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "names": [
+        "地圖學"
+      ]
+    },
+    {
+      "id": "req_15",
+      "name": "航空攝影測量學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "names": [
+        "航空攝影測量學"
+      ]
+    },
+    {
+      "id": "req_16",
+      "name": "土地政策",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "names": [
+        "土地政策"
+      ],
+      "note": "建議先修「土地制度史」"
+    },
+    {
+      "id": "req_17",
+      "name": "遙感探測",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "names": [
+        "遙感探測"
+      ]
+    }
+  ]
+}

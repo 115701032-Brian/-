@@ -1,0 +1,193 @@
+{
+  "id": "103-115",
+  "dept": "103",
+  "deptName": "歷史學系",
+  "deptShort": "歷史",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 18 學分（6 科）、群修 33 學分（群A 專題類 9 學分、群B 專史類 24 學分，合計 51 學分）、最低畢業總學分 128、需為本系開課、全民國防與體育選修不計入畢業學分。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大歷史學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "103"
+      ]
+    },
+    "college": {
+      "label": "需為本院（文學院）開課",
+      "unitPrefixes": [
+        "1"
+      ],
+      "targetIncludes": [
+        "中文",
+        "歷史",
+        "哲學",
+        "文院",
+        "文學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不計入畢業學分"
+    }
+  ],
+  "specialRules": [
+    "專業必修 51 學分包含：核心必修 18 學分、專題類（群A）9 學分、專史類（群B）24 學分。",
+    "一般選修可任選本系或外系學分，包括輔系、雙主修、學程及本校各系所開課程，惟選修之全民國防教育軍事訓練、體育選修課、超修之通識不計入畢業學分。",
+    "三、四年級同學可上修本系碩士班「專題類」課程，得計入專題類（群A）學分。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "專題類",
+      "minCredits": 9,
+      "suggest": [
+        "3-1",
+        "3-2",
+        "4-1",
+        "4-2"
+      ],
+      "scope": "dept"
+    },
+    {
+      "id": "groupB",
+      "name": "專史類",
+      "minCredits": 24,
+      "suggest": [
+        "2-1",
+        "2-2",
+        "3-1",
+        "3-2",
+        "4-1",
+        "4-2"
+      ],
+      "scope": "dept"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "civ1",
+      "name": "台灣、東亞與世界文明（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "台灣、東亞與世界文明（一）"
+      ],
+      "codes": [
+        "103261"
+      ]
+    },
+    {
+      "id": "method",
+      "name": "歷史思惟與方法",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "歷史思惟與方法"
+      ],
+      "codes": [
+        "103264"
+      ]
+    },
+    {
+      "id": "civ2",
+      "name": "台灣、東亞與世界文明（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "台灣、東亞與世界文明（二）"
+      ],
+      "codes": [
+        "103262"
+      ]
+    },
+    {
+      "id": "reading",
+      "name": "歷史閱讀與書寫",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "歷史閱讀與書寫"
+      ],
+      "codes": [
+        "103265"
+      ]
+    },
+    {
+      "id": "civ3",
+      "name": "台灣、東亞與世界文明（三）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "台灣、東亞與世界文明（三）"
+      ],
+      "codes": [
+        "103263"
+      ]
+    },
+    {
+      "id": "practice",
+      "name": "史學多元實踐",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "史學多元實踐"
+      ],
+      "codes": [
+        "103277"
+      ],
+      "note": "單學期課程，建議於大三上或大三下擇一修習"
+    }
+  ]
+}

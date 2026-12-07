@@ -1,7 +1,507 @@
 {
   "format": "畢業規則：每個檔案對應「系所＋入學年度」，欄位說明見 README.md",
   "rules": [
-    { "dept": "308", "entryYears": [113, 114, 115], "file": "rules/308_113-115.json", "coverage": "full" },
-    { "dept": "308", "entryYears": [112], "file": "rules/308_112.json", "coverage": "partial" }
+    {
+      "dept": "101",
+      "deptName": "中國文學系",
+      "deptShort": "中文",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/101_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "102-nt",
+      "deptName": "教育學系（非師資組）",
+      "deptShort": "教育非師資",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/102-nt_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "102-t",
+      "deptName": "教育學系（師資組）",
+      "deptShort": "教育師資",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/102-t_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "103",
+      "deptName": "歷史學系",
+      "deptShort": "歷史",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/103_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "104",
+      "deptName": "哲學系",
+      "deptShort": "哲學",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/104_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "202",
+      "deptName": "政治學系",
+      "deptShort": "政治",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/202_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "203",
+      "deptName": "外交學系",
+      "deptShort": "外交",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/203_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "204",
+      "deptName": "社會學系",
+      "deptShort": "社會",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/204_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "205-fm",
+      "deptName": "財政學系（財政管理組）",
+      "deptShort": "財政財管",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/205-fm_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "205-pe",
+      "deptName": "財政學系（公共經濟組）",
+      "deptShort": "財政公經",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/205-pe_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "205-tx",
+      "deptName": "財政學系（稅務組）",
+      "deptShort": "財政稅務",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/205-tx_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "206",
+      "deptName": "公共行政學系",
+      "deptShort": "公行",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/206_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "207-lm",
+      "deptName": "地政學系（土地管理組）",
+      "deptShort": "地政土管",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/207-lm_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "207-lrp",
+      "deptName": "地政學系（土地資源規劃組）",
+      "deptShort": "地政土資",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/207-lrp_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "207-lsi",
+      "deptName": "地政學系（土地測量與資訊組）",
+      "deptShort": "地政土測",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/207-lsi_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "208",
+      "deptName": "經濟學系",
+      "deptShort": "經濟",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/208_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "209",
+      "deptName": "民族學系",
+      "deptShort": "民族",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/209_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "301",
+      "deptName": "國際經營與貿易學系",
+      "deptShort": "國貿",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/301_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "302",
+      "deptName": "金融學系",
+      "deptShort": "金融",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/302_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "303",
+      "deptName": "會計學系",
+      "deptShort": "會計",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/303_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "304",
+      "deptName": "統計學系",
+      "deptShort": "統計",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/304_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "305",
+      "deptName": "企業管理學系",
+      "deptShort": "企管",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/305_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "306",
+      "deptName": "資訊管理學系",
+      "deptShort": "資管",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/306_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "307",
+      "deptName": "財務管理學系",
+      "deptShort": "財管",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/307_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "308",
+      "deptName": "風險管理與保險學系",
+      "deptShort": "風管",
+      "entryYears": [
+        113,
+        114,
+        115
+      ],
+      "file": "rules/308_113-115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "308",
+      "deptName": "風險管理與保險學系",
+      "deptShort": "風管",
+      "entryYears": [
+        112
+      ],
+      "file": "rules/308_112.json",
+      "coverage": "partial"
+    },
+    {
+      "dept": "401",
+      "deptName": "新聞學系",
+      "deptShort": "新聞",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/401_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "402",
+      "deptName": "廣告學系",
+      "deptShort": "廣告",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/402_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "403",
+      "deptName": "廣播電視學系",
+      "deptShort": "廣電",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/403_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "405",
+      "deptName": "傳播學院大一大二不分系",
+      "deptShort": "傳院不分系",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/405_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "501",
+      "deptName": "英國語文學系",
+      "deptShort": "英文",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/501_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "502",
+      "deptName": "阿拉伯語文學系",
+      "deptShort": "阿文",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/502_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "504",
+      "deptName": "斯拉夫語文學系",
+      "deptShort": "斯語",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/504_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "506",
+      "deptName": "日本語文學系",
+      "deptShort": "日文",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/506_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "507",
+      "deptName": "韓國語文學系",
+      "deptShort": "韓文",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/507_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "508",
+      "deptName": "土耳其語文學系",
+      "deptShort": "土文",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/508_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "509-de",
+      "deptName": "歐洲語文學系（德文組）",
+      "deptShort": "歐文德",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/509-de_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "509-es",
+      "deptName": "歐洲語文學系（西班牙文組）",
+      "deptShort": "歐文西",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/509-es_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "509-fr",
+      "deptName": "歐洲語文學系（法文組）",
+      "deptShort": "歐文法",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/509-fr_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "510-id",
+      "deptName": "東南亞語文學系（印尼文組）",
+      "deptShort": "東南印",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/510-id_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "510-th",
+      "deptName": "東南亞語文學系（泰文組）",
+      "deptShort": "東南泰",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/510-th_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "510-vi",
+      "deptName": "東南亞語文學系（越文組）",
+      "deptShort": "東南越",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/510-vi_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "601",
+      "deptName": "法律學系",
+      "deptShort": "法律",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/601_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "701",
+      "deptName": "應用數學系",
+      "deptShort": "應數",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/701_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "702",
+      "deptName": "心理學系",
+      "deptShort": "心理",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/702_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "703",
+      "deptName": "資訊科學系",
+      "deptShort": "資科",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/703_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "781",
+      "deptName": "數位內容與科技學士學位學程",
+      "deptShort": "數位內容",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/781_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "782",
+      "deptName": "電子物理學士學位學程",
+      "deptShort": "電子物理",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/782_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "783",
+      "deptName": "人工智慧應用學士學位學程",
+      "deptShort": "人工智慧",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/783_115.json",
+      "coverage": "full"
+    },
+    {
+      "dept": "Z01",
+      "deptName": "創新國際學院學士班",
+      "deptShort": "創國",
+      "entryYears": [
+        115
+      ],
+      "file": "rules/Z01_115.json",
+      "coverage": "full"
+    }
   ]
 }

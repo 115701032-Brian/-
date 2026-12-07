@@ -1,0 +1,274 @@
+{
+  "id": "510-th-115",
+  "dept": "510-th",
+  "deptName": "東南亞語文學系（泰文組）",
+  "deptShort": "東南泰",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 32 學分（9 科）、群修 21 學分（群A 進階泰語類 6 選 3 共 6 學分、群B 第二東南亞語言類同一語種一學年 6 學分、群C 人文社會類 9 選 3 共 9 學分，合計 53 學分）、最低畢業總學分 128、全民國防不採計、體育選修採計 2 學分。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大東南亞語文學系【學士班】【泰文組】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 53,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "510"
+      ]
+    },
+    "college": {
+      "label": "需為本院（外國語文學院）開課",
+      "unitPrefixes": [
+        "5"
+      ],
+      "targetIncludes": [
+        "英文",
+        "阿文",
+        "斯語",
+        "日文",
+        "韓文",
+        "土文",
+        "歐文",
+        "東南",
+        "外語",
+        "外文",
+        "外語學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計為畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 2,
+      "label": "體育選修課採計 2 學分為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "專業必修 53 學分包含：泰國語文類必修 32 學分、群A 進階泰語類（6選3，6 學分）、群B 第二東南亞語言類（同一語種一學年 6 學分）、群C 人文社會類（9選3，9 學分）。",
+    "一、二、三年級必修科目有擋修規定；全學年科目未選修上學期者不得跳修下學期；第二東南亞語言單學期學分不採計為群修。",
+    "全民國防教育軍事訓練不採計為畢業學分；體育選修課採計 2 學分為畢業學分。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "群A（進階泰語類：6選3）",
+      "minCredits": 6,
+      "suggest": [
+        "3-1",
+        "3-2",
+        "4-1",
+        "4-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "泰國現代文學",
+        "進階泰語語法與寫作",
+        "泰國古典文學",
+        "進階泰語：政治經濟",
+        "泰語翻譯",
+        "泰語口譯"
+      ]
+    },
+    {
+      "id": "groupB",
+      "name": "群B（第二東南亞語言類：同一語種一學年 6 學分）",
+      "minCredits": 6,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "應用印尼語",
+        "應用越語"
+      ]
+    },
+    {
+      "id": "groupC",
+      "name": "群C（人文社會類：9選3）",
+      "minCredits": 9,
+      "suggest": [
+        "1-1",
+        "1-2",
+        "2-1",
+        "2-2",
+        "3-1",
+        "3-2",
+        "4-1",
+        "4-2"
+      ],
+      "courses": [
+        "東南亞民族與現況",
+        "東南亞發展與治理",
+        "東南亞社會與人文",
+        "全球觀點的東南亞研究（一）",
+        "東南亞政府與政治",
+        "東南亞歷史文化",
+        "全球觀點的東南亞研究（二）",
+        "東南亞經濟概論",
+        "東南亞藝術巡禮"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "th1",
+      "name": "初級泰語",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "初級泰語"
+      ]
+    },
+    {
+      "id": "gram1",
+      "name": "初級泰語語法與寫作",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "初級泰語語法與寫作"
+      ]
+    },
+    {
+      "id": "conv1",
+      "name": "初級泰語聽力與會話",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "初級泰語聽力與會話"
+      ]
+    },
+    {
+      "id": "cult",
+      "name": "泰國文化與社會",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "泰國文化與社會"
+      ]
+    },
+    {
+      "id": "th2",
+      "name": "中級泰語",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "中級泰語"
+      ],
+      "prereq": [
+        "th1"
+      ]
+    },
+    {
+      "id": "conv2",
+      "name": "中級泰語聽力與會話",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "中級泰語聽力與會話"
+      ],
+      "prereq": [
+        "conv1"
+      ]
+    },
+    {
+      "id": "gram2",
+      "name": "中級泰語語法與寫作",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "中級泰語語法與寫作"
+      ],
+      "prereq": [
+        "gram1"
+      ]
+    },
+    {
+      "id": "th3",
+      "name": "高級泰語",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "高級泰語"
+      ],
+      "prereq": [
+        "th2"
+      ]
+    },
+    {
+      "id": "conv3",
+      "name": "高級泰語聽力與會話",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "高級泰語聽力與會話"
+      ],
+      "prereq": [
+        "conv2"
+      ]
+    }
+  ]
+}

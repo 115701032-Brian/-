@@ -1,0 +1,241 @@
+{
+  "id": "701-115",
+  "dept": "701",
+  "deptName": "應用數學系",
+  "deptShort": "應數",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 51 學分（13 科），規定必修（含群修）51 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大應用數學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "701"
+      ]
+    },
+    "college": {
+      "label": "需為本院開課",
+      "unitPrefixes": [
+        "7"
+      ],
+      "targetIncludes": [
+        "應數",
+        "心理",
+        "資科",
+        "理學院",
+        "數位內容",
+        "電子物理",
+        "人工智慧",
+        "資訊學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "cap",
+      "units": [
+        "7S1"
+      ],
+      "max": 4,
+      "label": "全民國防教育軍事訓練採計 4 學分為畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 4,
+      "label": "體育選修課採計 4 學分為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "1.校共同必修包含通識及體育必修課，依本校規定修習，請注意各類通識必須修畢學分數之上下限，超修通識不採計為畢業學分。2.本系專業必修51學分，請參照本表，且須於本系修習。未經本系核准，不得以外系相同名稱課程替代。單學期必修科目，學生如修習外系相同名稱課程，全學年上學期學分數逾規定上限時，依本表所定科目學分數採計學分；修習該科目下學期課程亦得計入本系選修學分計算。3.選修學分包含本系專業選修、外系(校)選修、學程、輔系及雙主修等。全民國防教育軍事訓練及體育選修課各採計四學分為畢業學分。"
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "微積分",
+      "credits": 8,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "微積分"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_2",
+      "name": "計算機程式",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "計算機程式"
+      ]
+    },
+    {
+      "id": "req_3",
+      "name": "數學導論",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "數學導論"
+      ]
+    },
+    {
+      "id": "req_4",
+      "name": "離散數學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "離散數學"
+      ]
+    },
+    {
+      "id": "req_5",
+      "name": "線性代數",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "線性代數"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_6",
+      "name": "高等微積分",
+      "credits": 8,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "高等微積分"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_7",
+      "name": "微分方程",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "微分方程"
+      ]
+    },
+    {
+      "id": "req_8",
+      "name": "機率論",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "機率論"
+      ]
+    },
+    {
+      "id": "req_9",
+      "name": "統計學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "統計學"
+      ]
+    },
+    {
+      "id": "req_10",
+      "name": "代數學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "代數學"
+      ]
+    },
+    {
+      "id": "req_11",
+      "name": "作業研究",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "作業研究"
+      ]
+    },
+    {
+      "id": "req_12",
+      "name": "數值分析",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "數值分析"
+      ]
+    },
+    {
+      "id": "req_13",
+      "name": "複變函數論",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "複變函數論"
+      ]
+    }
+  ]
+}

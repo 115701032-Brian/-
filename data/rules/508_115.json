@@ -1,0 +1,231 @@
+{
+  "id": "508-115",
+  "dept": "508",
+  "deptName": "土耳其語文學系",
+  "deptShort": "土文",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 51 學分（11 科，無群修）、最低畢業總學分 128、需為本系開課、全民國防與體育選修至多各採計 2 學分。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大土耳其語文學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "508"
+      ]
+    },
+    "college": {
+      "label": "需為本院（外國語文學院）開課",
+      "unitPrefixes": [
+        "5"
+      ],
+      "targetIncludes": [
+        "英文",
+        "阿文",
+        "斯語",
+        "日文",
+        "韓文",
+        "土文",
+        "歐文",
+        "東南",
+        "外語",
+        "外文",
+        "外語學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "cap",
+      "units": [
+        "7S1"
+      ],
+      "max": 2,
+      "label": "全民國防教育軍事訓練至多採計 2 學分為畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 2,
+      "label": "體育選修課至多採計 2 學分為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "土耳其語視聽與會話(一)(二)採雙班教學。",
+    "全民國防教育軍事訓練及體育選修課至多各採計 2 學分為畢業學分。"
+  ],
+  "requirements": [
+    {
+      "id": "conv1",
+      "name": "土耳其語視聽與會話（一）",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "土耳其語視聽與會話（一）"
+      ],
+      "note": "採雙班教學；全學年課程"
+    },
+    {
+      "id": "turk1",
+      "name": "大一土耳其語",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "大一土耳其語"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "intro",
+      "name": "土耳其通論",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "土耳其通論"
+      ]
+    },
+    {
+      "id": "conv2",
+      "name": "土耳其語視聽與會話（二）",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "土耳其語視聽與會話（二）"
+      ],
+      "note": "採雙班教學；全學年課程"
+    },
+    {
+      "id": "turk2",
+      "name": "大二土耳其語",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "大二土耳其語"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "lit",
+      "name": "土耳其文學概論",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "土耳其文學概論"
+      ]
+    },
+    {
+      "id": "seminar",
+      "name": "土耳其文史專題",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "土耳其文史專題"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "conv3",
+      "name": "土耳其語視聽與會話（三）",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "土耳其語視聽與會話（三）"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "gram",
+      "name": "土耳其語語法與寫作",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "土耳其語語法與寫作"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "conv4",
+      "name": "土耳其語視聽與會話（四）",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "4-1",
+        "4-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "土耳其語視聽與會話（四）"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "trans",
+      "name": "土耳其語翻譯",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "4-1",
+        "4-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "土耳其語翻譯"
+      ],
+      "note": "全學年課程"
+    }
+  ]
+}

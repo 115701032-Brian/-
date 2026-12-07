@@ -1,0 +1,374 @@
+{
+  "id": "203-115",
+  "dept": "203",
+  "deptName": "外交學系",
+  "deptShort": "外交",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 48 學分（14 科）、群A：至少十選一。此科目限制人數，但修習相關第二外語者優先選課。 群B：至少四選一。，規定必修（含群修）54 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大外交學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 54,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "203"
+      ]
+    },
+    "college": {
+      "label": "需為本院（社會科學學院）開課",
+      "unitPrefixes": [
+        "2"
+      ],
+      "targetIncludes": [
+        "政治",
+        "外交",
+        "社會",
+        "財政",
+        "公行",
+        "地政",
+        "經濟",
+        "民族",
+        "社科院",
+        "社會科學學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "一、本系必修共54學分，校定通識28學分，體育必修課4學分，選修42學分。二、多修習之本系必修課程可採計為選修學分，學程、輔系、雙主修學分亦可列入選修。三、本系必修（含群修）課程以修習本系開設之課程為原則，如因特殊原因擬修習他系科目名稱、學分數及學期數相同或學分數、學期數較多之相同名稱科目時，修習前需經本系同意，並依本表規定採計學分。四、本系開設之必修科目不收外系生（區域研究例外），輔系及雙主修學生不在此限。五、全民國防教育軍事訓練及體育選修課不採計為畢業學分。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "群A（區域研究：至少十選一）",
+      "minCredits": 3,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "區域研究—中東國際關係",
+        "區域研究—北美國際關係",
+        "區域研究—拉丁美洲國際關係",
+        "區域研究—東北亞國際關係",
+        "區域研究—東南亞國際關係",
+        "區域研究—非洲國際關係",
+        "區域研究—俄國與東歐國際關係",
+        "區域研究—南亞國際關係",
+        "區域研究—歐盟國際關係",
+        "區域研究—澳紐與太平洋島國國際關係"
+      ],
+      "note": "先修：國際關係、比較政府與政治"
+    },
+    {
+      "id": "groupB",
+      "name": "群B（國際經貿類：至少四選一）",
+      "minCredits": 3,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "國際行銷",
+        "國際金融",
+        "國際貿易",
+        "國際經濟"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "經濟學",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "names": [
+        "經濟學"
+      ],
+      "courseCodes": [
+        "000219"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_2",
+      "name": "政治學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "政治學"
+      ],
+      "courseCodes": [
+        "000226"
+      ]
+    },
+    {
+      "id": "req_3",
+      "name": "國際關係",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "國際關係"
+      ],
+      "courseCodes": [
+        "000227"
+      ]
+    },
+    {
+      "id": "req_4",
+      "name": "中國外交史",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "中國外交史"
+      ],
+      "courseCodes": [
+        "203010"
+      ]
+    },
+    {
+      "id": "req_5",
+      "name": "西洋外交史",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "西洋外交史"
+      ],
+      "courseCodes": [
+        "203009"
+      ]
+    },
+    {
+      "id": "req_6",
+      "name": "中國大陸研究",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "中國大陸研究"
+      ],
+      "courseCodes": [
+        "203066"
+      ]
+    },
+    {
+      "id": "req_7",
+      "name": "質性與量化研究方法導論",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "質性與量化研究方法導論"
+      ],
+      "courseCodes": [
+        "203070"
+      ]
+    },
+    {
+      "id": "req_8",
+      "name": "國際安全",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "國際安全"
+      ],
+      "courseCodes": [
+        "203060"
+      ],
+      "note": "國際關係",
+      "prereq": [
+        "req_3"
+      ],
+      "prereqNote": "國際關係"
+    },
+    {
+      "id": "req_9",
+      "name": "國際政治經濟學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "國際政治經濟學"
+      ],
+      "courseCodes": [
+        "203056"
+      ],
+      "note": "國際關係",
+      "prereq": [
+        "req_3"
+      ],
+      "prereqNote": "國際關係"
+    },
+    {
+      "id": "req_10",
+      "name": "比較政府與政治",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "比較政府與政治"
+      ],
+      "courseCodes": [
+        "203064"
+      ],
+      "note": "政治學",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "政治學"
+    },
+    {
+      "id": "req_11",
+      "name": "國際組織",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "國際組織"
+      ],
+      "courseCodes": [
+        "203004"
+      ],
+      "note": "國際關係",
+      "prereq": [
+        "req_3"
+      ],
+      "prereqNote": "國際關係"
+    },
+    {
+      "id": "req_12",
+      "name": "國際公法",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "國際公法"
+      ],
+      "courseCodes": [
+        "203007"
+      ],
+      "note": "全學年課程；國際關係",
+      "prereq": [
+        "req_3"
+      ],
+      "prereqNote": "國際關係"
+    },
+    {
+      "id": "req_13",
+      "name": "領導與外交決策分析",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "領導與外交決策分析"
+      ],
+      "courseCodes": [
+        "203071"
+      ],
+      "note": "國際關係",
+      "prereq": [
+        "req_3"
+      ],
+      "prereqNote": "國際關係"
+    },
+    {
+      "id": "req_14",
+      "name": "國際談判",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "國際談判"
+      ],
+      "courseCodes": [
+        "203059"
+      ],
+      "note": "國際關係",
+      "prereq": [
+        "req_3"
+      ],
+      "prereqNote": "國際關係"
+    }
+  ]
+}

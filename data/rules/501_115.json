@@ -1,0 +1,272 @@
+{
+  "id": "501-115",
+  "dept": "501",
+  "deptName": "英國語文學系",
+  "deptShort": "英文",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 33 學分（10 科）、群修 18 學分（群A 至少 1 門 3 學分、群B 至少 1 門 3 學分、群C 英美國文學 5 選 4 共 12 學分，合計 51 學分）、最低畢業總學分 128、先修規定、需為本系開課、全民國防與體育選修不採計畢業學分。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大英國語文學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "501"
+      ]
+    },
+    "college": {
+      "label": "需為本院（外國語文學院）開課",
+      "unitPrefixes": [
+        "5"
+      ],
+      "targetIncludes": [
+        "英文",
+        "阿文",
+        "斯語",
+        "日文",
+        "韓文",
+        "土文",
+        "歐文",
+        "東南",
+        "外語",
+        "外文",
+        "外語學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計為畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "專業必修 51 學分包含：核心必修 33 學分、群A 至少 1 門（3 學分）、群B 至少 1 門（3 學分）、群C 英、美國文學五門課程中至少必修四門（12 學分）。",
+    "有「銜接性質」及「(一)、(二)」之科目，不能同時選修，也不得跳修；兩學期皆通過者方能選修下一級課程。",
+    "全學年之科目，未選修「上學期」者不得跳修「下學期」；若上學期不及格，須經主任簽名核准，始得續修下學期。",
+    "全民國防教育軍事訓練及體育選修課不採計為畢業學分。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "群A（進階口語／寫作二選一）",
+      "minCredits": 3,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "進階英語口語訓練",
+        "進階寫作"
+      ]
+    },
+    {
+      "id": "groupB",
+      "name": "群B（語言學三選一）",
+      "minCredits": 3,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "語言與認知",
+        "語言學習導論",
+        "語言與社會"
+      ]
+    },
+    {
+      "id": "groupC",
+      "name": "群C（英、美國文學五選四）",
+      "minCredits": 12,
+      "suggest": [
+        "2-1",
+        "2-2",
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "英國文學：1600以前",
+        "英國文學：1600至1800",
+        "十九世紀英國文學",
+        "美國文學",
+        "二十世紀英國文學"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "ling",
+      "name": "英語語言學概論",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "英語語言學概論"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "westlit",
+      "name": "西洋文學概論",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "西洋文學概論"
+      ]
+    },
+    {
+      "id": "oral1",
+      "name": "英語口語訓練（一）：口語訓練與聽力",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "英語口語訓練（一）：口語訓練與聽力"
+      ]
+    },
+    {
+      "id": "writing1",
+      "name": "寫作與閱讀（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "寫作與閱讀（一）"
+      ]
+    },
+    {
+      "id": "litread",
+      "name": "文學作品讀法",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "文學作品讀法"
+      ]
+    },
+    {
+      "id": "oral2",
+      "name": "英語口語訓練（二）：口語訓練與閱讀",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "英語口語訓練（二）：口語訓練與閱讀"
+      ],
+      "prereq": [
+        "oral1"
+      ],
+      "prereqNote": "先修科目：英語口語訓練（一）：口語訓練與聽力"
+    },
+    {
+      "id": "writing2",
+      "name": "寫作與閱讀（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "寫作與閱讀（二）"
+      ],
+      "prereq": [
+        "writing1"
+      ],
+      "prereqNote": "先修科目：寫作與閱讀（一）"
+    },
+    {
+      "id": "oral3",
+      "name": "英語口語訓練（三）：口語訓練與閱讀",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "英語口語訓練（三）：口語訓練與閱讀"
+      ],
+      "prereq": [
+        "oral2"
+      ],
+      "prereqNote": "先修科目：英語口語訓練（二）：口語訓練與閱讀"
+    },
+    {
+      "id": "writing3",
+      "name": "寫作與閱讀（三）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "寫作與閱讀（三）"
+      ],
+      "prereq": [
+        "writing1",
+        "writing2"
+      ],
+      "prereqNote": "先修科目：寫作與閱讀（一）（二）"
+    },
+    {
+      "id": "trans",
+      "name": "翻譯專題",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "4-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "翻譯專題"
+      ]
+    }
+  ]
+}

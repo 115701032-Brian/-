@@ -1,0 +1,154 @@
+{
+  "id": "401-115",
+  "dept": "401",
+  "deptName": "新聞學系",
+  "deptShort": "新聞",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 12 學分（4 科），規定必修（含群修）24 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大新聞學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 24,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "401"
+      ]
+    },
+    "college": {
+      "label": "需為本院（傳播學院）開課",
+      "unitPrefixes": [
+        "4"
+      ],
+      "targetIncludes": [
+        "新聞",
+        "廣告",
+        "廣電",
+        "傳播",
+        "傳院",
+        "傳播學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "1.全民國防教育軍事訓練和體育選修課不列入畢業總學分。2.修讀本系者至少須修畢24學分，含各主修的必修2科共6學分；其他18學分必須於「新聞與資訊主修課程」或「媒體與文化主修課程」中修讀。3.「新聞與資訊主修群修課程科目表」、「媒體與文化主修群修課程科目表」請見本系網頁。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "媒體與文化主修群修課程（擇一主修修習 18 學分）",
+      "minCredits": 18,
+      "suggest": [
+        "3-1",
+        "3-2",
+        "4-1",
+        "4-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "媒體與文化主修群修課程"
+      ]
+    },
+    {
+      "id": "groupB",
+      "name": "新聞與資訊主修群修課程（擇一主修修習 18 學分）",
+      "minCredits": 18,
+      "suggest": [
+        "3-1",
+        "3-2",
+        "4-1",
+        "4-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "新聞與資訊主修群修課程"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "傳播學的想像",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "傳播學的想像"
+      ],
+      "note": "「媒體與文化主修」必修"
+    },
+    {
+      "id": "req_2",
+      "name": "新聞媒體實驗（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "新聞媒體實驗（一）"
+      ],
+      "note": "「新聞與資訊主修」必修"
+    },
+    {
+      "id": "req_3",
+      "name": "傳播方法與實踐",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "傳播方法與實踐"
+      ],
+      "note": "「媒體與文化主修」必修"
+    },
+    {
+      "id": "req_4",
+      "name": "新聞媒體實驗（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "新聞媒體實驗（二）"
+      ],
+      "note": "「新聞與資訊主修」必修"
+    }
+  ]
+}

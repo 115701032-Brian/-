@@ -1,0 +1,260 @@
+{
+  "id": "502-115",
+  "dept": "502",
+  "deptName": "阿拉伯語文學系",
+  "deptShort": "阿文",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 36 學分（10 科）、群修 15 學分（群A 語言類、群B 語言文化類、群C 文化類合計 15 學分，需選至少 3 門語言類課程，合計 51 學分）、最低畢業總學分 128、先修規定、需為本系開課、全民國防與體育選修不列入畢業學分。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大阿拉伯語文學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "502"
+      ]
+    },
+    "college": {
+      "label": "需為本院（外國語文學院）開課",
+      "unitPrefixes": [
+        "5"
+      ],
+      "targetIncludes": [
+        "英文",
+        "阿文",
+        "斯語",
+        "日文",
+        "韓文",
+        "土文",
+        "歐文",
+        "東南",
+        "外語",
+        "外文",
+        "外語學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不列入畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不列入畢業學分"
+    }
+  ],
+  "specialRules": [
+    "專業必修 51 學分包含：核心必修 36 學分、群修 15 學分（含群A 語言類、群B 語言文化類、群C 文化類，需選至少 3 門語言類課程）。",
+    "全民國防教育軍事訓練及體育選修課不列入本系畢業學分。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupABC",
+      "name": "群修（語言類／語言文化類／文化類合計 15 學分，需選至少 3 門群A 語言類）",
+      "minCredits": 15,
+      "suggest": [
+        "3-1",
+        "3-2",
+        "4-1",
+        "4-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "人工智慧與阿拉伯語翻譯修正",
+        "古典阿拉伯文選",
+        "阿拉伯語（三）",
+        "阿拉伯語（四）",
+        "阿拉伯語言學專題",
+        "阿拉伯語詞法學：文本閱讀",
+        "阿拉伯語語法（二）",
+        "阿拉伯應用文寫作",
+        "媒體阿拉伯語",
+        "古蘭經文選",
+        "阿拉伯情詩選",
+        "阿拉伯諺語",
+        "中東政治與經濟",
+        "伊斯蘭文明",
+        "伊斯蘭教派",
+        "阿拉伯文化專題",
+        "阿拉伯現代文學專題"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "arab1",
+      "name": "阿拉伯語（一）",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "阿拉伯語（一）"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "app_arab1",
+      "name": "應用阿拉伯語（一）",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "應用阿拉伯語（一）"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "world1",
+      "name": "阿拉伯世界概論（一）",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "阿拉伯世界概論（一）"
+      ],
+      "note": "實際修讀學期依開課規劃調整為主"
+    },
+    {
+      "id": "morph",
+      "name": "阿拉伯語詞法概論",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "阿拉伯語詞法概論"
+      ]
+    },
+    {
+      "id": "listen1",
+      "name": "阿拉伯語聽力與口說（一）",
+      "credits": 1,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "阿拉伯語聽力與口說（一）"
+      ]
+    },
+    {
+      "id": "arab2",
+      "name": "阿拉伯語（二）",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "阿拉伯語（二）"
+      ],
+      "prereq": [
+        "arab1"
+      ],
+      "prereqNote": "先修科目：阿拉伯語（一）"
+    },
+    {
+      "id": "gram1",
+      "name": "阿拉伯語語法（一）",
+      "credits": 4,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "阿拉伯語語法（一）"
+      ],
+      "prereq": [
+        "arab1"
+      ],
+      "prereqNote": "先修科目：阿拉伯語（一）"
+    },
+    {
+      "id": "app_arab2",
+      "name": "應用阿拉伯語（二）",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "應用阿拉伯語（二）"
+      ],
+      "prereq": [
+        "app_arab1"
+      ],
+      "prereqNote": "先修科目：應用阿拉伯語（一）"
+    },
+    {
+      "id": "world2",
+      "name": "阿拉伯世界概論（二）",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "阿拉伯世界概論（二）"
+      ],
+      "note": "實際修讀學期依開課規劃調整為主"
+    },
+    {
+      "id": "listen2",
+      "name": "阿拉伯語聽力與口說（二）",
+      "credits": 1,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "阿拉伯語聽力與口說（二）"
+      ],
+      "prereq": [
+        "listen1"
+      ],
+      "prereqNote": "先修科目：阿拉伯語聽力與口說（一）"
+    }
+  ]
+}

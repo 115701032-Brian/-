@@ -1,0 +1,218 @@
+{
+  "id": "104-115",
+  "dept": "104",
+  "deptName": "哲學系",
+  "deptShort": "哲學",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 27 學分（9 科）、群修「哲學進階課程」24 學分（合計 51 學分）、最低畢業總學分 128、需為本系開課、體育選修最多承認 1 學分、全民國防不列入畢業學分。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大哲學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "104"
+      ]
+    },
+    "college": {
+      "label": "需為本院（文學院）開課",
+      "unitPrefixes": [
+        "1"
+      ],
+      "targetIncludes": [
+        "中文",
+        "歷史",
+        "哲學",
+        "文院",
+        "文學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不列入畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 1,
+      "label": "體育選修課只承認 1 學分為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "除專業必修科目（共 27 學分）外，需修習本系開設之群修「哲學進階課程」24 學分。",
+    "體育選修課只承認 1 學分為畢業學分，全民國防教育軍事訓練不列入畢業學分。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "哲學進階課程",
+      "minCredits": 24,
+      "scope": "dept"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "west1",
+      "name": "西洋哲學史（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "西洋哲學史（一）"
+      ],
+      "codes": [
+        "104007"
+      ]
+    },
+    {
+      "id": "intro",
+      "name": "哲學概論",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "哲學概論"
+      ],
+      "codes": [
+        "104001"
+      ]
+    },
+    {
+      "id": "west2",
+      "name": "西洋哲學史（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "西洋哲學史（二）"
+      ],
+      "codes": [
+        "104082"
+      ]
+    },
+    {
+      "id": "logic",
+      "name": "邏輯",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "邏輯"
+      ],
+      "codes": [
+        "104049"
+      ]
+    },
+    {
+      "id": "chin1",
+      "name": "中國哲學史（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "中國哲學史（一）"
+      ],
+      "codes": [
+        "104006"
+      ]
+    },
+    {
+      "id": "ethics",
+      "name": "倫理學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "倫理學"
+      ],
+      "codes": [
+        "104005"
+      ]
+    },
+    {
+      "id": "chin2",
+      "name": "中國哲學史（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "中國哲學史（二）"
+      ],
+      "codes": [
+        "104077"
+      ]
+    },
+    {
+      "id": "epistemology",
+      "name": "知識論",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "知識論"
+      ],
+      "codes": [
+        "104003"
+      ]
+    },
+    {
+      "id": "metaphysics",
+      "name": "形上學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "形上學"
+      ],
+      "codes": [
+        "104002"
+      ]
+    }
+  ]
+}

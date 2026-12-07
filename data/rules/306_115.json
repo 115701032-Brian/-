@@ -1,0 +1,339 @@
+{
+  "id": "306-115",
+  "dept": "306",
+  "deptName": "資訊管理學系",
+  "deptShort": "資管",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 54 學分（18 科）、群A：兩門課選一門課，規定必修（含群修）57 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大資訊管理學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 57,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "306"
+      ]
+    },
+    "college": {
+      "label": "需為本院（商學院）開課",
+      "unitPrefixes": [
+        "3"
+      ],
+      "targetIncludes": [
+        "國貿",
+        "金融",
+        "會計",
+        "統計",
+        "企管",
+        "資管",
+        "財管",
+        "風管",
+        "商院",
+        "商學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "1.本系必修科目第一修需修本系所開，二修以上可至資科、應數或經系上認可之系修習。2.必(群)修科目單學期課程，修習全學年上學期科目學分數逾規定上限時，依本表所訂該科目學分數採計學分，修習該科目下學期課程亦計入本系選修學分計算。3.資訊系統專案設計共計分六組(班)，採志願方式進行分組。4.全民國防教育軍事訓練及體育選修課不採計為畢業學分。5.選修外系學分可承認為畢業學分。6.資訊系統專案設計必須連續修習三學期，否則必須重修，原先取得之學分不列入畢業學分，但若為第三學期不及格或缺修者，只需補修第三學期即可。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "群A（兩門課選一門課）",
+      "minCredits": 3,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "作業系統",
+        "網頁程式設計"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "微積分",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "names": [
+        "微積分"
+      ],
+      "courseCodes": [
+        "000712"
+      ],
+      "note": "商院共同必修"
+    },
+    {
+      "id": "req_2",
+      "name": "初級會計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "college",
+      "names": [
+        "初級會計學（一）"
+      ],
+      "note": "商院共同必修"
+    },
+    {
+      "id": "req_3",
+      "name": "計算機概論",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "計算機概論"
+      ]
+    },
+    {
+      "id": "req_4",
+      "name": "程式設計一",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "程式設計一"
+      ]
+    },
+    {
+      "id": "req_5",
+      "name": "經濟學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "經濟學"
+      ],
+      "note": "商院共同必修"
+    },
+    {
+      "id": "req_6",
+      "name": "管理學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2",
+        "2-1"
+      ],
+      "scope": "college",
+      "names": [
+        "管理學"
+      ],
+      "note": "商院共同必修"
+    },
+    {
+      "id": "req_7",
+      "name": "初級會計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "college",
+      "names": [
+        "初級會計學（二）"
+      ],
+      "note": "商院共同必修"
+    },
+    {
+      "id": "req_8",
+      "name": "程式設計二",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "程式設計二"
+      ]
+    },
+    {
+      "id": "req_9",
+      "name": "系統分析與設計",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "系統分析與設計"
+      ]
+    },
+    {
+      "id": "req_10",
+      "name": "統計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "college",
+      "names": [
+        "統計學（一）"
+      ],
+      "note": "商院共同必修"
+    },
+    {
+      "id": "req_11",
+      "name": "資料結構",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "資料結構"
+      ]
+    },
+    {
+      "id": "req_12",
+      "name": "資訊管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "資訊管理"
+      ],
+      "note": "必選之商院共同選修"
+    },
+    {
+      "id": "req_13",
+      "name": "商事法",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "names": [
+        "商事法"
+      ],
+      "courseCodes": [
+        "000604"
+      ],
+      "note": "商院共同必修"
+    },
+    {
+      "id": "req_14",
+      "name": "資料庫管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "資料庫管理"
+      ]
+    },
+    {
+      "id": "req_15",
+      "name": "管理科學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "管理科學"
+      ]
+    },
+    {
+      "id": "req_16",
+      "name": "企業倫理與社會責任",
+      "credits": 1,
+      "semesters": 1,
+      "suggest": [
+        "3-1",
+        "3-2",
+        "4-1",
+        "4-2"
+      ],
+      "scope": "college",
+      "names": [
+        "企業倫理與社會責任"
+      ],
+      "note": "商院共同必修"
+    },
+    {
+      "id": "req_17",
+      "name": "資訊系統專案設計",
+      "credits": 9,
+      "semesters": 3,
+      "suggest": [
+        "3-1",
+        "3-2",
+        "4-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "資訊系統專案設計"
+      ]
+    },
+    {
+      "id": "req_18",
+      "name": "企業資料通訊",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "企業資料通訊"
+      ]
+    }
+  ]
+}

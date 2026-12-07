@@ -1,0 +1,317 @@
+{
+  "id": "307-115",
+  "dept": "307",
+  "deptName": "財務管理學系",
+  "deptShort": "財管",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 45 學分（14 科）、群A：六門選一門 群B：五門選二門，規定必修（含群修）54 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大財務管理學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 54,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "307"
+      ]
+    },
+    "college": {
+      "label": "需為本院（商學院）開課",
+      "unitPrefixes": [
+        "3"
+      ],
+      "targetIncludes": [
+        "國貿",
+        "金融",
+        "會計",
+        "統計",
+        "企管",
+        "資管",
+        "財管",
+        "風管",
+        "商院",
+        "商學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "一、本系必修及群修課程需依照本表所列之認定方式進行修課。二、凡為本系所開設之必修課程均不收外系生，但雙主修生及徵得系主任或任課教師同意者除外。三、全民國防教育軍事訓練及體育選修課不採計為畢業學分。四、必(群)修科目單學期課程，修習全學年上學期科目學分數逾規定上限時，依本表所訂該科目學分數採計學分，修習該科目下學期課程亦計入外系選修學分計算。五、『商業分析』課程包含不同領域，每學期開課將依師資專長給予不同的副標題，該科目在群修課程六選一中至多僅採計(3學分)，其餘修課學分將計入學生的選修學分。六、若有特殊情況及以上未規定時，請洽系辦。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "群A（院共同必修，六門選一門）",
+      "minCredits": 3,
+      "suggest": [
+        "2-2",
+        "3-1",
+        "3-2"
+      ],
+      "scope": "college",
+      "courses": [
+        "人力資源管理",
+        "行銷管理",
+        "風險管理",
+        "資訊管理",
+        "商業分析",
+        "營運與供應鏈管理"
+      ]
+    },
+    {
+      "id": "groupB",
+      "name": "群B（五門選二門）",
+      "minCredits": 6,
+      "suggest": [
+        "3-1",
+        "3-2",
+        "4-1"
+      ],
+      "scope": "dept",
+      "courses": [
+        "投資組合管理",
+        "不動產財務",
+        "國際財務管理",
+        "進階財務管理",
+        "企業評價"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "微積分",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "names": [
+        "微積分"
+      ],
+      "note": "全學年課程；院共同必修"
+    },
+    {
+      "id": "req_2",
+      "name": "經濟學",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "names": [
+        "經濟學"
+      ],
+      "note": "全學年課程；院共同必修"
+    },
+    {
+      "id": "req_3",
+      "name": "初級會計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "college",
+      "names": [
+        "初級會計學（一）"
+      ],
+      "note": "院共同必修"
+    },
+    {
+      "id": "req_4",
+      "name": "統計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "college",
+      "names": [
+        "統計學（一）"
+      ],
+      "note": "院共同必修"
+    },
+    {
+      "id": "req_5",
+      "name": "初級會計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "college",
+      "names": [
+        "初級會計學（二）"
+      ],
+      "note": "院共同必修"
+    },
+    {
+      "id": "req_6",
+      "name": "統計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "college",
+      "names": [
+        "統計學（二）"
+      ],
+      "note": "院共同必修"
+    },
+    {
+      "id": "req_7",
+      "name": "中級會計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "college",
+      "names": [
+        "中級會計學（一）"
+      ],
+      "note": "先修：初級會計學〈一〉、〈二〉"
+    },
+    {
+      "id": "req_8",
+      "name": "財務管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "college",
+      "names": [
+        "財務管理"
+      ],
+      "note": "先修：經濟學一學年、初級會計學(一)、(二)",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "先修：經濟學一學年、初級會計學(一)、(二)"
+    },
+    {
+      "id": "req_9",
+      "name": "中級會計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "college",
+      "names": [
+        "中級會計學（二）"
+      ],
+      "note": "先修：初級會計學〈一〉、〈二〉"
+    },
+    {
+      "id": "req_10",
+      "name": "投資學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "college",
+      "names": [
+        "投資學"
+      ],
+      "note": "先修：經濟學一學年、初級會計學(一)、(二)",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "先修：經濟學一學年、初級會計學(一)、(二)"
+    },
+    {
+      "id": "req_11",
+      "name": "商事法",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "names": [
+        "商事法"
+      ],
+      "note": "院共同必修，可用民法概要課程替代"
+    },
+    {
+      "id": "req_12",
+      "name": "衍生性金融商品",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "衍生性金融商品"
+      ],
+      "note": "先修：統計學（一）、統計學（二）",
+      "prereq": [
+        "req_4",
+        "req_6"
+      ],
+      "prereqNote": "先修：統計學（一）、統計學（二）"
+    },
+    {
+      "id": "req_13",
+      "name": "財務管理個案",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "4-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "財務管理個案"
+      ],
+      "note": "先修：群B任一門"
+    },
+    {
+      "id": "req_14",
+      "name": "企業倫理與社會責任",
+      "credits": 1,
+      "semesters": 1,
+      "suggest": [
+        "4-2"
+      ],
+      "scope": "college",
+      "names": [
+        "企業倫理與社會責任"
+      ],
+      "note": "院共同必修"
+    }
+  ]
+}

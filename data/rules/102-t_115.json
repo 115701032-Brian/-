@@ -1,0 +1,274 @@
+{
+  "id": "102-t-115",
+  "dept": "102-t",
+  "deptName": "教育學系（師資組）",
+  "deptShort": "教育師資",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 18 學分（9 科）、群A 10科選7 群B 12科選2(教材教法與教學實習須為同一類科)，規定必修（含群修）36 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大教育學系【學士班】【師資組】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 36,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "102"
+      ]
+    },
+    "college": {
+      "label": "需為本院（文學院）開課",
+      "unitPrefixes": [
+        "1"
+      ],
+      "targetIncludes": [
+        "中文",
+        "歷史",
+        "哲學",
+        "教育",
+        "文院",
+        "文學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "一、畢業總學分數128（全民國防教育軍事訓練及體育選修課不採計為畢業學分）。二、其餘依政治大學相關課程規定辦理。三、未選修教材教法者，不得選修教學實習，教材教法與教學實習須為同一類科且均修習及格，方可計入群修學分。教材教法修習及格，該科目計入選修課程，但僅教學實習及格而教材教法未及格(含未修)時，該實習課學分不計入畢業總學分數。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "群A（10科選7）",
+      "minCredits": 14,
+      "suggest": [
+        "1-1",
+        "1-2",
+        "2-1",
+        "2-2",
+        "3-1",
+        "3-2",
+        "4-1",
+        "4-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "教育議題專題",
+        "輔導原理與實務",
+        "教學媒體與運用",
+        "教學原理",
+        "學習評量",
+        "班級經營",
+        "學校輔導工作",
+        "課程發展與設計",
+        "學校行政",
+        "特殊教育導論"
+      ],
+      "note": "10科選7，每科 2-3 學分"
+    },
+    {
+      "id": "groupB",
+      "name": "群B（12科選2：教材教法與教學實習須為同一類科）",
+      "minCredits": 4,
+      "suggest": [
+        "4-2"
+      ],
+      "scope": "dept",
+      "courses": [
+        "社會領域教材教法",
+        "社會領域教學實習",
+        "商業與管理群教材教法",
+        "商業與管理群教學實習",
+        "綜合活動領域教材教法",
+        "綜合活動領域教學實習",
+        "語文領域-英文教材教法",
+        "語文領域-英文教學實習",
+        "語文領域-國文教材教法",
+        "語文領域-國文教學實習",
+        "數學領域教材教法",
+        "數學領域教學實習"
+      ],
+      "note": "12科選2，教材教法與教學實習須為同一類科"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "教育心理學",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "教育心理學"
+      ],
+      "courseCodes": [
+        "102013"
+      ],
+      "note": "規定學分 2-3 學分"
+    },
+    {
+      "id": "req_2",
+      "name": "教育統計學",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "教育統計學"
+      ],
+      "courseCodes": [
+        "102003"
+      ],
+      "note": "規定學分 2-3 學分"
+    },
+    {
+      "id": "req_3",
+      "name": "教育概論",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "教育概論"
+      ],
+      "courseCodes": [
+        "102012"
+      ],
+      "note": "規定學分 2-3 學分"
+    },
+    {
+      "id": "req_4",
+      "name": "教育社會學",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "教育社會學"
+      ],
+      "courseCodes": [
+        "102007"
+      ],
+      "note": "規定學分 2-3 學分"
+    },
+    {
+      "id": "req_5",
+      "name": "教育行政",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "教育行政"
+      ],
+      "courseCodes": [
+        "102130"
+      ],
+      "note": "規定學分 2-3 學分"
+    },
+    {
+      "id": "req_6",
+      "name": "教育研究法",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "教育研究法"
+      ],
+      "courseCodes": [
+        "102005"
+      ],
+      "note": "規定學分 2-3 學分"
+    },
+    {
+      "id": "req_7",
+      "name": "教育哲學",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "教育哲學"
+      ],
+      "courseCodes": [
+        "102011"
+      ],
+      "note": "規定學分 2-3 學分"
+    },
+    {
+      "id": "req_8",
+      "name": "心理測驗與評量",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "心理測驗與評量"
+      ],
+      "courseCodes": [
+        "102132"
+      ],
+      "note": "規定學分 2-3 學分"
+    },
+    {
+      "id": "req_9",
+      "name": "中等學校教學實習",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "4-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "中等學校教學實習"
+      ],
+      "courseCodes": [
+        "102103"
+      ],
+      "note": "上課4小時"
+    }
+  ]
+}

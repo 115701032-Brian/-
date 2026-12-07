@@ -1,0 +1,346 @@
+{
+  "id": "305-115",
+  "dept": "305",
+  "deptName": "企業管理學系",
+  "deptShort": "企管",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 51 學分（17 科），規定必修（含群修）51 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大企業管理學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "305"
+      ]
+    },
+    "college": {
+      "label": "需為本院（商學院）開課",
+      "unitPrefixes": [
+        "3"
+      ],
+      "targetIncludes": [
+        "國貿",
+        "金融",
+        "會計",
+        "統計",
+        "企管",
+        "資管",
+        "財管",
+        "風管",
+        "商院",
+        "商學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "cap",
+      "units": [
+        "7S1"
+      ],
+      "max": 4,
+      "label": "全民國防教育軍事訓練採計 4 學分為畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "1.本系必修科目原則上需修本系開課的，不得逕至外系修習；惟修習本院所開之英文授課之同名課程，則予以承認。2.全學年之必修課，若上學期不及格者，是否可續修下學期，由任課教師決定。3.微積分及商事法若修習學年課，須修畢上下學期，方得承認上學期為本系必修科目，上學期科目學分數逾規定上限時，依本表所定該科目學分採計學分，下學期計入選修學分。4.所有必修科目，同年級允許跨班選課人數由任課老師自定。5.有列「先修科目」的部分，原則上均需修過先修科目後才能修此科目。6.「全民國防教育軍事訓練」課程採計4學分為畢業學分；體育選修課不採計為畢業學分。"
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "經濟學",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "names": [
+        "經濟學"
+      ],
+      "courseCodes": [
+        "000219"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_2",
+      "name": "初級會計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "初級會計學（一）"
+      ],
+      "courseCodes": [
+        "000314"
+      ]
+    },
+    {
+      "id": "req_3",
+      "name": "微積分",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "微積分"
+      ],
+      "courseCodes": [
+        "000712"
+      ]
+    },
+    {
+      "id": "req_4",
+      "name": "管理學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "管理學"
+      ],
+      "courseCodes": [
+        "000348"
+      ]
+    },
+    {
+      "id": "req_5",
+      "name": "初級會計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "names": [
+        "初級會計學（二）"
+      ],
+      "courseCodes": [
+        "000318"
+      ],
+      "note": "先修：初級會計學(一)"
+    },
+    {
+      "id": "req_6",
+      "name": "管理科學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "管理科學"
+      ],
+      "note": "先修：管理學",
+      "prereq": [
+        "req_4"
+      ],
+      "prereqNote": "先修：管理學"
+    },
+    {
+      "id": "req_7",
+      "name": "商事法",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "names": [
+        "商事法"
+      ],
+      "courseCodes": [
+        "000604"
+      ]
+    },
+    {
+      "id": "req_8",
+      "name": "統計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "college",
+      "names": [
+        "統計學（一）"
+      ]
+    },
+    {
+      "id": "req_9",
+      "name": "組織行為",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "組織行為"
+      ],
+      "note": "先修：管理學",
+      "prereq": [
+        "req_4"
+      ],
+      "prereqNote": "先修：管理學"
+    },
+    {
+      "id": "req_10",
+      "name": "人力資源管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "人力資源管理"
+      ],
+      "note": "先修：管理學與組織行為",
+      "prereq": [
+        "req_4",
+        "req_9"
+      ],
+      "prereqNote": "先修：管理學與組織行為"
+    },
+    {
+      "id": "req_11",
+      "name": "行銷管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "names": [
+        "行銷管理"
+      ],
+      "courseCodes": [
+        "000350"
+      ],
+      "note": "先修：管理學與經濟學",
+      "prereq": [
+        "req_1",
+        "req_4"
+      ],
+      "prereqNote": "先修：管理學與經濟學"
+    },
+    {
+      "id": "req_12",
+      "name": "財務管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "names": [
+        "財務管理"
+      ],
+      "courseCodes": [
+        "000347"
+      ],
+      "note": "先修：經濟學與初級會計學（一）（二）；二上或二下修習。",
+      "prereq": [
+        "req_1",
+        "req_2"
+      ],
+      "prereqNote": "先修：經濟學與初級會計學（一）（二）；二上或二下修習。"
+    },
+    {
+      "id": "req_13",
+      "name": "統計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "college",
+      "names": [
+        "統計學（二）"
+      ]
+    },
+    {
+      "id": "req_14",
+      "name": "資訊管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "names": [
+        "資訊管理"
+      ],
+      "note": "三上或三下修習"
+    },
+    {
+      "id": "req_15",
+      "name": "營運與供應鏈管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "營運與供應鏈管理"
+      ]
+    },
+    {
+      "id": "req_16",
+      "name": "企業倫理與社會責任",
+      "credits": 1,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "scope": "college",
+      "names": [
+        "企業倫理與社會責任"
+      ],
+      "note": "大三或大四修習"
+    },
+    {
+      "id": "req_17",
+      "name": "策略管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "4-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "策略管理"
+      ],
+      "note": "先修：營運與供應鏈管理、行銷管理、人力資源管理、資訊管理及財務管理等五管；四上或四下修習",
+      "prereq": [
+        "req_10",
+        "req_11",
+        "req_12",
+        "req_14",
+        "req_15"
+      ],
+      "prereqNote": "先修：營運與供應鏈管理、行銷管理、人力資源管理、資訊管理及財務管理等五管；四上或四下修習"
+    }
+  ]
+}

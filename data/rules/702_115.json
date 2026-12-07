@@ -1,0 +1,294 @@
+{
+  "id": "702-115",
+  "dept": "702",
+  "deptName": "心理學系",
+  "deptShort": "心理",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 36 學分（11 科），規定必修（含群修）36 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大心理學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 36,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "702"
+      ]
+    },
+    "college": {
+      "label": "需為本院開課",
+      "unitPrefixes": [
+        "7"
+      ],
+      "targetIncludes": [
+        "應數",
+        "心理",
+        "資科",
+        "理學院",
+        "數位內容",
+        "電子物理",
+        "人工智慧",
+        "資訊學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "1.體育選修課、全民國防教育軍事訓練均不列入畢業學分計算。2.凡本系有開之必修課程，不得至他系或外校修習（有特殊原因請與系辦公室聯絡）。3.本系最低畢業學分中之選修學分(60學分)，得由學生自行決定選修系內或系外課程。"
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "心理及教育統計學",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "心理及教育統計學"
+      ],
+      "courseCodes": [
+        "702002"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_2",
+      "name": "普通心理學",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "普通心理學"
+      ],
+      "courseCodes": [
+        "702001"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_3",
+      "name": "心理測驗",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "心理測驗"
+      ],
+      "courseCodes": [
+        "702007"
+      ],
+      "note": "先修普通心理學、心理及教育統計學",
+      "prereq": [
+        "req_1",
+        "req_2"
+      ],
+      "prereqNote": "先修普通心理學、心理及教育統計學"
+    },
+    {
+      "id": "req_4",
+      "name": "心理實驗法",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "心理實驗法"
+      ],
+      "courseCodes": [
+        "702004"
+      ],
+      "note": "先修心理及教育統計學",
+      "prereq": [
+        "req_1"
+      ],
+      "prereqNote": "先修心理及教育統計學"
+    },
+    {
+      "id": "req_5",
+      "name": "心理實驗法實驗",
+      "credits": 1,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "心理實驗法實驗"
+      ],
+      "courseCodes": [
+        "702005"
+      ],
+      "note": "先修心理及教育統計學",
+      "prereq": [
+        "req_1"
+      ],
+      "prereqNote": "先修心理及教育統計學"
+    },
+    {
+      "id": "req_6",
+      "name": "生理心理學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "生理心理學"
+      ],
+      "courseCodes": [
+        "702006"
+      ],
+      "note": "先修普通心理學或人體生理學",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "先修普通心理學或人體生理學"
+    },
+    {
+      "id": "req_7",
+      "name": "性格心理學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "性格心理學"
+      ],
+      "courseCodes": [
+        "702009"
+      ],
+      "note": "先修普通心理學",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "先修普通心理學"
+    },
+    {
+      "id": "req_8",
+      "name": "知覺心理學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "知覺心理學"
+      ],
+      "courseCodes": [
+        "702013"
+      ],
+      "note": "先修普通心理學",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "先修普通心理學"
+    },
+    {
+      "id": "req_9",
+      "name": "發展心理學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "發展心理學"
+      ],
+      "courseCodes": [
+        "702010"
+      ],
+      "note": "先修普通心理學",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "先修普通心理學"
+    },
+    {
+      "id": "req_10",
+      "name": "人類學習與認知",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "人類學習與認知"
+      ],
+      "courseCodes": [
+        "702011"
+      ],
+      "note": "先修普通心理學",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "先修普通心理學"
+    },
+    {
+      "id": "req_11",
+      "name": "社會心理學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "社會心理學"
+      ],
+      "courseCodes": [
+        "702012"
+      ],
+      "note": "先修普通心理學",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "先修普通心理學"
+    }
+  ]
+}

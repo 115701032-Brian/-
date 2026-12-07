@@ -1,0 +1,314 @@
+{
+  "id": "302-115",
+  "dept": "302",
+  "deptName": "金融學系",
+  "deptShort": "金融",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 51 學分（16 科）、群A：四選一，規定必修（含群修）54 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大金融學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 54,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "302"
+      ]
+    },
+    "college": {
+      "label": "需為本院（商學院）開課",
+      "unitPrefixes": [
+        "3"
+      ],
+      "targetIncludes": [
+        "國貿",
+        "金融",
+        "會計",
+        "統計",
+        "企管",
+        "資管",
+        "財管",
+        "風管",
+        "商院",
+        "商學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 2,
+      "label": "體育選修課採計 2 學分為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "1.體育「選修」課可列入畢業學分，但最多只承認兩學分。2.「選修」全民國防教育軍事訓練課程不列入畢業學分。3.必(群)修科目單學期課程，修習全學年上學期科目學分數逾規定上限時，依本表所訂該科目學分數採計學分，修習該科目下學期課程亦計入本系選修學分計算。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "群A（四選一）",
+      "minCredits": 3,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "college",
+      "courses": [
+        "ESG／永續金融：責任投資、綠色融資與綠色保險",
+        "金融法規",
+        "金融機構管理",
+        "貨幣理論與政策"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "微積分甲",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "names": [
+        "微積分甲"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_2",
+      "name": "經濟學",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "names": [
+        "經濟學"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_3",
+      "name": "初級會計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "初級會計學（一）"
+      ]
+    },
+    {
+      "id": "req_4",
+      "name": "統計學（一）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "names": [
+        "統計學（一）"
+      ]
+    },
+    {
+      "id": "req_5",
+      "name": "初級會計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "names": [
+        "初級會計學（二）"
+      ],
+      "note": "先修初級會計學(一)"
+    },
+    {
+      "id": "req_6",
+      "name": "統計學（二）",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "names": [
+        "統計學（二）"
+      ]
+    },
+    {
+      "id": "req_7",
+      "name": "個體經濟學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "names": [
+        "個體經濟學"
+      ],
+      "note": "先修經濟學",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "先修經濟學"
+    },
+    {
+      "id": "req_8",
+      "name": "總體經濟學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "names": [
+        "總體經濟學"
+      ],
+      "note": "先修經濟學",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "先修經濟學"
+    },
+    {
+      "id": "req_9",
+      "name": "財務管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "names": [
+        "財務管理"
+      ]
+    },
+    {
+      "id": "req_10",
+      "name": "貨幣銀行學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "names": [
+        "貨幣銀行學"
+      ],
+      "note": "先修經濟學",
+      "prereq": [
+        "req_2"
+      ],
+      "prereqNote": "先修經濟學"
+    },
+    {
+      "id": "req_11",
+      "name": "投資學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "names": [
+        "投資學"
+      ]
+    },
+    {
+      "id": "req_12",
+      "name": "商事法",
+      "credits": 2,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "names": [
+        "商事法"
+      ]
+    },
+    {
+      "id": "req_13",
+      "name": "企業倫理與社會責任",
+      "credits": 1,
+      "semesters": 1,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "names": [
+        "企業倫理與社會責任"
+      ]
+    },
+    {
+      "id": "req_14",
+      "name": "衍生性金融商品",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "names": [
+        "衍生性金融商品"
+      ],
+      "note": "先修財務管理與投資學",
+      "prereq": [
+        "req_9",
+        "req_11"
+      ],
+      "prereqNote": "先修財務管理與投資學"
+    },
+    {
+      "id": "req_15",
+      "name": "國際財務管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "names": [
+        "國際財務管理"
+      ],
+      "note": "先修財務管理",
+      "prereq": [
+        "req_9"
+      ],
+      "prereqNote": "先修財務管理"
+    },
+    {
+      "id": "req_16",
+      "name": "銀行經營管理",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "names": [
+        "銀行經營管理"
+      ]
+    }
+  ]
+}

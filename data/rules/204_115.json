@@ -1,0 +1,180 @@
+{
+  "id": "204-115",
+  "dept": "204",
+  "deptName": "社會學系",
+  "deptShort": "社會",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 32 學分（6 科）、群A四選二 群B三選二，規定必修（含群修）44 學分、最低畢業總學分 128。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大社會學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 44,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "204"
+      ]
+    },
+    "college": {
+      "label": "需為本院（社會科學學院）開課",
+      "unitPrefixes": [
+        "2"
+      ],
+      "targetIncludes": [
+        "政治",
+        "外交",
+        "社會",
+        "財政",
+        "公行",
+        "地政",
+        "經濟",
+        "民族",
+        "社科院",
+        "社會科學學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "※本系學生必須修滿專業必修課程共計44學分。※體育：必修四期，採計畢業學分四學分；體育選修課、全民國防教育軍事訓練（軍訓）學分不列入畢業學分。※修本系為雙主修之學生畢業前需修畢全部44個必修學分（含群修12學分）"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "群A（四選二）",
+      "minCredits": 6,
+      "scope": "dept",
+      "courses": [
+        "人口、家庭與空間研究",
+        "大數據社會分析",
+        "進階質性研究方法",
+        "進階質性研究專題"
+      ]
+    },
+    {
+      "id": "groupB",
+      "name": "群B（三選二）",
+      "minCredits": 6,
+      "scope": "dept",
+      "courses": [
+        "社會組織",
+        "區域研究",
+        "新社會思想史"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_1",
+      "name": "社會學",
+      "credits": 8,
+      "semesters": 2,
+      "suggest": [
+        "1-1",
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "社會學"
+      ],
+      "courseCodes": [
+        "00022900"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_2",
+      "name": "社會統計（一）",
+      "credits": 4,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "社會統計（一）"
+      ]
+    },
+    {
+      "id": "req_3",
+      "name": "社會學理論",
+      "credits": 8,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "社會學理論"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "req_4",
+      "name": "社會統計（二）",
+      "credits": 4,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "社會統計（二）"
+      ]
+    },
+    {
+      "id": "req_5",
+      "name": "社會研究方法（一）",
+      "credits": 4,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "社會研究方法（一）"
+      ]
+    },
+    {
+      "id": "req_6",
+      "name": "社會研究方法（二）",
+      "credits": 4,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "社會研究方法（二）"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "id": "101-115",
+  "dept": "101",
+  "deptName": "中國文學系",
+  "deptShort": "中文",
+  "degree": "學士班",
+  "entryYears": [
+    115
+  ],
+  "coverage": "full",
+  "coverageNote": "已核對：系專業必修 36 學分（10 科）、群修 15 學分（學群一思想類至少 6 學分、學群二語言文學類至少 9 學分，合計 51 學分）、最低畢業總學分 128、需為本系開課、體育選修與全民國防不採計畢業學分。未納入：校定共同課程與通識門檻。",
+  "source": {
+    "title": "政大中國文學系【學士班】專業必修科目表一覽表（115 學年度入學學生適用）",
+    "registry": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22",
+    "retrieved": "2026-12-06"
+  },
+  "totalCredits": 128,
+  "requiredCredits": 51,
+  "scopes": {
+    "dept": {
+      "label": "需為本系開課",
+      "units": [
+        "101"
+      ]
+    },
+    "college": {
+      "label": "需為本院（文學院）開課",
+      "unitPrefixes": [
+        "1"
+      ],
+      "targetIncludes": [
+        "中文",
+        "歷史",
+        "哲學",
+        "文院",
+        "文學院"
+      ]
+    }
+  },
+  "creditRules": [
+    {
+      "type": "exclude",
+      "units": [
+        "7S1"
+      ],
+      "names": [
+        "全民國防教育軍事訓練"
+      ],
+      "label": "全民國防教育軍事訓練不採計畢業學分"
+    },
+    {
+      "type": "cap",
+      "units": [
+        "6S2"
+      ],
+      "max": 0,
+      "label": "體育選修課不採計為畢業學分"
+    }
+  ],
+  "specialRules": [
+    "專業必修科目 51 學分，包括：必修課程 36 學分；群修課程 15 學分（「學群一」至少修足 6 學分，「學群二」均須至少修足 9 學分；超過 15 學分的部份，可視為本系選修學分）。",
+    "專業必修科目應於開課年級修習，未經核准不得上修。",
+    "體育選修課及全民國防教育軍事訓練均不採計為畢業學分。"
+  ],
+  "groupRequirements": [
+    {
+      "id": "groupA",
+      "name": "學群一：思想類課程",
+      "minCredits": 6,
+      "scope": "dept",
+      "courses": [
+        "左傳",
+        "孟子",
+        "經學通論",
+        "諸子學通論",
+        "論語",
+        "老子",
+        "兩漢經學",
+        "荀子",
+        "學庸",
+        "韓非子",
+        "魏晉玄學",
+        "宋明理學",
+        "書經（尚書）",
+        "莊子",
+        "墨子",
+        "禮記",
+        "中國近現代學術思潮",
+        "易經（周易）",
+        "清代學術思想",
+        "隋唐佛學"
+      ]
+    },
+    {
+      "id": "groupB",
+      "name": "學群二：語言文學類課程",
+      "minCredits": 9,
+      "scope": "dept",
+      "courses": [
+        "中國現代散文選讀",
+        "文學概論",
+        "史記",
+        "俗文學概論",
+        "語言學概論",
+        "中國神話選讀",
+        "中國現代小說選讀",
+        "中國現代文學史",
+        "中國現代詩選讀",
+        "文法學",
+        "專家詩",
+        "詩經",
+        "大陸當代小說選讀",
+        "中國古典文論",
+        "文心雕龍",
+        "文學批評",
+        "古典小說選讀",
+        "東亞漢學概論",
+        "紅樓夢",
+        "修辭學",
+        "專家文",
+        "專家詞",
+        "楚辭",
+        "臺灣文學史",
+        "臺灣文學選讀",
+        "中國現代戲劇選讀",
+        "古典戲曲選讀",
+        "專家曲",
+        "辭賦選讀"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "guoxue",
+      "name": "國學導讀",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "國學導讀"
+      ]
+    },
+    {
+      "id": "shixuan",
+      "name": "詩選",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "1-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "詩選"
+      ]
+    },
+    {
+      "id": "wenxueshi",
+      "name": "中國文學史",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "2-1",
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "中國文學史"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "wenzixue",
+      "name": "文字學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "文字學"
+      ]
+    },
+    {
+      "id": "cixuan",
+      "name": "詞選",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "詞選"
+      ]
+    },
+    {
+      "id": "lidaiwenxuan",
+      "name": "歷代文選及習作",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "2-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "歷代文選及習作"
+      ]
+    },
+    {
+      "id": "sixiangshi",
+      "name": "中國思想史",
+      "credits": 6,
+      "semesters": 2,
+      "suggest": [
+        "3-1",
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "中國思想史"
+      ],
+      "note": "全學年課程"
+    },
+    {
+      "id": "shengyunxue",
+      "name": "聲韻學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "聲韻學"
+      ]
+    },
+    {
+      "id": "quxuan",
+      "name": "曲選",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "3-2"
+      ],
+      "scope": "dept",
+      "names": [
+        "曲選"
+      ]
+    },
+    {
+      "id": "xunguxue",
+      "name": "訓詁學",
+      "credits": 3,
+      "semesters": 1,
+      "suggest": [
+        "4-1"
+      ],
+      "scope": "dept",
+      "names": [
+        "訓詁學"
+      ]
+    }
+  ]
+}

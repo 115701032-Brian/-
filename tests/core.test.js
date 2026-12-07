@@ -176,6 +176,23 @@ test('實習時段納入衝堂：微積分＋微積分實習', () => {
   assert.ok(S.effectiveSlots(calc, sd).includes('五7'));
 });
 
+test('TA 備註時段解析並納入衝堂，不增加學分', () => {
+  const ta = { id: 'ta-note', sem: '1141', code: 'ta-note', cls: '01', part: '1', name: 'TA課程', credits: 3,
+    unit: 'ZZZ', kind: '選修', smt: '', target: '', level: '學士班', time: '四1', slots: ['四1'],
+    teacher: '', room: '', note: 'TA(四)EF' };
+  const clash = { ...ta, id: 'ta-clash', code: 'ta-clash', name: '另一課', credits: 2, time: '四E', slots: ['四E'], note: '' };
+  const sd = S.indexSemester('1141', [ta, clash]);
+  const testCatalog = { ...catalog, sems: { ...catalog.sems, '1141': sd } };
+  const an = S.analyze({ ...ctxFor('114', { 1: [{ id: ta.id }, { id: clash.id }], 2: [] }),
+    catalog: testCatalog, rule: null, records: [] });
+
+  assert.deepStrictEqual(ta.facts.ta_slots, ['四E', '四F']);
+  assert.ok(S.effectiveSlots(ta, sd).includes('四F'));
+  assert.strictEqual(an[1].conflicts.length, 1);
+  assert.ok(an[1].conflicts[0].slots.includes('四E'));
+  assert.strictEqual(an[1].credits, 5);
+});
+
 test('選課資格：企業倫理限大三以上', () => {
   const sec = catalog.sems['1141'].sections.find((s) => s.name === '企業倫理與社會責任');
   assert.strictEqual(S.eligibility(sec, profile, catalog.units).level, 'blocked');

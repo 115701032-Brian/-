@@ -8,10 +8,39 @@
 
   // ---------- 資料目錄 ----------
 
+  function noteTaFacts(note) {
+    const text = String(note || '').normalize('NFKC');
+    const labRe = /(?:^|[^A-Za-z])TA(?![A-Za-z])|實習|討論/i;
+    if (!labRe.test(text)) return null;
+    const slots = [];
+    const re = /(?:星期|週|周)?\s*[（(]?\s*([一二三四五六日])\s*[）)]?\s*(?:第\s*)?([0-9A-G](?:\s*[、,，/和及&]?\s*[0-9A-G])*)/gi;
+    for (const segment of text.split(/[。；，,;!?！？\r\n]+/)) {
+      if (!labRe.test(segment)) continue;
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(segment))) {
+        for (const period of m[2].toUpperCase().replace(/[^0-9A-G]/g, '')) slots.push(m[1] + period);
+      }
+    }
+    const facts = { ta_slots: [...new Set(slots)] };
+    if (!facts.ta_slots.length) facts.ta_unknown = true;
+    return facts;
+  }
+
   /** 把某學期的班次陣列整理成可查詢的結構 */
   function indexSemester(sem, sections, published = true) {
     const byId = {}, byCode = {}, byUnitName = {};
     for (const s of sections) {
+      const noteFacts = noteTaFacts(s.note);
+      if (noteFacts) {
+        const facts = s.facts || {};
+        const taSlots = [...new Set([...(facts.ta_slots || []), ...noteFacts.ta_slots])];
+        s.facts = { ...facts };
+        if (taSlots.length) {
+          s.facts.ta_slots = taSlots;
+          delete s.facts.ta_unknown;
+        } else if (!facts.ta_slots || !facts.ta_slots.length) s.facts.ta_unknown = true;
+      }
       byId[s.id] = s;
       (byCode[s.code] = byCode[s.code] || []).push(s);
       const k = s.unit + '|' + normName(s.name);

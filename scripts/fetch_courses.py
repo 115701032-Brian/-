@@ -18,6 +18,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -85,11 +86,24 @@ def parse_slots(text):
 def mine_note(note):
     """從備註抽出排課會用到的事實（實習時段、修課限制、優先、不開放加簽）。"""
     facts = {}
-    m = re.search(r"實習課[為於]?[:：]?\s*([一二三四五六日])[、,，]?\s*([0-9A-G]+)", note)
-    if m:
-        facts["ta_slots"] = [m.group(1) + p for p in m.group(2)]
-    elif "實習課" in note:
-        facts["ta_unknown"] = True
+    normalized_note = unicodedata.normalize("NFKC", note or "")
+    lab_re = re.compile(r"(?<![A-Za-z])TA(?![A-Za-z])|實習|討論", re.I)
+    if lab_re.search(normalized_note):
+        slots = []
+        time_pattern = re.compile(
+            r"(?:星期|週|周)?\s*[（(]?\s*([一二三四五六日])\s*[）)]?\s*"
+            r"(?:第\s*)?([0-9A-G](?:\s*[、,，/和及&]?\s*[0-9A-G])*)",
+            re.I,
+        )
+        for segment in re.split(r"[。；，,;!?！？\r\n]+", normalized_note):
+            if not lab_re.search(segment):
+                continue
+            for day, periods in time_pattern.findall(segment):
+                slots.extend(day + period for period in re.sub(r"[^0-9A-G]", "", periods.upper()))
+        if slots:
+            facts["ta_slots"] = list(dict.fromkeys(slots))
+        else:
+            facts["ta_unknown"] = True
     restr = re.findall(r"限[^。；，,]{1,25}?(?:修習|修讀|選課|選修|學生|生)", note)
     if restr:
         facts["restriction"] = "；".join(dict.fromkeys(s.strip() for s in restr))

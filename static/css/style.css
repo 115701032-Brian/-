@@ -320,6 +320,8 @@ td.conflict .cell-course { --c: #c2362b; min-height: 0; }
 .search-result-row { cursor: pointer; }
 .search-add-actions { display: flex; flex-wrap: wrap; gap: 5px; }
 .search-add-actions .btn { white-space: nowrap; }
+.search-pagination { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 10px; }
+.search-pagination-summary { margin-right: auto; color: var(--muted); font-size: 13px; }
 .detail-dialog { max-height: 85vh; overflow-y: auto; }
 .detail-dialog h3 { padding-right: 36px; }
 .detail-dialog-close { position: absolute; top: 10px; right: 12px; display: grid; place-items: center; width: 32px; height: 32px;

@@ -5,6 +5,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const STORE_KEY = 'nccu-smart-scheduler-v1';
   const SAMPLE_CSV = '/data/samples/風管113入學_大一修課紀錄_模擬.csv';
+  const PAGE_SIZE = 30;
   const TERM_NAME = { 1: '上學期', 2: '下學期' };
   const STATUS_LABEL = { done: ['已完成', 'ok'], inProgress: ['修課中', 'warn'], planned: ['已規劃', 'info'],
     pending: ['規劃（待公告）', 'pending'], partial: ['部分完成', 'warn'], missing: ['仍缺', 'bad'] };
@@ -15,6 +16,7 @@
   let analysis = null;
   let audit = null;
   let aiBusy = false;
+  let searchPage = 1;
 
   function defaultState() {
     return {
@@ -1397,11 +1399,12 @@
       (sec.tran === '必修灌檔' ? '<span class="chip info">必修灌檔</span>' : '');
   }
 
-  function doSearch() {
+  function doSearch(resetPage = true) {
     const [mode, termStr, sem] = $('#q-sem').value.split(':');
     const term = Number(termStr);
     const sd = D.catalog.sems[sem];
     if (!sd) return;
+    if (resetPage) searchPage = 1;
     const q = $('#q-text').value.trim().toLowerCase();
     const unit = $('#q-unit').value;
     const kind = $('#q-kind').value;
@@ -1421,10 +1424,13 @@
       } else if (kind && !N.courseTypeLabels(s, D.units).includes(kind)) return false;
       return true;
     });
-    const LIMIT = 150;
-    $('#search-msg').textContent = `${semLabel(sem)}：找到 ${rows.length} 個班次${rows.length > LIMIT ? `，只顯示前 ${LIMIT} 筆，請加上條件縮小範圍` : ''}。`;
+    const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    searchPage = Math.min(searchPage, pageCount);
+    const firstIndex = (searchPage - 1) * PAGE_SIZE;
+    const lastIndex = Math.min(firstIndex + PAGE_SIZE, rows.length);
+    $('#search-msg').textContent = `${semLabel(sem)}：找到 ${rows.length} 個班次。`;
     $('#search-table').innerHTML = `<thead><tr><th>課程名稱</th><th>教師</th><th>課程編號</th><th>類型／標籤</th><th>授課地點</th><th>課程時間</th><th>加入課表</th></tr></thead><tbody>` +
-      rows.slice(0, LIMIT).map((s) => {
+      rows.slice(firstIndex, lastIndex).map((s) => {
         const tags = N.courseTypeLabels(s, D.units);
         const detailAttrs = `data-sem="${sem}" data-term="${mode === 'plan' ? term : ''}"`;
         return `<tr class="search-result-row" data-act="search-detail" data-id="${h(s.id)}" ${detailAttrs}>
@@ -1434,6 +1440,10 @@
           <td>${h(s.room || '未定')}</td><td>${h(s.time || '未定')}</td><td><div class="search-add-actions">${searchAddButtons(s)}</div></td>
         </tr>`;
       }).join('') + '</tbody>';
+    $('#search-pagination').hidden = false;
+    $('#search-pagination').innerHTML = `<span class="search-pagination-summary">第 ${rows.length ? firstIndex + 1 : 0}–${lastIndex} 筆 / 共 ${rows.length} 筆（第 ${searchPage} / ${pageCount} 頁）</span>
+      <button class="btn small" type="button" data-act="search-page" data-page="${searchPage - 1}" ${searchPage === 1 ? 'disabled' : ''}>上一頁</button>
+      <button class="btn small" type="button" data-act="search-page" data-page="${searchPage + 1}" ${searchPage === pageCount ? 'disabled' : ''}>下一頁</button>`;
   }
 
   // ---------- 詳情 ----------
@@ -1677,6 +1687,9 @@
       pushUndo(); state.plan = { 1: [], 2: [] }; state.lastRun = null; renderAll();
     });
     $('#search-form').addEventListener('submit', (e) => { e.preventDefault(); doSearch(); });
+    $('#search-form').addEventListener('change', (e) => {
+      if (['q-text', 'q-sem', 'q-unit', 'q-day', 'q-period', 'q-kind'].includes(e.target.id)) doSearch();
+    });
 
     // 匯出
     $('#btn-png-1').addEventListener('click', () => { recompute(); window.Exporter.png(exportModel(), 1); });
@@ -1754,6 +1767,10 @@
         const warnings = searchWarnings(sec, detailTerm);
         const supplemental = `${warnings ? `<div class="search-modal-notes"><h4>修課提醒</h4><div class="chips">${warnings}</div></div>` : ''}<div class="search-modal-actions">${searchAddButtons(sec)}</div>`;
         sectionDetail(sec, detailTerm, supplemental);
+      } else if (act === 'search-page') {
+        searchPage = Number(b.dataset.page);
+        doSearch(false);
+        $('#search-msg').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (act === 'sec-detail') {
         const sem = b.dataset.sem || termInfo(term).dataCode;
         sectionDetail(D.catalog.sems[sem].byId[b.dataset.id], b.dataset.sem ? null : term);

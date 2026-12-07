@@ -816,29 +816,89 @@
   }
 
   function runAuto() {
-    if (!activeTerms().length) {
-      alert(`這學年沒有可以排的學期：${semLabel(currentSem())}是當學期，不會重排。要規劃下一個學期，請把「規劃學年」或「排課範圍」改一下。`);
-      return;
-    }
-    const c = ctx();
-    // 一次產生多個可行方案：第 1 個是程式評分最高的，其餘換了時段或課程，讓你（或 AI）挑
-    const opts = S.autoScheduleOptions(c, 5);
-    const res = opts[0];
-    if (!res.ok) {
-      state.lastRun = { at: Date.now(), lockConflicts: res.lockConflicts };
-      state.options = null;
-    } else {
-      pushUndo();
-      applyRun(res);
-      const terms = activeTerms();
-      state.options = { key: optionsKey(), at: Date.now(), ai: null,
-        list: opts.map((r, i) => ({ id: i + 1, plan: JSON.parse(JSON.stringify({ 1: r.plan[1], 2: r.plan[2] })), run: runInfo(r),
-          stats: S.planStats(c, r.plan, terms) })) };
-    }
-    renderAll();
-    document.getElementById('plan-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (state.options && state.options.list.length > 1 && aiStatus && aiStatus.configured) rankWithAI();
+  if (!activeTerms().length) {
+    alert(
+      `這學年沒有可以排的學期：${semLabel(currentSem())}是當學期，不會重排。要規劃下一個學期，請把「規劃學年」或「排課範圍」改一下。`
+    );
+    return;
   }
+
+  const c = ctx();
+
+  // 產生多個可行方案
+  const opts = S.autoScheduleOptions(c, 5);
+  const res = opts[0];
+
+  if (!res.ok) {
+    state.lastRun = {
+      at: Date.now(),
+      lockConflicts: res.lockConflicts || []
+    };
+
+    state.options = null;
+
+    // 顯示鎖定課程之間的衝堂
+    const conflicts = res.lockConflicts || [];
+
+    if (conflicts.length) {
+      const messages = conflicts.map((x) => {
+        const names = x.names || ['未知課程', '未知課程'];
+        const slots = x.slots && x.slots.length
+          ? `衝堂時段：${x.slots.join('、')}`
+          : x.dup
+            ? '重複安排同一科目'
+            : '課程條件衝突';
+
+        return `【${TERM_NAME[x.term]}】${names[0]} 與 ${names[1]}：${slots}`;
+      });
+
+      alert(
+        '指定課程之間發生衝突，系統沒有刪除任何指定課程。\n\n' +
+        messages.join('\n\n') +
+        '\n\n請自行更換其中一門課程，再重新排課。'
+      );
+    } else {
+      alert('目前無法產生排課方案，請檢查課程資料及排課條件。');
+    }
+
+  } else {
+    pushUndo();
+    applyRun(res);
+
+    const terms = activeTerms();
+
+    state.options = {
+      key: optionsKey(),
+      at: Date.now(),
+      ai: null,
+      list: opts.map((r, i) => ({
+        id: i + 1,
+        plan: JSON.parse(JSON.stringify({
+          1: r.plan[1],
+          2: r.plan[2]
+        })),
+        run: runInfo(r),
+        stats: S.planStats(c, r.plan, terms)
+      }))
+    };
+  }
+
+  renderAll();
+
+  document.getElementById('plan-card').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+
+  if (
+    state.options &&
+    state.options.list.length > 1 &&
+    aiStatus &&
+    aiStatus.configured
+  ) {
+    rankWithAI();
+  }
+}
   function runInfo(res) {
     return { unscheduled: res.unscheduled, creditGaps: res.creditGaps, enrollMissing: res.enrollMissing, truncated: res.truncated,
       nodes: res.nodes, nodeLimit: res.nodeLimit, searched: res.searched };
@@ -1218,14 +1278,29 @@
     return (e && e.classUnknown) || N.teacherRandom(sec) ? '教師由學校分配' : sec.teacher;
   }
   function addSection(term, sec, origin = 'manual') {
-    if (state.plan[term].some((e) => e.id === sec.id)) return alert('這個班次已經在課表中');
-    pushUndo();
-    // 手動加回先前移除的必修灌檔
-    state.declinedEnroll = (state.declinedEnroll || []).filter((k) => k !== `${semCodes()[term]}:${sec.code}`);
-    state.plan[term].push({ id: sec.id, locked: false, origin });
-    syncAutoEnroll(term, null, sec);
-    renderAll();
+  if (state.plan[term].some((e) => e.id === sec.id)) {
+    return alert('這個班次已經在課表中');
   }
+
+  pushUndo();
+
+  // 手動加回先前移除的必修灌檔
+  state.declinedEnroll = (state.declinedEnroll || []).filter(
+    (k) => k !== `${semCodes()[term]}:${sec.code}`
+  );
+
+  // 學生自行加入的通識必須保留，不可被自動排課替換
+  const isSelectedGenEd = String(sec.unit || '').startsWith('2S');
+
+  state.plan[term].push({
+    id: sec.id,
+    locked: isSelectedGenEd,
+    origin: isSelectedGenEd ? 'gened-selected' : origin
+  });
+
+  syncAutoEnroll(term, null, sec);
+  renderAll();
+}
   function addPending(term, sec) {
     const key = 'm:' + sec.code;
     if (state.plan[term].some((e) => e.key === key)) return alert('已在待公告清單中');

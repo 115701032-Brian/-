@@ -58,13 +58,13 @@ test('通識開課單位名稱歸入課程類型，非通識單位維持原類�
   assert.strictEqual(N.genedUnitCategory({ unit: '2S5自然科學類通識' }, {}), '自然科學類通識');
   assert.strictEqual(N.genedUnitCategory({ unit: '2S9' }, { '2S9': { name: '跨領域通識課程' } }), '跨領域通識課程');
 });
-test('通識開課對象顯示通識單位，資格判定仍採一般課程原始對象', () => {
+test('通識詳情分開顯示單位與原始對象，資格判定仍採一般課程原始對象', () => {
   const gened = catalog.sems['1151'].sections.find((s) => s.unit === '2S5');
   assert.ok(gened);
   assert.notStrictEqual(gened.target, catalog.units[gened.unit].name);
-  assert.strictEqual(N.genedAudience(gened, catalog.units), catalog.units[gened.unit].name);
+  assert.strictEqual(N.genedUnitCategory(gened, catalog.units), catalog.units[gened.unit].name);
+  assert.strictEqual(gened.target, '應物所');
   const regular = { unit: 'dept', target: '財管三', facts: {}, note: '', level: '學士班' };
-  assert.strictEqual(N.genedAudience(regular, {}), '');
   const eligibility = S.eligibility(regular, { grade: 2, short: '風管', dept: '308' }, { dept: { group: '學院' } });
   assert.ok(eligibility.reasons.some((reason) => reason.includes('開課對象為「財管三」')));
 });

@@ -120,14 +120,6 @@
     for (const g of GENED) if (g.names.some((re) => re.test(n))) return g;
     return null;
   }
-  function genedAudience(item, units) {
-    const category = genedUnitCategory(item, units);
-    if (category) return category;
-    const unit = String(item.unit || '');
-    if (/^2S/i.test(unit)) return (units && units[unit] && units[unit].name) || unit;
-    const domain = genedDomain(item, units);
-    return domain ? `${domain.label}通識` : '';
-  }
   function genedLimits(dept) {
     return GENED.map((g) => (g.key === 'info' && INFO_EXEMPT_DEPTS.includes(String(dept)) ? { ...g, min: 0 } : g));
   }
@@ -480,7 +472,7 @@
   }
 
   const Nccu = { SOURCES, RULES, ONE_PER_TERM, GENED, GENED_TOTAL, INFO_EXEMPT_DEPTS,
-    cleanCode, code6, code9th, secPart, recPart, isRepeat, termCategory, genedUnitCategory, courseTypeLabels, genedDomain, genedAudience, genedLimits,
+    cleanCode, code6, code9th, secPart, recPart, isRepeat, termCategory, genedUnitCategory, courseTypeLabels, genedDomain, genedLimits,
     creditLimits, fullYearPart1Status, targetsMine, guanDangFor, enrichRecords, collegeKey, englishGuanDang, isGraduateOnly, teacherRandom, notePrereqs, checkNotePrereqs,
     sameCourse, checkSysPrereqs, settingLimits };
   root.Nccu = Nccu;
